@@ -89,6 +89,12 @@ main{max-width:1130px;padding:12px} h1{margin-bottom:10px} #editorFrame{margin-i
 #savedProjectList img,.project-placeholder,.new-project-plus{width:100%;aspect-ratio:4/3}
 .new-project-plus{display:grid;place-items:center;border-radius:8px;background:#eaf4fc;color:#245d8e;font-size:2.8rem;font-weight:700}
 @media(max-width:420px){#savedProjectList{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#editorFrame:fullscreen,#editorFrame.editor-expanded{background:#f3effc;display:flex;flex-direction:column;margin:0;padding:8px;gap:4px;overflow:hidden}
+#editorFrame.editor-expanded{position:fixed;inset:0;z-index:10000}
+#editorFrame:fullscreen #editorViewport,#editorFrame.editor-expanded #editorViewport{min-height:0;flex:1}
+#editorFrame:fullscreen #editorControls,#editorFrame.editor-expanded #editorControls{margin:0}
+#editorFrame:fullscreen > .hint,#editorFrame.editor-expanded > .hint{margin:2px 0}
 </style></head><body><main><h1>ScratchJr</h1>
 <section id="projectsPanel" hidden><h2><span aria-hidden="true">🏠</span> Τα έργα μου</h2>
 <p>Πάτησε μια μικρογραφία για να ανοίξεις το έργο σου.</p>
@@ -259,6 +265,7 @@ window.showScratchJrProjects = () => {
   say('projectsStatus', message);
   el('editorScreen').hidden = true;
   el('projectsPanel').hidden = false;
+  closeEditorFullscreen();
   el('newFromHome').focus();
 };
 window.addEventListener('message', event => {
@@ -351,15 +358,36 @@ el('editorZoom').onclick = () => {
 };
 el('editorLeft').onclick = () => { editorViewport.scrollLeft -= Math.max(70, editorViewport.clientWidth / 2); };
 el('editorRight').onclick = () => { editorViewport.scrollLeft += Math.max(70, editorViewport.clientWidth / 2); };
-el('editorFull').onclick = async () => {
-  try {
-    if (document.fullscreenElement === editorViewport) await document.exitFullscreen();
-    else await editorViewport.requestFullscreen();
-  } catch (_) {
-    say('editorHint', 'Γύρισε το κινητό οριζόντια ή επίλεξε «Μεγαλύτερα πλακίδια».');
+const editorPanel = el('editorFrame');
+const fullscreenButton = el('editorFull');
+function updateFullscreen() {
+  const expanded = document.fullscreenElement === editorPanel || editorPanel.classList.contains('editor-expanded');
+  fullscreenButton.setAttribute('aria-pressed', String(expanded));
+  say('editorFull', expanded ? 'Έξοδος από πλήρη οθόνη' : 'Πλήρης οθόνη');
+  fitEditor();
+}
+function closeEditorFullscreen() {
+  editorPanel.classList.remove('editor-expanded');
+  if (document.fullscreenElement === editorPanel) document.exitFullscreen().catch(updateFullscreen);
+  updateFullscreen();
+}
+fullscreenButton.onclick = async () => {
+  if (fullscreenButton.getAttribute('aria-pressed') === 'true') {
+    closeEditorFullscreen();
+    return;
   }
+  try {
+    await editorPanel.requestFullscreen();
+  } catch (_) {
+    editorPanel.classList.add('editor-expanded');
+  }
+  updateFullscreen();
 };
-document.addEventListener('fullscreenchange', fitEditor);
+document.addEventListener('fullscreenchange', updateFullscreen);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && editorPanel.classList.contains('editor-expanded')) closeEditorFullscreen();
+});
+updateFullscreen();
 window.addEventListener('resize', fitEditor);
 if (typeof ResizeObserver !== 'undefined') new ResizeObserver(fitEditor).observe(editorViewport);
 fitEditor();
