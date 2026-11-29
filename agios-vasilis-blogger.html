@@ -1,0 +1,1648 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Φτιάχνω τον Άγιο Βασίλη μου!</title>
+<div id="agios-vasilis-deluxe-blogger" lang="el">
+<script>
+(() => {
+  const host = document.currentScript.parentElement;
+  if (host.shadowRoot) return;
+  const shadow = host.attachShadow({ mode: 'open' });
+
+  shadow.innerHTML = `
+<style>
+  * { box-sizing: border-box; }
+  :host {
+    display: block;
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #1e293b;
+    background: linear-gradient(155deg, #fffdf9 0%, #fef2f2 48%, #f0f9ff 100%);
+    border-radius: 22px;
+    padding: 14px;
+    border: 3px solid #dc2626;
+    box-shadow: 0 12px 32px rgba(185, 28, 28, 0.14);
+    user-select: none;
+    container-type: inline-size;
+  }
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .header-row h2 {
+    margin: 0;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(22px, 3.6cqw, 31px);
+    color: #b91c1c;
+    font-weight: 800;
+    text-shadow: 0 1px 0 #ffffff;
+  }
+  .top-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .pill-btn {
+    border: 2px solid #fecaca;
+    background: #ffffff;
+    color: #991b1b;
+    border-radius: 11px;
+    height: 36px;
+    padding: 0 11px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.14s;
+  }
+  .pill-btn:hover {
+    background: #fef2f2;
+    border-color: #ef4444;
+    transform: translateY(-1px);
+  }
+  .pill-btn[aria-pressed="true"] {
+    background: #dc2626;
+    color: #ffffff;
+    border-color: #b91c1c;
+  }
+  .pill-btn.download-btn {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    color: #ffffff;
+    border-color: #16a34a;
+  }
+  .pill-btn.download-btn:hover {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+  }
+
+  .main-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+  }
+  .left-pane {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .canvas-card {
+    background: linear-gradient(135deg, #dc2626, #f59e0b, #16a34a);
+    border-radius: 16px;
+    padding: 5px;
+    box-shadow: 0 8px 22px rgba(185, 28, 28, 0.18);
+  }
+  .canvas-viewport {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #bae6fd;
+    touch-action: none;
+  }
+  svg#santa-deluxe-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .scene-strip {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    background: #ffffff;
+    border: 2px solid #fecaca;
+    border-radius: 14px;
+    padding: 6px;
+  }
+  .scene-thumb {
+    aspect-ratio: 16 / 10;
+    border: 2px solid #fee2e2;
+    border-radius: 9px;
+    overflow: hidden;
+    padding: 0;
+    cursor: pointer;
+    background: #fef2f2;
+    transition: transform 0.1s, border-color 0.15s;
+  }
+  .scene-thumb:hover {
+    transform: translateY(-1px);
+    border-color: #ef4444;
+  }
+  .scene-thumb[aria-pressed="true"] {
+    border: 2.5px solid #b91c1c;
+    box-shadow: 0 0 0 2px #fecaca;
+  }
+  .scene-thumb svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .bottom-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+  }
+  .action-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .right-pane {
+    background: #ffffff;
+    border: 2px solid #fecaca;
+    border-radius: 16px;
+    padding: 10px;
+    max-height: 625px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    box-shadow: 0 6px 18px rgba(185, 28, 28, 0.06);
+  }
+  .right-pane::-webkit-scrollbar {
+    width: 7px;
+  }
+  .right-pane::-webkit-scrollbar-thumb {
+    background: #fca5a5;
+    border-radius: 6px;
+  }
+
+  .top-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    position: sticky;
+    top: 0;
+    background: #ffffff;
+    z-index: 5;
+    padding-bottom: 4px;
+  }
+  .main-tab {
+    border: 2px solid #fecaca;
+    background: #fef2f2;
+    color: #991b1b;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.14s;
+  }
+  .main-tab[aria-selected="true"] {
+    border-color: #b91c1c;
+    background: #dc2626;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.25);
+  }
+
+  .cat-block {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .cat-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #991b1b;
+  }
+  .thumb-row {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .thumb-btn {
+    aspect-ratio: 1;
+    border: 1.5px solid #fecaca;
+    border-radius: 9px;
+    background: #fffafa;
+    padding: 2px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #991b1b;
+    font-size: 15px;
+    font-weight: 800;
+    transition: transform 0.1s, border-color 0.14s, background 0.14s;
+  }
+  .thumb-btn:hover {
+    transform: scale(1.05);
+    border-color: #dc2626;
+    background: #fef2f2;
+  }
+  .thumb-btn[aria-pressed="true"] {
+    border: 2.5px solid #b91c1c;
+    background: #fee2e2;
+  }
+  .thumb-btn svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .name-row {
+    display: flex;
+    gap: 6px;
+  }
+  .name-input {
+    flex: 1;
+    border: 2px solid #fecaca;
+    border-radius: 9px;
+    padding: 6px 9px;
+    font-family: Georgia, serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #7f1d1d;
+    background: #fffafa;
+    outline: none;
+  }
+  .name-input:focus {
+    border-color: #dc2626;
+  }
+
+  .acc-panel {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .acc-panel.active {
+    display: flex;
+  }
+  .santa-panel.hidden {
+    display: none;
+  }
+  .acc-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: #fef2f2;
+    padding: 6px 8px;
+    border-radius: 10px;
+    border: 1.5px solid #fecaca;
+  }
+  .sz-group, .sel-group {
+    display: flex;
+    gap: 4px;
+  }
+  .mini-btn {
+    border: 1.5px solid #fca5a5;
+    background: #ffffff;
+    color: #991b1b;
+    border-radius: 8px;
+    height: 30px;
+    min-width: 30px;
+    padding: 0 7px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mini-btn[aria-pressed="true"] {
+    background: #dc2626;
+    color: #ffffff;
+    border-color: #b91c1c;
+  }
+  .mini-btn:disabled {
+    opacity: 0.38;
+    cursor: default;
+  }
+  .acc-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+  .acc-tile {
+    aspect-ratio: 1;
+    border: 1.5px solid #fecaca;
+    border-radius: 10px;
+    background: #fffafa;
+    font-size: clamp(21px, 3cqw, 27px);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.1s;
+  }
+  .acc-tile:hover {
+    transform: scale(1.08);
+    border-color: #dc2626;
+    background: #fee2e2;
+  }
+
+  .placed-acc {
+    cursor: grab;
+    touch-action: none;
+  }
+  .placed-acc:active {
+    cursor: grabbing;
+  }
+
+  .export-modal {
+    border: 2px solid #fca5a5;
+    border-radius: 16px;
+    padding: 14px;
+    background: #fffdf9;
+    color: #1e293b;
+    max-width: 540px;
+    width: calc(100% - 24px);
+    text-align: center;
+  }
+  .export-modal::backdrop {
+    background: rgba(127, 29, 29, 0.55);
+  }
+  .export-modal img {
+    width: 100%;
+    border-radius: 10px;
+    border: 2px solid #fecaca;
+    margin: 10px 0;
+    display: block;
+  }
+  .modal-btns {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  @keyframes snowDrift {
+    0% { transform: translate(0, -15px); }
+    50% { transform: translate(12px, 240px); }
+    100% { transform: translate(-8px, 495px); }
+  }
+  @keyframes bulbGlow {
+    0% { opacity: 0.55; }
+    100% { opacity: 1; }
+  }
+  .snow-p { animation: snowDrift linear infinite; }
+  .bulb-p { animation: bulbGlow 1.3s ease-in-out infinite alternate; }
+
+  #btn-fullscreen { min-width: 42px; min-height: 38px; font-size: 23px; line-height: 1; }
+  :host(:fullscreen), :host([data-expanded]) {
+    width: 100%; max-width: none; height: 100%; margin: 0;
+    padding: 8px; border: 0; border-radius: 0; overflow: auto;
+  }
+  :host([data-expanded]) { position: fixed; inset: 0; height: 100dvh; z-index: 2147483647; }
+  .game-board { margin-inline: auto; }
+  :host(:fullscreen) .right-pane, :host([data-expanded]) .right-pane { max-height: none; }
+
+  :host { background:#fff8ed; border:0; border-radius:0; padding:5px; box-shadow:none; }
+  .header-row { position:relative; display:grid; place-items:center; min-height:50px; margin-bottom:5px; padding:0 50px; }
+  .header-row h2 { font:700 clamp(19px,4.4cqw,36px) Georgia,serif; color:#922744; text-align:center; }
+  #btn-fullscreen { position:absolute; top:0; right:0; width:48px; height:48px; padding:0; border:2px solid #922744; border-radius:12px; background:#fff8ed; color:#922744; font-size:28px; }
+  #btn-fullscreen:hover { background:#922744; color:white; }
+  .main-layout { grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:9px; }
+  .canvas-card { padding:0; box-shadow:none; }
+  .right-pane { min-width:0; max-height:none; overflow:visible; border:1px solid #efd0bd; border-radius:18px; }
+  .acc-grid { grid-template-columns:repeat(5,minmax(0,1fr)); }
+  .acc-tile { min-width:0; background:#fff1e6; border-color:#efcbb8; }
+  @container (max-width: 480px) {
+    .main-layout { grid-template-columns:minmax(0,1fr); }
+  }
+</style>
+
+<div class="game-board">
+<div class="header-row">
+  <h2>🎅 Φτιάχνω τον Άγιο Βασίλη μου!</h2>
+  <button type="button" class="pill-btn" id="btn-fullscreen" aria-label="Πλήρης οθόνη" title="Πλήρης οθόνη" aria-pressed="false">⛶</button>
+</div>
+
+<div class="main-layout">
+  <div class="left-pane">
+    <div class="canvas-card">
+      <div class="canvas-viewport">
+        <svg id="santa-deluxe-svg" viewBox="0 0 640 480" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Lifelike 3D Skin & Shading -->
+            <radialGradient id="skin-0" cx="42%" cy="35%" r="62%">
+              <stop offset="0%" stop-color="#ffeadb"/><stop offset="60%" stop-color="#f7c19c"/><stop offset="100%" stop-color="#d48e63"/>
+            </radialGradient>
+            <radialGradient id="skin-1" cx="42%" cy="35%" r="62%">
+              <stop offset="0%" stop-color="#fff0e5"/><stop offset="60%" stop-color="#fbd2b6"/><stop offset="100%" stop-color="#dfa078"/>
+            </radialGradient>
+            <radialGradient id="skin-2" cx="42%" cy="35%" r="62%">
+              <stop offset="0%" stop-color="#f5cba7"/><stop offset="60%" stop-color="#e0a375"/><stop offset="100%" stop-color="#b87648"/>
+            </radialGradient>
+            <radialGradient id="skin-3" cx="42%" cy="35%" r="62%">
+              <stop offset="0%" stop-color="#dda176"/><stop offset="60%" stop-color="#c28054"/><stop offset="100%" stop-color="#945731"/>
+            </radialGradient>
+            <radialGradient id="skin-4" cx="42%" cy="35%" r="62%">
+              <stop offset="0%" stop-color="#b87a52"/><stop offset="60%" stop-color="#965a36"/><stop offset="100%" stop-color="#6b3b1e"/>
+            </radialGradient>
+            <radialGradient id="skin-5" cx="42%" cy="35%" r="62%">
+              <stop offset="0%" stop-color="#8c583a"/><stop offset="60%" stop-color="#6b3e24"/><stop offset="100%" stop-color="#452412"/>
+            </radialGradient>
+
+            <radialGradient id="rosy-cheek" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#e11d48" stop-opacity="0.52"/><stop offset="100%" stop-color="#e11d48" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="nose-red" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#fda4af"/><stop offset="50%" stop-color="#e11d48"/><stop offset="100%" stop-color="#881337"/>
+            </radialGradient>
+            <linearGradient id="beard-silver" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/><stop offset="68%" stop-color="#f1f5f9"/><stop offset="100%" stop-color="#cbd5e1"/>
+            </linearGradient>
+            <linearGradient id="beard-cream" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fffbeb"/><stop offset="70%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#e5d3a3"/>
+            </linearGradient>
+            <linearGradient id="fur-plush" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e2e8f0"/>
+            </linearGradient>
+            <linearGradient id="gold-metal" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#eab308"/><stop offset="100%" stop-color="#a16207"/>
+            </linearGradient>
+            <linearGradient id="boot-leather" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#18181b"/><stop offset="38%" stop-color="#3f3f46"/><stop offset="100%" stop-color="#09090b"/>
+            </linearGradient>
+            <linearGradient id="boot-brown" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#451a03"/><stop offset="38%" stop-color="#78350f"/><stop offset="100%" stop-color="#2e1002"/>
+            </linearGradient>
+
+            <!-- Rich Velvet Coats -->
+            <linearGradient id="coat-0" x1="0" y1="0" x2="1" y2="0.4">
+              <stop offset="0%" stop-color="#991b1b"/><stop offset="45%" stop-color="#dc2626"/><stop offset="100%" stop-color="#7f1d1d"/>
+            </linearGradient>
+            <linearGradient id="coat-1" x1="0" y1="0" x2="1" y2="0.4">
+              <stop offset="0%" stop-color="#14532d"/><stop offset="45%" stop-color="#16a34a"/><stop offset="100%" stop-color="#052e16"/>
+            </linearGradient>
+            <linearGradient id="coat-2" x1="0" y1="0" x2="1" y2="0.4">
+              <stop offset="0%" stop-color="#1e3a8a"/><stop offset="45%" stop-color="#2563eb"/><stop offset="100%" stop-color="#172554"/>
+            </linearGradient>
+            <linearGradient id="coat-3" x1="0" y1="0" x2="1" y2="0.4">
+              <stop offset="0%" stop-color="#581c87"/><stop offset="45%" stop-color="#9333ea"/><stop offset="100%" stop-color="#3b0764"/>
+            </linearGradient>
+            <linearGradient id="coat-4" x1="0" y1="0" x2="1" y2="0.4">
+              <stop offset="0%" stop-color="#78350f"/><stop offset="45%" stop-color="#d97706"/><stop offset="100%" stop-color="#451a03"/>
+            </linearGradient>
+            <linearGradient id="coat-5" x1="0" y1="0" x2="1" y2="0.4">
+              <stop offset="0%" stop-color="#9d174d"/><stop offset="45%" stop-color="#ec4899"/><stop offset="100%" stop-color="#701a75"/>
+            </linearGradient>
+
+            <!-- Scenic Skies -->
+            <linearGradient id="sc-village" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38bdf8"/><stop offset="65%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#f0f9ff"/>
+            </linearGradient>
+            <linearGradient id="sc-night" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0f172a"/><stop offset="55%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#3b82f6"/>
+            </linearGradient>
+            <linearGradient id="sc-fireplace" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#fde68a"/>
+            </linearGradient>
+            <linearGradient id="sc-aurora" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#042f2e"/><stop offset="55%" stop-color="#0f766e"/><stop offset="100%" stop-color="#5eead4"/>
+            </linearGradient>
+            <linearGradient id="sc-workshop" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffe4e6"/><stop offset="100%" stop-color="#fecdd3"/>
+            </linearGradient>
+            <linearGradient id="sc-alpine" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0284c7"/><stop offset="60%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#e0f2fe"/>
+            </linearGradient>
+
+            <filter id="char-sh" x="-15%" y="-15%" width="130%" height="130%">
+              <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.28"/>
+            </filter>
+          </defs>
+
+          <!-- 1. Background -->
+          <g id="bg-layer"></g>
+
+          <!-- 2. Ribbon Sign -->
+          <g id="banner-layer"></g>
+
+          <!-- 3. Ground Shadow -->
+          <ellipse cx="320" cy="438" rx="115" ry="16" fill="rgba(15, 23, 42, 0.22)"/>
+
+          <!-- 4. Lifelike Santa Character -->
+          <g id="santa-root" transform="translate(320, 260)" filter="url(#char-sh)">
+            <g id="p-back"></g>
+            <g id="p-boots"></g>
+            <g id="p-coat"></g>
+            <g id="p-belt"></g>
+            <g id="p-arms"></g>
+            <g id="p-head"></g>
+            <g id="p-beard"></g>
+            <g id="p-mouth"></g>
+            <g id="p-mustache"></g>
+            <g id="p-nose"></g>
+            <g id="p-eyes"></g>
+            <g id="p-glasses"></g>
+            <g id="p-hat"></g>
+          </g>
+
+          <!-- 5. Draggable Props -->
+          <g id="acc-layer"></g>
+
+          <!-- 6. Foreground Lights & Snow -->
+          <g id="fx-layer" pointer-events="none"></g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 6 Scene Visual Thumbnails -->
+    <div class="scene-strip" id="scene-strip">
+      <button class="scene-thumb" data-scene="0" aria-pressed="true" title="Χιονισμένο Χωριό">
+        <svg viewBox="0 0 160 100">
+          <rect width="160" height="100" fill="url(#sc-village)"/>
+          <circle cx="132" cy="22" r="10" fill="#fde047"/>
+          <path d="M0 78 Q80 68 160 78 V100 H0 Z" fill="#ffffff"/>
+          <rect x="20" y="56" width="22" height="24" fill="#b91c1c"/><polygon points="17,56 31,44 45,56" fill="#fff"/>
+          <polygon points="130,42 118,78 142,78" fill="#15803d"/>
+        </svg>
+      </button>
+      <button class="scene-thumb" data-scene="1" aria-pressed="false" title="Έναστρη Νύχτα">
+        <svg viewBox="0 0 160 100">
+          <rect width="160" height="100" fill="url(#sc-night)"/>
+          <circle cx="130" cy="24" r="10" fill="#fef9c3"/>
+          <circle cx="35" cy="25" r="2" fill="#fff"/><circle cx="80" cy="18" r="2" fill="#fff"/>
+          <path d="M0 78 Q80 70 160 78 V100 H0 Z" fill="#f1f5f9"/>
+        </svg>
+      </button>
+      <button class="scene-thumb" data-scene="2" aria-pressed="false" title="Ζεστό Τζάκι & Δέντρο">
+        <svg viewBox="0 0 160 100">
+          <rect width="160" height="100" fill="url(#sc-fireplace)"/>
+          <rect x="0" y="80" width="160" height="20" fill="#b45309"/>
+          <rect x="18" y="44" width="44" height="36" fill="#dc2626"/>
+          <path d="M31 80 V60 A9 9 0 0 1 49 60 V80 Z" fill="#f97316"/>
+          <polygon points="130,30 114,80 146,80" fill="#16a34a"/>
+        </svg>
+      </button>
+      <button class="scene-thumb" data-scene="3" aria-pressed="false" title="Βόρειο Σέλας">
+        <svg viewBox="0 0 160 100">
+          <rect width="160" height="100" fill="url(#sc-aurora)"/>
+          <path d="M0 35 Q80 10 160 35 V50 Q80 30 0 50 Z" fill="#a7f3d0" opacity="0.45"/>
+          <path d="M0 78 Q80 72 160 78 V100 H0 Z" fill="#ecfdf5"/>
+        </svg>
+      </button>
+      <button class="scene-thumb" data-scene="4" aria-pressed="false" title="Εργαστήρι Παιχνιδιών">
+        <svg viewBox="0 0 160 100">
+          <rect width="160" height="100" fill="url(#sc-workshop)"/>
+          <rect x="0" y="80" width="160" height="20" fill="#92400e"/>
+          <rect x="18" y="34" width="38" height="4" fill="#e11d48"/>
+          <rect x="18" y="52" width="38" height="4" fill="#e11d48"/>
+          <polygon points="130,34 116,80 144,80" fill="#15803d"/>
+        </svg>
+      </button>
+      <button class="scene-thumb" data-scene="5" aria-pressed="false" title="Ηλιόλουστα Βουνά">
+        <svg viewBox="0 0 160 100">
+          <rect width="160" height="100" fill="url(#sc-alpine)"/>
+          <circle cx="132" cy="20" r="9" fill="#fde047"/>
+          <polygon points="10,80 50,35 90,80" fill="#64748b"/>
+          <polygon points="75,80 115,30 155,80" fill="#475569"/>
+          <path d="M0 78 Q80 72 160 78 V100 H0 Z" fill="#ffffff"/>
+        </svg>
+      </button>
+    </div>
+
+  <div class="top-controls">
+    <button class="pill-btn" id="btn-snow" aria-pressed="true">❄️ Χιόνι</button>
+    <button class="pill-btn" id="btn-lights" aria-pressed="true">💡 Φωτάκια</button>
+    <button class="pill-btn" id="btn-music" aria-pressed="false">🎵 Μουσική</button>
+  </div>
+
+    <div class="bottom-actions">
+      <div class="action-group">
+        <button class="pill-btn" id="btn-undo">↩️ Αναίρεση</button>
+        <button class="pill-btn" id="btn-surprise">🎲 Έκπληξη</button>
+        <button class="pill-btn" id="btn-reset">🔄 Επαναφορά</button>
+      </div>
+      <button class="pill-btn download-btn" id="btn-download">💾 Λήψη εικόνας (PNG)</button>
+    </div>
+  </div>
+
+  <div class="right-pane">
+    <div class="top-tabs" role="tablist">
+      <button class="main-tab" id="tab-santa" role="tab" aria-selected="true">🎅 Άγιος Βασίλης</button>
+      <button class="main-tab" id="tab-acc" role="tab" aria-selected="false">🎁 Δώρα & Αξεσουάρ</button>
+    </div>
+
+    <!-- SANTA CUSTOMIZATION -->
+    <div class="santa-panel" id="santa-panel">
+      <div class="cat-block">
+        <div class="cat-title">Στάση & Αντικείμενο</div>
+        <div class="thumb-row" data-cat="pose" id="row-pose"></div>
+      </div>
+      <div class="cat-block">
+        <div class="cat-title">Πρόσωπο</div>
+        <div class="thumb-row" data-cat="skin" id="row-skin"></div>
+      </div>
+      <div class="cat-block">
+        <div class="cat-title">Μάτια & Βλέμμα</div>
+        <div class="thumb-row" data-cat="eyes" id="row-eyes"></div>
+      </div>
+      <div class="cat-block">
+        <div class="cat-title">Γυαλιά</div>
+        <div class="thumb-row" data-cat="glasses" id="row-glasses"></div>
+      </div>
+      <div class="cat-block">
+        <div class="cat-title">Γενειάδα & Μουστάκι</div>
+        <div class="thumb-row" data-cat="beard" id="row-beard"></div>
+      </div>
+      <div class="cat-block">
+        <div class="cat-title">Βελούδινη Στολή</div>
+        <div class="thumb-row" data-cat="coat" id="row-coat"></div>
+      </div>
+      <div class="cat-block">
+        <div class="cat-title">Ζώνη & Μπότες</div>
+        <div class="thumb-row" data-cat="boots" id="row-boots"></div>
+      </div>
+      <div class="cat-block">
+        <div class="cat-title">Σκούφος & Καπέλα</div>
+        <div class="thumb-row" data-cat="hat" id="row-hat"></div>
+      </div>
+      <div class="cat-block">
+        <div class="cat-title">Ευχές στην Πινακίδα</div>
+        <div class="name-row">
+          <input type="text" class="name-input" id="banner-input" maxlength="26" value="Καλά Χριστούγεννα!" placeholder="Γράψε ευχή...">
+          <button class="mini-btn" id="toggle-banner" aria-pressed="true">👁️</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACCESSORIES / STICKERS -->
+    <div class="acc-panel" id="acc-panel">
+      <div class="acc-tools">
+        <div class="sz-group">
+          <button class="mini-btn" data-sz="38" aria-pressed="false">Μικρό</button>
+          <button class="mini-btn" data-sz="56" aria-pressed="true">Μεσαίο</button>
+          <button class="mini-btn" data-sz="78" aria-pressed="false">Μεγάλο</button>
+        </div>
+        <div class="sel-group">
+          <button class="mini-btn" id="a-plus" disabled title="Μεγέθυνση">➕</button>
+          <button class="mini-btn" id="a-minus" disabled title="Σμίκρυνση">➖</button>
+          <button class="mini-btn" id="a-flip" disabled title="Αναστροφή">↔️</button>
+          <button class="mini-btn" id="a-del" disabled title="Διαγραφή">🗑️</button>
+          <button class="mini-btn" id="a-clear" title="Καθαρισμός Όλων">🧹</button>
+        </div>
+      </div>
+      <div class="acc-grid" id="acc-grid">
+        <button class="acc-tile">🎁</button>
+        <button class="acc-tile">🎄</button>
+        <button class="acc-tile">🦌</button>
+        <button class="acc-tile">🛷</button>
+        <button class="acc-tile">⛄</button>
+        <button class="acc-tile">🧝</button>
+        <button class="acc-tile">🔔</button>
+        <button class="acc-tile">🍪</button>
+        <button class="acc-tile">🥛</button>
+        <button class="acc-tile">🧦</button>
+        <button class="acc-tile">🕯️</button>
+        <button class="acc-tile">🚂</button>
+        <button class="acc-tile">🧸</button>
+        <button class="acc-tile">🍬</button>
+        <button class="acc-tile">⭐</button>
+        <button class="acc-tile">🎀</button>
+        <button class="acc-tile">🐧</button>
+        <button class="acc-tile">🦊</button>
+        <button class="acc-tile">📜</button>
+        <button class="acc-tile">🏮</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<dialog class="export-modal" id="export-modal">
+  <img id="export-preview" alt="Άγιος Βασίλης"/>
+  <div class="modal-btns">
+    <a class="pill-action download-btn" id="export-link" download="agios-vasilis.png" style="text-decoration:none">💾 Αποθήκευση PNG</a>
+    <button class="pill-action" id="export-close">✕ Κλείσιμο</button>
+  </div>
+</dialog>
+</div>
+`;
+
+  const state = {
+    scene: 0,
+    snow: true,
+    lights: true,
+    pose: 0,
+    skin: 0,
+    eyes: 0,
+    glasses: -1,
+    beard: 0,
+    coat: 0,
+    boots: 0,
+    hat: 0,
+    bannerVisible: true,
+    bannerText: 'Καλά Χριστούγεννα!',
+    accSize: 56,
+    selectedAcc: null,
+    accessories: []
+  };
+
+  let undoStack = [];
+  const pushHistory = () => {
+    undoStack.push(JSON.parse(JSON.stringify({ ...state, selectedAcc: null })));
+    if (undoStack.length > 30) undoStack.shift();
+  };
+
+  const skinPreviewCols = ['#f7c19c', '#fbd2b6', '#e0a375', '#c28054', '#965a36', '#6b3e24'];
+  const coatPreviewCols = ['#dc2626', '#16a34a', '#2563eb', '#9333ea', '#d97706', '#ec4899'];
+
+  function buildThumbnails() {
+    // 1. Pose & Props
+    const poseIcons = [
+      `<svg viewBox="0 0 60 60"><circle cx="17" cy="24" r="10" fill="#92400e"/><circle cx="32" cy="14" r="6" fill="#f7c19c"/><path d="M26 10 L32 3 L38 10 Z" fill="#dc2626"/><rect x="23" y="21" width="18" height="22" rx="4" fill="#dc2626"/><rect x="25" y="43" width="5" height="9" fill="#18181b"/><rect x="34" y="43" width="5" height="9" fill="#18181b"/></svg>`,
+      `<svg viewBox="0 0 60 60"><circle cx="30" cy="14" r="6" fill="#f7c19c"/><path d="M24 10 L30 3 L36 10 Z" fill="#dc2626"/><rect x="21" y="21" width="18" height="22" rx="4" fill="#dc2626"/><line x1="21" y1="24" x2="14" y2="36" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/><line x1="39" y1="24" x2="48" y2="11" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/><rect x="23" y="43" width="5" height="9" fill="#18181b"/><rect x="32" y="43" width="5" height="9" fill="#18181b"/></svg>`,
+      `<svg viewBox="0 0 60 60"><circle cx="30" cy="14" r="6" fill="#f7c19c"/><rect x="21" y="21" width="18" height="22" rx="4" fill="#dc2626"/><rect x="23" y="26" width="14" height="11" rx="2" fill="#16a34a"/><rect x="29" y="26" width="2" height="11" fill="#facc15"/><rect x="23" y="43" width="5" height="9" fill="#18181b"/><rect x="32" y="43" width="5" height="9" fill="#18181b"/></svg>`,
+      `<svg viewBox="0 0 60 60"><circle cx="30" cy="14" r="6" fill="#f7c19c"/><rect x="21" y="21" width="18" height="22" rx="4" fill="#dc2626"/><rect x="21" y="25" width="18" height="12" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><rect x="23" y="43" width="5" height="9" fill="#18181b"/><rect x="32" y="43" width="5" height="9" fill="#18181b"/></svg>`,
+      `<svg viewBox="0 0 60 60"><circle cx="30" cy="14" r="6" fill="#f7c19c"/><rect x="21" y="21" width="18" height="22" rx="4" fill="#dc2626"/><path d="M44 16 L52 16 L54 24 L42 24 Z" fill="#eab308"/><rect x="23" y="43" width="5" height="9" fill="#18181b"/><rect x="32" y="43" width="5" height="9" fill="#18181b"/></svg>`,
+      `<svg viewBox="0 0 60 60"><circle cx="30" cy="14" r="6" fill="#f7c19c"/><rect x="21" y="21" width="18" height="22" rx="4" fill="#dc2626"/><rect x="44" y="20" width="8" height="11" rx="2" fill="#fef08a" stroke="#78350f" stroke-width="1.5"/><rect x="23" y="43" width="5" height="9" fill="#18181b"/><rect x="32" y="43" width="5" height="9" fill="#18181b"/></svg>`
+    ];
+    shadow.getElementById('row-pose').innerHTML = poseIcons.map((p, i) =>
+      `<button class="thumb-btn" data-v="${i}" aria-pressed="${i === 0}">${p}</button>`
+    ).join('');
+
+    // 2. Skin
+    shadow.getElementById('row-skin').innerHTML = skinPreviewCols.map((col, i) =>
+      `<button class="thumb-btn" data-v="${i}" aria-pressed="${i === 0}">
+        <svg viewBox="0 0 60 60">
+          <circle cx="30" cy="28" r="16" fill="${col}"/>
+          <ellipse cx="22" cy="30" rx="3.5" ry="2" fill="#e11d48" opacity="0.45"/>
+          <ellipse cx="38" cy="30" rx="3.5" ry="2" fill="#e11d48" opacity="0.45"/>
+          <path d="M16 32 Q30 48 44 32 Z" fill="#ffffff"/>
+        </svg>
+      </button>`
+    ).join('');
+
+    // 3. Eyes
+    const eyeIcons = [
+      `<circle cx="20" cy="30" r="5.5" fill="#fff"/><circle cx="20" cy="30" r="3" fill="#0284c7"/><circle cx="21" cy="29" r="1.2" fill="#fff"/><circle cx="40" cy="30" r="5.5" fill="#fff"/><circle cx="40" cy="30" r="3" fill="#0284c7"/><circle cx="41" cy="29" r="1.2" fill="#fff"/>`,
+      `<circle cx="20" cy="30" r="5.5" fill="#fff"/><circle cx="20" cy="30" r="3" fill="#4a2c18"/><circle cx="21" cy="29" r="1.2" fill="#fff"/><circle cx="40" cy="30" r="5.5" fill="#fff"/><circle cx="40" cy="30" r="3" fill="#4a2c18"/><circle cx="41" cy="29" r="1.2" fill="#fff"/>`,
+      `<circle cx="20" cy="30" r="5.5" fill="#fff"/><circle cx="20" cy="30" r="3" fill="#16a34a"/><circle cx="21" cy="29" r="1.2" fill="#fff"/><circle cx="40" cy="30" r="5.5" fill="#fff"/><circle cx="40" cy="30" r="3" fill="#16a34a"/><circle cx="41" cy="29" r="1.2" fill="#fff"/>`,
+      `<path d="M15 31 Q20 25 25 31" stroke="#451a03" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M35 31 Q40 25 45 31" stroke="#451a03" stroke-width="2.8" fill="none" stroke-linecap="round"/>`,
+      `<circle cx="20" cy="30" r="5" fill="#fff"/><circle cx="20" cy="30" r="2.8" fill="#1e293b"/><path d="M35 31 Q40 25 45 31" stroke="#451a03" stroke-width="2.8" fill="none" stroke-linecap="round"/>`,
+      `<ellipse cx="20" cy="30" rx="6" ry="6.5" fill="#fff"/><circle cx="20" cy="29" r="3.2" fill="#1e293b"/><circle cx="21" cy="28" r="1.3" fill="#fff"/><ellipse cx="40" cy="30" rx="6" ry="6.5" fill="#fff"/><circle cx="40" cy="29" r="3.2" fill="#1e293b"/><circle cx="41" cy="28" r="1.3" fill="#fff"/>`
+    ];
+    shadow.getElementById('row-eyes').innerHTML = eyeIcons.map((e, i) =>
+      `<button class="thumb-btn" data-v="${i}" aria-pressed="${i === 0}">
+        <svg viewBox="0 0 60 60"><rect x="8" y="18" width="44" height="24" rx="8" fill="#f7c19c"/>${e}</svg>
+      </button>`
+    ).join('');
+
+    // 4. Glasses
+    const glassIcons = [
+      `<circle cx="21" cy="30" r="7" fill="rgba(255,255,255,0.4)" stroke="#eab308" stroke-width="2"/><circle cx="39" cy="30" r="7" fill="rgba(255,255,255,0.4)" stroke="#eab308" stroke-width="2"/><line x1="28" y1="30" x2="32" y2="30" stroke="#eab308" stroke-width="2"/>`,
+      `<path d="M14 29 H28 C28 36 14 36 14 29 Z" fill="rgba(255,255,255,0.5)" stroke="#92400e" stroke-width="2"/><path d="M32 29 H46 C46 36 32 36 32 29 Z" fill="rgba(255,255,255,0.5)" stroke="#92400e" stroke-width="2"/><line x1="28" y1="30" x2="32" y2="30" stroke="#92400e" stroke-width="2"/>`,
+      `<rect x="13" y="25" width="15" height="10" rx="2" fill="#111827"/><rect x="32" y="25" width="15" height="10" rx="2" fill="#111827"/><line x1="28" y1="28" x2="32" y2="28" stroke="#111827" stroke-width="2"/>`,
+      `<circle cx="39" cy="30" r="7.5" fill="rgba(255,255,255,0.4)" stroke="#eab308" stroke-width="2"/><path d="M46 33 Q50 42 46 48" stroke="#eab308" stroke-width="1.5" fill="none"/>`,
+      `<polygon points="21,22 23,28 29,28 24,31 26,37 21,33 16,37 18,31 13,28 19,28" fill="#dc2626"/><polygon points="39,22 41,28 47,28 42,31 44,37 39,33 34,37 36,31 31,28 37,28" fill="#dc2626"/>`
+    ];
+    shadow.getElementById('row-glasses').innerHTML = glassIcons.map((g, i) =>
+      `<button class="thumb-btn" data-v="${i}" aria-pressed="false"><svg viewBox="0 0 60 60">${g}</svg></button>`
+    ).join('') + `<button class="thumb-btn" data-v="-1" aria-pressed="true">✕</button>`;
+
+    // 5. Beard
+    const beardIcons = [
+      `<path d="M16 25 C12 42 22 52 30 54 C38 52 48 42 44 25 Z" fill="#ffffff"/>`,
+      `<path d="M15 24 C10 46 20 56 30 58 C40 56 50 46 45 24 Z" fill="#f8fafc"/>`,
+      `<circle cx="20" cy="34" r="6" fill="#fff"/><circle cx="40" cy="34" r="6" fill="#fff"/><circle cx="24" cy="43" r="7" fill="#fff"/><circle cx="36" cy="43" r="7" fill="#fff"/><circle cx="30" cy="47" r="8" fill="#fff"/>`,
+      `<path d="M17 26 Q30 18 43 26 Q36 33 30 29 Q24 33 17 26 Z" fill="#ffffff"/><path d="M24 34 Q30 44 36 34 Z" fill="#ffffff"/>`,
+      `<path d="M16 25 C12 42 22 52 30 54 C38 52 48 42 44 25 Z" fill="#fef3c7"/>`
+    ];
+    shadow.getElementById('row-beard').innerHTML = beardIcons.map((b, i) =>
+      `<button class="thumb-btn" data-v="${i}" aria-pressed="${i === 0}">
+        <svg viewBox="0 0 60 60"><rect x="12" y="14" width="36" height="32" rx="10" fill="#dc2626"/><circle cx="30" cy="23" r="12" fill="#f7c19c"/>${b}</svg>
+      </button>`
+    ).join('') + `<button class="thumb-btn" data-v="-1" aria-pressed="false">✕</button>`;
+
+    // 6. Velvet Coat
+    shadow.getElementById('row-coat').innerHTML = coatPreviewCols.map((c, i) =>
+      `<button class="thumb-btn" data-v="${i}" aria-pressed="${i === 0}">
+        <svg viewBox="0 0 60 60">
+          <path d="M16 14 C12 28 12 44 15 50 H45 C48 44 48 28 44 14 Z" fill="${c}"/>
+          <rect x="27" y="14" width="6" height="36" fill="#ffffff"/>
+          <rect x="14" y="45" width="32" height="5" rx="2.5" fill="#ffffff"/>
+          <circle cx="30" cy="23" r="2" fill="#eab308"/><circle cx="30" cy="39" r="2" fill="#eab308"/>
+        </svg>
+      </button>`
+    ).join('');
+
+    // 7. Belt & Boots
+    const bootIcons = [
+      { belt: '#18181b', buckle: '#eab308', boot: '#18181b', trim: '#fff' },
+      { belt: '#451a03', buckle: '#eab308', boot: '#78350f', trim: '#fef3c7' },
+      { belt: '#ffffff', buckle: '#dc2626', boot: '#18181b', trim: '#fff' },
+      { belt: '#14532d', buckle: '#facc15', boot: '#14532d', trim: '#fff' },
+      { belt: '#991b1b', buckle: '#fde047', boot: '#78350f', trim: '#fff' },
+      { belt: '#1e3a8a', buckle: '#e2e8f0', boot: '#1e293b', trim: '#e2e8f0' }
+    ];
+    shadow.getElementById('row-boots').innerHTML = bootIcons.map((b, i) =>
+      `<button class="thumb-btn" data-v="${i}" aria-pressed="${i === 0}">
+        <svg viewBox="0 0 60 60">
+          <rect x="12" y="14" width="36" height="7" rx="2" fill="${b.belt}"/>
+          <rect x="25" y="12" width="10" height="11" rx="2" fill="none" stroke="${b.buckle}" stroke-width="2.5"/>
+          <rect x="16" y="30" width="11" height="4" fill="${b.trim}"/>
+          <rect x="33" y="30" width="11" height="4" fill="${b.trim}"/>
+          <rect x="13" y="34" width="15" height="10" rx="3" fill="${b.boot}"/>
+          <rect x="32" y="34" width="15" height="10" rx="3" fill="${b.boot}"/>
+        </svg>
+      </button>`
+    ).join('');
+
+    // 8. Hats
+    const hatIcons = [
+      `<path d="M16 42 C18 22 36 20 48 34 L42 38 Z" fill="#dc2626"/><circle cx="49" cy="35" r="4.5" fill="#fff"/><rect x="14" y="39" width="32" height="7" rx="3.5" fill="#fff"/>`,
+      `<path d="M16 42 C18 22 36 20 48 34 L42 38 Z" fill="#16a34a"/><circle cx="49" cy="35" r="4.5" fill="#fff"/><rect x="14" y="39" width="32" height="7" rx="3.5" fill="#fff"/>`,
+      `<rect x="19" y="18" width="22" height="22" rx="2" fill="#1e293b"/><rect x="19" y="33" width="22" height="4" fill="#dc2626"/><rect x="12" y="39" width="36" height="5" rx="2.5" fill="#1e293b"/>`,
+      `<polygon points="15,42 15,22 23,31 30,19 37,31 45,22 45,42" fill="#eab308"/>`,
+      `<path d="M22 42 L16 20 M19 30 L12 27 M38 42 L44 20 M41 30 L48 27" stroke="#92400e" stroke-width="3.5" stroke-linecap="round"/>`
+    ];
+    shadow.getElementById('row-hat').innerHTML = hatIcons.map((h, i) =>
+      `<button class="thumb-btn" data-v="${i}" aria-pressed="${i === 0}"><svg viewBox="0 0 60 60">${h}</svg></button>`
+    ).join('') + `<button class="thumb-btn" data-v="-1" aria-pressed="false">✕</button>`;
+  }
+
+  const svg = shadow.getElementById('santa-deluxe-svg');
+  const bgLayer = shadow.getElementById('bg-layer');
+  const bannerLayer = shadow.getElementById('banner-layer');
+  const pBack = shadow.getElementById('p-back');
+  const pBoots = shadow.getElementById('p-boots');
+  const pCoat = shadow.getElementById('p-coat');
+  const pBelt = shadow.getElementById('p-belt');
+  const pArms = shadow.getElementById('p-arms');
+  const pHead = shadow.getElementById('p-head');
+  const pBeard = shadow.getElementById('p-beard');
+  const pMouth = shadow.getElementById('p-mouth');
+  const pMustache = shadow.getElementById('p-mustache');
+  const pNose = shadow.getElementById('p-nose');
+  const pEyes = shadow.getElementById('p-eyes');
+  const pGlasses = shadow.getElementById('p-glasses');
+  const pHat = shadow.getElementById('p-hat');
+  const accLayer = shadow.getElementById('acc-layer');
+  const fxLayer = shadow.getElementById('fx-layer');
+
+  const coatDarkShades = ['#991b1b', '#14532d', '#1e3a8a', '#581c87', '#78350f', '#9d174d'];
+
+  function renderBackground() {
+    const sc = state.scene;
+    if (sc === 1) {
+      // Starry Night
+      bgLayer.innerHTML = `
+        <rect width="640" height="480" fill="url(#sc-night)"/>
+        <circle cx="520" cy="90" r="42" fill="#fef9c3"/>
+        <circle cx="95" cy="70" r="3" fill="#fff"/><circle cx="220" cy="50" r="2.5" fill="#fff"/><circle cx="380" cy="75" r="3" fill="#fff"/>
+        <polygon points="10,388 155,175 300,388" fill="#1e293b"/>
+        <polygon points="340,388 495,155 640,388" fill="#0f172a"/>
+        <path d="M0 385 Q320 355 640 385 V480 H0 Z" fill="#f8fafc"/>
+      `;
+    } else if (sc === 2) {
+      // Warm Fireplace & Tree
+      bgLayer.innerHTML = `
+        <rect width="640" height="480" fill="url(#sc-fireplace)"/>
+        <rect x="0" y="392" width="640" height="88" fill="#d97706"/>
+        <rect x="0" y="392" width="640" height="8" fill="#92400e"/>
+        <rect x="30" y="185" width="205" height="207" rx="8" fill="#dc2626" stroke="#991b1b" stroke-width="3"/>
+        <rect x="18" y="170" width="229" height="22" rx="6" fill="#78350f"/>
+        <path d="M82 392 V285 C82 242 183 242 183 285 V392 Z" fill="#292524"/>
+        <path d="M105 392 Q120 315 133 358 Q148 302 162 392 Z" fill="#f97316"/>
+        <path d="M116 392 Q133 336 150 392 Z" fill="#fde047"/>
+        <polygon points="530,105 455,235 605,235" fill="#16a34a"/>
+        <polygon points="530,170 440,310 620,310" fill="#15803d"/>
+        <polygon points="530,240 425,392 635,392" fill="#166534"/>
+        <polygon points="530,82 536,98 553,98 539,108 544,124 530,114 516,124 521,108 507,98 524,98" fill="#facc15"/>
+        <circle cx="508" cy="212" r="7" fill="#ef4444"/><circle cx="554" cy="220" r="7" fill="#facc15"/>
+        <circle cx="488" cy="290" r="8" fill="#38bdf8"/><circle cx="570" cy="285" r="8" fill="#ef4444"/>
+      `;
+    } else if (sc === 3) {
+      // Aurora Borealis
+      bgLayer.innerHTML = `
+        <rect width="640" height="480" fill="url(#sc-aurora)"/>
+        <path d="M-20 155 Q140 35 320 145 T660 75 V205 Q480 255 310 175 T-20 215 Z" fill="#a7f3d0" opacity="0.32"/>
+        <polygon points="45,390 85,245 125,390" fill="#064e3b"/>
+        <polygon points="505,390 550,225 595,390" fill="#064e3b"/>
+        <path d="M0 385 Q320 355 640 385 V480 H0 Z" fill="#ecfdf5"/>
+      `;
+    } else if (sc === 4) {
+      // Toy Workshop
+      bgLayer.innerHTML = `
+        <rect width="640" height="480" fill="url(#sc-workshop)"/>
+        <rect x="0" y="390" width="640" height="90" fill="#b45309"/>
+        <rect x="35" y="145" width="165" height="12" rx="4" fill="#e11d48"/>
+        <rect x="35" y="235" width="165" height="12" rx="4" fill="#e11d48"/>
+        <rect x="55" y="110" width="32" height="35" rx="4" fill="#16a34a"/>
+        <rect x="115" y="114" width="28" height="31" rx="4" fill="#facc15"/>
+        <rect x="65" y="200" width="34" height="35" rx="4" fill="#3b82f6"/>
+        <polygon points="530,115 455,245 605,245" fill="#16a34a"/>
+        <polygon points="530,180 440,315 620,315" fill="#15803d"/>
+        <polygon points="530,245 425,390 635,390" fill="#166534"/>
+      `;
+    } else if (sc === 5) {
+      // Sunny Alpine Peaks
+      bgLayer.innerHTML = `
+        <rect width="640" height="480" fill="url(#sc-alpine)"/>
+        <circle cx="525" cy="85" r="38" fill="#fde047"/>
+        <polygon points="15,390 185,150 355,390" fill="#64748b"/>
+        <polygon points="185,150 138,220 168,208 185,230 205,208 232,220" fill="#ffffff"/>
+        <polygon points="285,390 470,130 650,390" fill="#475569"/>
+        <polygon points="470,130 412,212 448,198 470,224 495,198 528,212" fill="#ffffff"/>
+        <path d="M0 385 Q320 355 640 385 V480 H0 Z" fill="#ffffff"/>
+      `;
+    } else {
+      // Default: Bright Snowy Nordic Village
+      bgLayer.innerHTML = `
+        <rect width="640" height="480" fill="url(#sc-village)"/>
+        <circle cx="95" cy="80" r="38" fill="#fde047"/>
+        <circle cx="95" cy="80" r="48" fill="#fde047" opacity="0.28"/>
+        <ellipse cx="225" cy="85" rx="54" ry="20" fill="#ffffff" opacity="0.88"/>
+        <ellipse cx="485" cy="105" rx="64" ry="23" fill="#ffffff" opacity="0.88"/>
+        <polygon points="20,390 185,155 350,390" fill="#64748b"/>
+        <polygon points="185,155 138,225 168,214 185,236 205,214 232,225" fill="#ffffff"/>
+        <polygon points="300,390 480,135 650,390" fill="#475569"/>
+        <polygon points="480,135 422,218 458,205 480,230 505,205 538,218" fill="#ffffff"/>
+        <rect x="42" y="275" width="142" height="112" rx="4" fill="#dc2626"/>
+        <polygon points="30,275 113,208 196,275" fill="#ffffff"/>
+        <rect x="68" y="305" width="34" height="34" rx="4" fill="#fef08a" stroke="#ffffff" stroke-width="3"/>
+        <rect x="128" y="325" width="32" height="62" rx="3" fill="#78350f" stroke="#ffffff" stroke-width="2"/>
+        <path d="M0 385 Q320 355 640 385 V480 H0 Z" fill="#ffffff"/>
+      `;
+    }
+  }
+
+  function renderBanner() {
+    if (!state.bannerVisible || !state.bannerText.trim()) {
+      bannerLayer.innerHTML = '';
+      return;
+    }
+    const safe = state.bannerText.replace(/[<>&"]/g, '');
+    bannerLayer.innerHTML = `
+      <g transform="translate(320, 44)">
+        <rect x="-175" y="-20" width="350" height="40" rx="14" fill="#fffbeb" stroke="#dc2626" stroke-width="3"/>
+        <text x="0" y="6" text-anchor="middle" font-family="Georgia, serif" font-size="19.5" font-weight="bold" fill="#991b1b">${safe}</text>
+      </g>
+    `;
+  }
+
+  function renderSanta() {
+    const coatUrl = `url(#coat-${state.coat})`;
+    const crease = coatDarkShades[state.coat] || '#991b1b';
+    const skinUrl = `url(#skin-${state.skin})`;
+
+    // 1. Back Sack (Pose 0)
+    if (state.pose === 0) {
+      pBack.innerHTML = `
+        <path d="M-45 -55 C-115 -75 -135 35 -75 85 C-55 98 -35 80 -35 50 Z" fill="#92400e" stroke="#78350f" stroke-width="3"/>
+        <path d="M-58 -52 L-72 -74 L-45 -68 L-38 -82 L-32 -62" fill="#b45309"/>
+        <rect x="-25" y="-22" width="22" height="24" rx="4" fill="#16a34a" transform="rotate(-18 -25 -22)"/>
+        <rect x="-82" y="-32" width="22" height="22" rx="4" fill="#facc15" transform="rotate(-25 -82 -32)"/>
+      `;
+    } else {
+      pBack.innerHTML = '';
+    }
+
+    // 2. Boots & Belt Configs
+    const bootConfigs = [
+      { belt: '#18181b', buckle: 'url(#gold-metal)', boot: 'url(#boot-leather)', trim: 'url(#fur-plush)' },
+      { belt: '#451a03', buckle: 'url(#gold-metal)', boot: 'url(#boot-brown)', trim: '#fef3c7' },
+      { belt: '#ffffff', buckle: '#dc2626', boot: 'url(#boot-leather)', trim: 'url(#fur-plush)' },
+      { belt: '#14532d', buckle: 'url(#gold-metal)', boot: '#14532d', trim: 'url(#fur-plush)' },
+      { belt: '#991b1b', buckle: 'url(#gold-metal)', boot: 'url(#boot-brown)', trim: 'url(#fur-plush)' },
+      { belt: '#1e3a8a', buckle: '#e2e8f0', boot: 'url(#boot-leather)', trim: '#e2e8f0' }
+    ];
+    const bc = bootConfigs[state.boots] || bootConfigs[0];
+
+    pBoots.innerHTML = `
+      <path d="M-46 110 L-52 154 L-14 154 L-12 110 Z" fill="${crease}"/>
+      <path d="M12 110 L14 154 L52 154 L46 110 Z" fill="${crease}"/>
+      <rect x="-56" y="140" width="44" height="14" rx="7" fill="${bc.trim}"/>
+      <rect x="12" y="140" width="44" height="14" rx="7" fill="${bc.trim}"/>
+      <path d="M-55 150 H-12 V170 C-12 176 -17 180 -24 180 H-64 C-72 180 -76 174 -74 167 C-72 158 -64 153 -55 150 Z" fill="${bc.boot}"/>
+      <path d="M12 150 H55 C64 153 72 158 74 167 C76 174 72 180 64 180 H24 C17 180 12 176 12 170 Z" fill="${bc.boot}"/>
+      <path d="M-63 165 Q-51 159 -39 161" stroke="rgba(255,255,255,0.38)" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M39 161 Q51 159 63 165" stroke="rgba(255,255,255,0.38)" stroke-width="3" stroke-linecap="round" fill="none"/>
+    `;
+
+    // 3. Velvet Coat
+    pCoat.innerHTML = `
+      <path d="M-58 -58 C-78 5 -86 85 -74 126 C-35 136 35 136 74 126 C86 85 78 5 58 -58 Z" fill="${coatUrl}"/>
+      <path d="M-36 -35 C-42 25 -44 80 -38 125" stroke="${crease}" stroke-width="3" opacity="0.38" fill="none"/>
+      <path d="M36 -35 C42 25 44 80 38 125" stroke="${crease}" stroke-width="3" opacity="0.38" fill="none"/>
+      <path d="M-12 -58 H12 V132 H-12 Z" fill="url(#fur-plush)"/>
+      <path d="M-78 116 C-35 128 35 128 78 116 L75 134 C35 144 -35 144 -75 134 Z" fill="url(#fur-plush)"/>
+      <circle cx="0" cy="-16" r="5.5" fill="url(#gold-metal)"/>
+      <circle cx="0" cy="14" r="5.5" fill="url(#gold-metal)"/>
+      <circle cx="0" cy="86" r="5.5" fill="url(#gold-metal)"/>
+    `;
+
+    // 4. Belt
+    pBelt.innerHTML = `
+      <path d="M-75 44 Q0 54 75 44 L77 64 Q0 74 -77 64 Z" fill="${bc.belt}"/>
+      <rect x="-22" y="41" width="44" height="32" rx="7" fill="none" stroke="${bc.buckle}" stroke-width="7"/>
+      <line x1="-6" y1="57" x2="8" y2="57" stroke="${bc.buckle}" stroke-width="5" stroke-linecap="round"/>
+    `;
+
+    // 5. Arms & Poses
+    if (state.pose === 0) {
+      pArms.innerHTML = `
+        <path d="M-56 -38 C-86 -10 -82 32 -54 34" stroke="${coatUrl}" stroke-width="26" stroke-linecap="round" fill="none"/>
+        <circle cx="-54" cy="34" r="14" fill="url(#fur-plush)"/>
+        <circle cx="-46" cy="34" r="13" fill="#16a34a"/>
+        <path d="M56 -38 C88 -4 96 34 84 56" stroke="${coatUrl}" stroke-width="26" stroke-linecap="round" fill="none"/>
+        <circle cx="84" cy="56" r="14" fill="url(#fur-plush)"/>
+        <circle cx="82" cy="66" r="13" fill="#16a34a"/>
+      `;
+    } else if (state.pose === 1) {
+      pArms.innerHTML = `
+        <path d="M-56 -38 C-86 -4 -92 34 -80 56" stroke="${coatUrl}" stroke-width="26" stroke-linecap="round" fill="none"/>
+        <circle cx="-80" cy="56" r="14" fill="url(#fur-plush)"/>
+        <circle cx="-78" cy="66" r="13" fill="#dc2626"/>
+        <path d="M56 -38 C90 -52 104 -78 96 -98" stroke="${coatUrl}" stroke-width="26" stroke-linecap="round" fill="none"/>
+        <circle cx="96" cy="-98" r="14" fill="url(#fur-plush)"/>
+        <circle cx="95" cy="-109" r="14" fill="${skinUrl}"/>
+      `;
+    } else if (state.pose === 2) {
+      pArms.innerHTML = `
+        <path d="M-56 -38 C-84 -6 -76 26 -44 28" stroke="${coatUrl}" stroke-width="26" stroke-linecap="round" fill="none"/>
+        <path d="M56 -38 C84 -6 76 26 44 28" stroke="${coatUrl}" stroke-width="26" stroke-linecap="round" fill="none"/>
+        <rect x="-32" y="2" width="64" height="52" rx="6" fill="#16a34a"/>
+        <rect x="-6" y="2" width="12" height="52" fill="#facc15"/>
+        <rect x="-32" y="22" width="64" height="12" fill="#facc15"/>
+        <circle cx="-44" cy="28" r="13" fill="url(#fur-plush)"/>
+        <circle cx="44" cy="28" r="13" fill="url(#fur-plush)"/>
+      `;
+    } else if (state.pose === 3) {
+      pArms.innerHTML = `
+        <path d="M-56 -38 C-84 -6 -76 28 -46 30" stroke="${coatUrl}" stroke-width="26" stroke-linecap="round" fill="none"/>
+        <path d="M56 -38 C84 -6 76 28 46 30" stroke="${coatUrl}" stroke-width="26" stroke-linecap="round" fill="none"/>
+        <rect x="-42" y="10" width="84" height="58" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+        <rect x="-48" y="6" width="96" height="9" rx="4.5" fill="#f59e0b"/>
+        <rect x="-48" y="64" width="96" height="9" rx="4.5" fill="#f59e0b"/>
+        <line x1="-26" y1="26" x2="26" y2="26" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="-26" y1="38" x2="22" y2="38" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="-26" y1="50" x2="18" y2="50" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="-46" cy="30" r="13" fill="url(#fur-plush)"/>
+        <circle cx="46" cy="30" r="13" fill="url(#fur-plush)"/>
+      `;
+    } else if (state.pose === 4) {
+      pArms.innerHTML = `
+        <path d="M-56 -38 C-86 -4 -92 34 -80 56" stroke="${coatUrl}" stroke-width="26" stroke-linecap="round" fill="none"/>
+        <circle cx="-80" cy="56" r="14" fill="url(#fur-plush)"/>
+        <path d="M56 -38 C92 -28 106 -44 102 -64" stroke="${coatUrl}" stroke-width="26" stroke-linecap="round" fill="none"/>
+        <circle cx="102" cy="-64" r="14" fill="url(#fur-plush)"/>
+        <path d="M88 -74 L116 -74 L124 -48 L80 -48 Z" fill="url(#gold-metal)"/>
+        <circle cx="102" cy="-45" r="6" fill="#92400e"/>
+      `;
+    } else {
+      pArms.innerHTML = `
+        <path d="M-56 -38 C-86 -4 -92 34 -80 56" stroke="${coatUrl}" stroke-width="26" stroke-linecap="round" fill="none"/>
+        <circle cx="-80" cy="56" r="14" fill="url(#fur-plush)"/>
+        <path d="M56 -38 C94 -22 110 -34 108 -54" stroke="${coatUrl}" stroke-width="26" stroke-linecap="round" fill="none"/>
+        <circle cx="108" cy="-54" r="14" fill="url(#fur-plush)"/>
+        <line x1="108" y1="-54" x2="108" y2="-34" stroke="#facc15" stroke-width="3"/>
+        <rect x="94" y="-34" width="28" height="36" rx="5" fill="#fef08a" stroke="#92400e" stroke-width="3"/>
+        <circle cx="108" cy="-16" r="24" fill="#fde047" opacity="0.45"/>
+      `;
+    }
+
+    // 6. Lifelike Head & Facial Anatomy
+    pHead.innerHTML = `
+      <g transform="translate(0, -96)">
+        <path d="M-40 -2 C-50 -6 -52 14 -40 16 Z" fill="${skinUrl}"/>
+        <path d="M40 -2 C50 -6 52 14 40 16 Z" fill="${skinUrl}"/>
+        <path d="M-40 -14 C-42 -42 42 -42 40 -14 C42 12 28 34 0 36 C-28 34 -42 12 -40 -14 Z" fill="${skinUrl}"/>
+        <path d="M-15 -24 Q0 -27 15 -24" stroke="#9a5b2b" stroke-width="1.3" opacity="0.4" fill="none" stroke-linecap="round"/>
+        <path d="M-31 -4 L-36 -7 M-31 0 L-36 1" stroke="#9a5b2b" stroke-width="1.2" opacity="0.48" stroke-linecap="round"/>
+        <path d="M31 -4 L36 -7 M31 0 L36 1" stroke="#9a5b2b" stroke-width="1.2" opacity="0.48" stroke-linecap="round"/>
+        <ellipse cx="-23" cy="6" rx="12" ry="8" fill="url(#rosy-cheek)"/>
+        <ellipse cx="23" cy="6" rx="12" ry="8" fill="url(#rosy-cheek)"/>
+      </g>
+    `;
+
+    // 7. Beard & Mustache
+    const bFill = state.beard === 4 ? 'url(#beard-cream)' : 'url(#beard-silver)';
+    const stache = `<path d="M-34 15 C-22 2 -6 6 0 15 C6 6 22 2 34 15 C24 26 8 22 0 17 C-8 22 -24 26 -34 15 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>`;
+
+    if (state.beard === -1) {
+      pBeard.innerHTML = '';
+      pMouth.innerHTML = `<g transform="translate(0, -96)"><path d="M-14 20 Q0 30 14 20" stroke="#be123c" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>`;
+      pMustache.innerHTML = '';
+    } else if (state.beard === 1) {
+      pBeard.innerHTML = `<g transform="translate(0, -96)">
+        <path d="M-40 4 C-56 62 -36 122 0 132 C36 122 56 62 40 4 C24 24 -24 24 -40 4 Z" fill="${bFill}"/>
+        <path d="M-18 44 Q-10 88 0 115 M18 44 Q10 88 0 115" stroke="#cbd5e1" stroke-width="2.2" fill="none"/>
+      </g>`;
+      pMouth.innerHTML = `<g transform="translate(0, -96)"><path d="M-11 22 Q0 33 11 22 Z" fill="#9f1239"/></g>`;
+      pMustache.innerHTML = `<g transform="translate(0, -96)">${stache}</g>`;
+    } else if (state.beard === 2) {
+      pBeard.innerHTML = `<g transform="translate(0, -96)">
+        <circle cx="-32" cy="22" r="15" fill="#f8fafc"/><circle cx="32" cy="22" r="15" fill="#f8fafc"/>
+        <circle cx="-22" cy="44" r="18" fill="#f1f5f9"/><circle cx="22" cy="44" r="18" fill="#f1f5f9"/>
+        <circle cx="0" cy="56" r="22" fill="#e2e8f0"/><circle cx="0" cy="46" r="19" fill="#ffffff"/>
+      </g>`;
+      pMouth.innerHTML = `<g transform="translate(0, -96)"><path d="M-11 22 Q0 33 11 22 Z" fill="#9f1239"/></g>`;
+      pMustache.innerHTML = `<g transform="translate(0, -96)">${stache}</g>`;
+    } else if (state.beard === 3) {
+      pBeard.innerHTML = `<g transform="translate(0, -96)"><path d="M-15 28 Q0 52 15 28 Z" fill="${bFill}"/></g>`;
+      pMouth.innerHTML = `<g transform="translate(0, -96)"><path d="M-11 22 Q0 32 11 22 Z" fill="#9f1239"/></g>`;
+      pMustache.innerHTML = `<g transform="translate(0, -96)"><path d="M-38 10 C-28 24 -12 8 0 15 C12 8 28 24 38 10 C32 26 12 24 0 18 C-12 24 -32 26 -38 10 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/></g>`;
+    } else {
+      pBeard.innerHTML = `<g transform="translate(0, -96)">
+        <path d="M-40 -12 C-48 2 -46 22 -36 28 Z" fill="#f1f5f9"/>
+        <path d="M40 -12 C48 2 46 22 36 28 Z" fill="#f1f5f9"/>
+        <path d="M-39 6 C-52 46 -32 88 0 96 C32 88 52 46 39 6 C26 24 -26 24 -39 6 Z" fill="${bFill}"/>
+        <path d="M-24 38 C-16 64 -6 78 0 84 C6 78 16 64 24 38" stroke="#cbd5e1" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </g>`;
+      pMouth.innerHTML = `<g transform="translate(0, -96)"><path d="M-11 22 Q0 33 11 22 Z" fill="#9f1239"/></g>`;
+      pMustache.innerHTML = `<g transform="translate(0, -96)">${stache}</g>`;
+    }
+
+    // 8. Nose
+    pNose.innerHTML = `
+      <g transform="translate(0, -96)">
+        <ellipse cx="0" cy="4" rx="9" ry="7.5" fill="url(#nose-red)"/>
+        <ellipse cx="-2.5" cy="1.5" rx="3" ry="1.8" fill="#ffffff" opacity="0.72"/>
+      </g>
+    `;
+
+    // 9. Expressive Eyes
+    const brows = `
+      <path d="M-27 -16 Q-16 -24 -6 -16" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+      <path d="M6 -16 Q16 -24 27 -16" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+    `;
+    const irisCols = ['#0284c7', '#4a2c18', '#16a34a'];
+    if (state.eyes <= 2) {
+      const ic = irisCols[state.eyes];
+      pEyes.innerHTML = `<g transform="translate(0, -96)">${brows}
+        <ellipse cx="-15" cy="-7" rx="6.5" ry="5.5" fill="#ffffff"/><circle cx="-15" cy="-7" r="4" fill="${ic}"/><circle cx="-15" cy="-7" r="2.2" fill="#0f172a"/><circle cx="-13.5" cy="-8.5" r="1.4" fill="#ffffff"/>
+        <ellipse cx="15" cy="-7" rx="6.5" ry="5.5" fill="#ffffff"/><circle cx="15" cy="-7" r="4" fill="${ic}"/><circle cx="15" cy="-7" r="2.2" fill="#0f172a"/><circle cx="16.5" cy="-8.5" r="1.4" fill="#ffffff"/>
+      </g>`;
+    } else if (state.eyes === 3) {
+      pEyes.innerHTML = `<g transform="translate(0, -96)">${brows}
+        <path d="M-22 -6 Q-15 -14 -8 -6" stroke="#451a03" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M8 -6 Q15 -14 22 -6" stroke="#451a03" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </g>`;
+    } else if (state.eyes === 4) {
+      pEyes.innerHTML = `<g transform="translate(0, -96)">${brows}
+        <circle cx="-15" cy="-7" r="4.5" fill="#1e293b"/><circle cx="-13.5" cy="-8.5" r="1.5" fill="#fff"/>
+        <path d="M8 -6 Q15 -13 22 -6" stroke="#451a03" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </g>`;
+    } else {
+      pEyes.innerHTML = `<g transform="translate(0, -96)">${brows}
+        <ellipse cx="-15" cy="-7" rx="6.8" ry="6.5" fill="#ffffff"/><circle cx="-15" cy="-8" r="3.8" fill="#1e293b"/><circle cx="-13.5" cy="-9.5" r="1.5" fill="#fff"/>
+        <ellipse cx="15" cy="-7" rx="6.8" ry="6.5" fill="#ffffff"/><circle cx="15" cy="-8" r="3.8" fill="#1e293b"/><circle cx="16.5" cy="-9.5" r="1.5" fill="#fff"/>
+      </g>`;
+    }
+
+    // 10. Glasses
+    if (state.glasses === -1) {
+      pGlasses.innerHTML = '';
+    } else if (state.glasses === 0) {
+      pGlasses.innerHTML = `<g transform="translate(0, -96)">
+        <circle cx="-15" cy="-6" r="11" fill="rgba(255,255,255,0.28)" stroke="url(#gold-metal)" stroke-width="2.5"/>
+        <circle cx="15" cy="-6" r="11" fill="rgba(255,255,255,0.28)" stroke="url(#gold-metal)" stroke-width="2.5"/>
+        <path d="M-4 -6 Q0 -9 4 -6" stroke="url(#gold-metal)" stroke-width="2.5" fill="none"/>
+      </g>`;
+    } else if (state.glasses === 1) {
+      pGlasses.innerHTML = `<g transform="translate(0, -96)">
+        <path d="M-25 -7 H-5 C-5 3 -25 3 -25 -7 Z" fill="rgba(255,255,255,0.35)" stroke="#92400e" stroke-width="2.5"/>
+        <path d="M5 -7 H25 C25 3 5 3 5 -7 Z" fill="rgba(255,255,255,0.35)" stroke="#92400e" stroke-width="2.5"/>
+        <line x1="-5" y1="-6" x2="5" y2="-6" stroke="#92400e" stroke-width="2.5"/>
+      </g>`;
+    } else if (state.glasses === 2) {
+      pGlasses.innerHTML = `<g transform="translate(0, -96)">
+        <path d="M-29 -12 H-4 L-6 1 C-10 4 -24 4 -27 1 Z" fill="#111827" stroke="#f59e0b" stroke-width="1.5"/>
+        <path d="M4 -12 H29 L27 1 C24 4 10 4 6 1 Z" fill="#111827" stroke="#f59e0b" stroke-width="1.5"/>
+        <line x1="-4" y1="-9" x2="4" y2="-9" stroke="#f59e0b" stroke-width="2.5"/>
+      </g>`;
+    } else if (state.glasses === 3) {
+      pGlasses.innerHTML = `<g transform="translate(0, -96)">
+        <circle cx="15" cy="-7" r="11.5" fill="rgba(255,255,255,0.25)" stroke="url(#gold-metal)" stroke-width="2.5"/>
+        <path d="M26 -3 Q34 15 28 34" stroke="url(#gold-metal)" stroke-width="1.5" fill="none"/>
+      </g>`;
+    } else {
+      pGlasses.innerHTML = `<g transform="translate(0, -96)">
+        <polygon points="-15,-18 -12,-10 -3,-10 -10,-5 -8,3 -15,-2 -22,3 -20,-5 -27,-10 -18,-10" fill="#dc2626"/>
+        <polygon points="15,-18 18,-10 27,-10 20,-5 22,3 15,-2 8,3 10,-5 3,-10 12,-10" fill="#dc2626"/>
+      </g>`;
+    }
+
+    // 11. Hat
+    if (state.hat === -1) {
+      pHat.innerHTML = `<g transform="translate(0, -96)"><path d="M-36 -22 C-25 -42 25 -42 36 -22 C20 -28 -20 -28 -36 -22 Z" fill="#f8fafc"/></g>`;
+    } else if (state.hat === 0) {
+      pHat.innerHTML = `<g transform="translate(0, -96)">
+        <path d="M-39 -22 C-34 -76 26 -82 58 -36 C64 -26 56 -14 44 -20 C26 -38 -15 -34 -39 -22 Z" fill="${coatUrl}"/>
+        <circle cx="58" cy="-24" r="13" fill="url(#fur-plush)"/>
+        <path d="M-44 -28 C-15 -36 15 -36 44 -28 C47 -20 45 -13 40 -12 C14 -20 -14 -20 -40 -12 C-45 -13 -47 -20 -44 -28 Z" fill="url(#fur-plush)"/>
+      </g>`;
+    } else if (state.hat === 1) {
+      pHat.innerHTML = `<g transform="translate(0, -96)">
+        <path d="M-39 -22 C-34 -76 26 -82 58 -36 C64 -26 56 -14 44 -20 C26 -38 -15 -34 -39 -22 Z" fill="url(#coat-1)"/>
+        <circle cx="58" cy="-24" r="13" fill="url(#fur-plush)"/>
+        <path d="M-44 -28 C-15 -36 15 -36 44 -28 C47 -20 45 -13 40 -12 C14 -20 -14 -20 -40 -12 C-45 -13 -47 -20 -44 -28 Z" fill="url(#fur-plush)"/>
+      </g>`;
+    } else if (state.hat === 2) {
+      pHat.innerHTML = `<g transform="translate(0, -96)">
+        <rect x="-28" y="-76" width="56" height="52" rx="4" fill="#1e293b"/>
+        <rect x="-28" y="-38" width="56" height="10" fill="#dc2626"/>
+        <ellipse cx="0" cy="-24" rx="48" ry="9" fill="#0f172a"/>
+        <circle cx="22" cy="-34" r="4" fill="#ef4444"/><circle cx="27" cy="-31" r="3.5" fill="#ef4444"/>
+      </g>`;
+    } else if (state.hat === 3) {
+      pHat.innerHTML = `<g transform="translate(0, -96)">
+        <path d="M-34 -22 L-38 -60 L-18 -40 L0 -68 L18 -40 L38 -60 L34 -22 Z" fill="url(#gold-metal)" stroke="#92400e" stroke-width="1.5"/>
+        <circle cx="0" cy="-35" r="4.5" fill="#dc2626"/><circle cx="-20" cy="-33" r="3.5" fill="#2563eb"/><circle cx="20" cy="-33" r="3.5" fill="#16a34a"/>
+      </g>`;
+    } else {
+      pHat.innerHTML = `<g transform="translate(0, -96)">
+        <path d="M-20 -30 L-34 -74 M-28 -54 L-44 -60 M-25 -44 L-14 -54" stroke="#92400e" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M20 -30 L34 -74 M28 -54 L44 -60 M25 -44 L14 -54" stroke="#92400e" stroke-width="6.5" stroke-linecap="round"/>
+      </g>`;
+    }
+  }
+
+  function renderFx() {
+    let out = '';
+    if (state.lights) {
+      const cols = ['#facc15', '#ef4444', '#38bdf8', '#22c55e', '#f472b6'];
+      out += `<path d="M0 8 Q160 32 320 10 T640 12" stroke="#334155" stroke-width="2.5" fill="none"/>`;
+      for (let i = 0; i < 16; i++) {
+        const lx = 20 + i * 40;
+        const ly = 15 + Math.sin(i * 0.85) * 8;
+        out += `<circle class="bulb-p" cx="${lx}" cy="${ly}" r="5.5" fill="${cols[i % cols.length]}" style="animation-delay:${(i * 0.2).toFixed(2)}s"/>`;
+      }
+    }
+    if (state.snow) {
+      for (let i = 0; i < 36; i++) {
+        const sx = (i * 59 + 17) % 640;
+        const sr = (i % 3) + 2;
+        const dur = 4.2 + (i % 5) * 0.85;
+        const del = -(i * 0.35);
+        out += `<circle class="snow-p" cx="${sx}" cy="0" r="${sr}" fill="#ffffff" opacity="0.88" style="animation-duration:${dur}s;animation-delay:${del}s"/>`;
+      }
+    }
+    fxLayer.innerHTML = out;
+  }
+
+  function renderAccessories() {
+    accLayer.innerHTML = state.accessories.map((a, idx) => {
+      const isSel = idx === state.selectedAcc;
+      const flipT = a.flip ? `translate(${a.x * 2}, 0) scale(-1, 1)` : '';
+      const ring = isSel ? `<circle cx="${a.x}" cy="${a.y}" r="${a.size * 0.62}" fill="rgba(255,255,255,0.28)" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>` : '';
+      return `<g class="placed-acc" data-idx="${idx}">${ring}<text x="${a.x}" y="${a.y}" font-size="${a.size}" text-anchor="middle" dominant-baseline="central" transform="${flipT}">${a.emoji}</text></g>`;
+    }).join('');
+
+    const hasSel = state.selectedAcc !== null && state.accessories[state.selectedAcc];
+    ['a-plus', 'a-minus', 'a-flip', 'a-del'].forEach(id => {
+      shadow.getElementById(id).disabled = !hasSel;
+    });
+  }
+
+  function syncAll() {
+    shadow.querySelectorAll('#scene-strip .scene-thumb').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(Number(btn.dataset.scene) === state.scene));
+    });
+    shadow.querySelectorAll('[data-cat]').forEach(row => {
+      const cat = row.dataset.cat;
+      row.querySelectorAll('.thumb-btn').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(Number(btn.dataset.v) === state[cat]));
+      });
+    });
+    shadow.getElementById('btn-snow').setAttribute('aria-pressed', String(state.snow));
+    shadow.getElementById('btn-lights').setAttribute('aria-pressed', String(state.lights));
+    shadow.getElementById('toggle-banner').setAttribute('aria-pressed', String(state.bannerVisible));
+    renderBackground();
+    renderBanner();
+    renderSanta();
+    renderFx();
+    renderAccessories();
+  }
+
+  // Tabs
+  const tabSanta = shadow.getElementById('tab-santa');
+  const tabAcc = shadow.getElementById('tab-acc');
+  const panelSanta = shadow.getElementById('santa-panel');
+  const panelAcc = shadow.getElementById('acc-panel');
+
+  tabSanta.addEventListener('click', () => {
+    tabSanta.setAttribute('aria-selected', 'true');
+    tabAcc.setAttribute('aria-selected', 'false');
+    panelSanta.classList.remove('hidden');
+    panelAcc.classList.remove('active');
+  });
+
+  tabAcc.addEventListener('click', () => {
+    tabAcc.setAttribute('aria-selected', 'true');
+    tabSanta.setAttribute('aria-selected', 'false');
+    panelSanta.classList.add('hidden');
+    panelAcc.classList.add('active');
+  });
+
+  shadow.querySelectorAll('[data-cat]').forEach(row => {
+    row.addEventListener('click', e => {
+      const btn = e.target.closest('.thumb-btn');
+      if (!btn) return;
+      pushHistory();
+      state[row.dataset.cat] = Number(btn.dataset.v);
+      syncAll();
+    });
+  });
+
+  shadow.getElementById('scene-strip').addEventListener('click', e => {
+    const thumb = e.target.closest('.scene-thumb');
+    if (!thumb) return;
+    pushHistory();
+    state.scene = Number(thumb.dataset.scene);
+    syncAll();
+  });
+
+  shadow.getElementById('banner-input').addEventListener('input', e => {
+    state.bannerText = e.target.value;
+    renderBanner();
+  });
+  shadow.getElementById('toggle-banner').addEventListener('click', () => {
+    state.bannerVisible = !state.bannerVisible;
+    syncAll();
+  });
+
+  shadow.querySelector('.sz-group').addEventListener('click', e => {
+    const btn = e.target.closest('[data-sz]');
+    if (!btn) return;
+    state.accSize = Number(btn.dataset.sz);
+    shadow.querySelectorAll('[data-sz]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+  });
+
+  shadow.getElementById('acc-grid').addEventListener('click', e => {
+    const tile = e.target.closest('.acc-tile');
+    if (!tile) return;
+    pushHistory();
+    state.accessories.push({
+      emoji: tile.textContent.trim(),
+      x: 140 + Math.random() * 360,
+      y: 140 + Math.random() * 240,
+      size: state.accSize,
+      flip: false
+    });
+    state.selectedAcc = state.accessories.length - 1;
+    renderAccessories();
+  });
+
+  shadow.getElementById('a-plus').addEventListener('click', () => {
+    if (state.selectedAcc === null) return;
+    pushHistory();
+    state.accessories[state.selectedAcc].size = Math.min(130, state.accessories[state.selectedAcc].size + 10);
+    renderAccessories();
+  });
+  shadow.getElementById('a-minus').addEventListener('click', () => {
+    if (state.selectedAcc === null) return;
+    pushHistory();
+    state.accessories[state.selectedAcc].size = Math.max(24, state.accessories[state.selectedAcc].size - 10);
+    renderAccessories();
+  });
+  shadow.getElementById('a-flip').addEventListener('click', () => {
+    if (state.selectedAcc === null) return;
+    pushHistory();
+    state.accessories[state.selectedAcc].flip = !state.accessories[state.selectedAcc].flip;
+    renderAccessories();
+  });
+  shadow.getElementById('a-del').addEventListener('click', () => {
+    if (state.selectedAcc === null) return;
+    pushHistory();
+    state.accessories.splice(state.selectedAcc, 1);
+    state.selectedAcc = null;
+    renderAccessories();
+  });
+  shadow.getElementById('a-clear').addEventListener('click', () => {
+    if (!state.accessories.length) return;
+    pushHistory();
+    state.accessories = [];
+    state.selectedAcc = null;
+    renderAccessories();
+  });
+
+  let dragIdx = null;
+  const toPoint = e => {
+    const r = svg.getBoundingClientRect();
+    return {
+      x: ((e.clientX - r.left) / r.width) * 640,
+      y: ((e.clientY - r.top) / r.height) * 480
+    };
+  };
+
+  svg.addEventListener('pointerdown', e => {
+    const target = e.target.closest('.placed-acc');
+    if (!target) {
+      if (state.selectedAcc !== null) {
+        state.selectedAcc = null;
+        renderAccessories();
+      }
+      return;
+    }
+    pushHistory();
+    dragIdx = Number(target.dataset.idx);
+    state.selectedAcc = dragIdx;
+    renderAccessories();
+    svg.setPointerCapture(e.pointerId);
+  });
+
+  svg.addEventListener('pointermove', e => {
+    if (dragIdx === null) return;
+    const pt = toPoint(e);
+    state.accessories[dragIdx].x = pt.x;
+    state.accessories[dragIdx].y = pt.y;
+    renderAccessories();
+  });
+
+  svg.addEventListener('pointerup', () => {
+    if (dragIdx === null) return;
+    const a = state.accessories[dragIdx];
+    if (a.x < -10 || a.x > 650 || a.y < -10 || a.y > 490) {
+      state.accessories.splice(dragIdx, 1);
+      state.selectedAcc = null;
+      renderAccessories();
+    }
+    dragIdx = null;
+  });
+
+  shadow.getElementById('btn-snow').addEventListener('click', () => {
+    pushHistory();
+    state.snow = !state.snow;
+    syncAll();
+  });
+  shadow.getElementById('btn-lights').addEventListener('click', () => {
+    pushHistory();
+    state.lights = !state.lights;
+    syncAll();
+  });
+  shadow.getElementById('btn-undo').addEventListener('click', () => {
+    if (!undoStack.length) return;
+    Object.assign(state, undoStack.pop());
+    syncAll();
+  });
+  shadow.getElementById('btn-surprise').addEventListener('click', () => {
+    pushHistory();
+    state.scene = Math.floor(Math.random() * 6);
+    state.pose = Math.floor(Math.random() * 6);
+    state.skin = Math.floor(Math.random() * 6);
+    state.eyes = Math.floor(Math.random() * 6);
+    state.glasses = Math.random() > 0.45 ? Math.floor(Math.random() * 5) : -1;
+    state.beard = Math.floor(Math.random() * 5);
+    state.coat = Math.floor(Math.random() * 6);
+    state.boots = Math.floor(Math.random() * 6);
+    state.hat = Math.floor(Math.random() * 5);
+    syncAll();
+  });
+  shadow.getElementById('btn-reset').addEventListener('click', () => {
+    pushHistory();
+    Object.assign(state, {
+      scene: 0, snow: true, lights: true,
+      pose: 0, skin: 0, eyes: 0, glasses: -1, beard: 0, coat: 0, boots: 0, hat: 0,
+      bannerVisible: true, bannerText: 'Καλά Χριστούγεννα!',
+      selectedAcc: null, accessories: []
+    });
+    shadow.getElementById('banner-input').value = state.bannerText;
+    syncAll();
+  });
+
+  let audioCtx = null, timer = null, playing = false;
+  const melody = [330,330,330,0, 330,330,330,0, 330,392,262,294,330,0,0,0, 349,349,349,349, 349,330,330,330, 330,294,294,330,294,0,392,0];
+  let step = 0;
+  shadow.getElementById('btn-music').addEventListener('click', e => {
+    const btn = e.currentTarget;
+    if (playing) {
+      clearInterval(timer);
+      playing = false;
+      btn.setAttribute('aria-pressed', 'false');
+    } else {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      playing = true;
+      btn.setAttribute('aria-pressed', 'true');
+      timer = setInterval(() => {
+        const f = melody[step % melody.length];
+        step++;
+        if (f > 0) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.value = f;
+          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.24);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.25);
+        }
+      }, 260);
+    }
+  });
+
+  const exportModal = shadow.getElementById('export-modal');
+  const exportPreview = shadow.getElementById('export-preview');
+  const exportLink = shadow.getElementById('export-link');
+  shadow.getElementById('export-close').addEventListener('click', () => exportModal.close());
+
+  shadow.getElementById('btn-download').addEventListener('click', () => {
+    const prevSel = state.selectedAcc;
+    state.selectedAcc = null;
+    renderAccessories();
+
+    const clone = svg.cloneNode(true);
+    const fx = clone.querySelector('#fx-layer');
+    fx.innerHTML = '';
+    if (state.lights) {
+      const cols = ['#facc15', '#ef4444', '#38bdf8', '#22c55e', '#f472b6'];
+      fx.innerHTML += `<path d="M0 8 Q160 32 320 10 T640 12" stroke="#334155" stroke-width="2.5" fill="none"/>`;
+      for (let i = 0; i < 16; i++) {
+        fx.innerHTML += `<circle cx="${20 + i * 40}" cy="${15 + Math.sin(i * 0.85) * 8}" r="5.5" fill="${cols[i % cols.length]}"/>`;
+      }
+    }
+    if (state.snow) {
+      for (let i = 0; i < 36; i++) {
+        fx.innerHTML += `<circle cx="${(i * 59 + 17) % 640}" cy="${(i * 41 + 19) % 460}" r="${(i % 3) + 2}" fill="#ffffff" opacity="0.88"/>`;
+      }
+    }
+
+    const xml = new XMLSerializer().serializeToString(clone);
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1280;
+      canvas.height = 960;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, 1280, 960);
+      const dataUrl = canvas.toDataURL('image/png');
+      exportPreview.src = dataUrl;
+      exportLink.href = dataUrl;
+      const a = document.createElement('a');
+      a.download = 'agios-vasilis.png';
+      a.href = dataUrl;
+      a.click();
+      if (exportModal.showModal) exportModal.showModal();
+    };
+    img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(xml)));
+
+    state.selectedAcc = prevSel;
+    renderAccessories();
+  });
+
+  const fullscreen = shadow.getElementById('btn-fullscreen');
+  const board = shadow.querySelector('.game-board');
+  const isExpanded = () => document.fullscreenElement === host || host.hasAttribute('data-expanded');
+
+  function fitFullscreen() {
+    const expanded = isExpanded();
+    fullscreen.textContent = expanded ? '×' : '⛶';
+    fullscreen.title = expanded ? 'Έξοδος πλήρους οθόνης' : 'Πλήρης οθόνη';
+    fullscreen.setAttribute('aria-label', fullscreen.title);
+    fullscreen.setAttribute('aria-pressed', String(expanded));
+    board.style.zoom = '';
+    board.style.width = '';
+    if (!expanded) return;
+
+    const width = Math.max(1, Math.min(1120, host.clientWidth - 16));
+    board.style.width = width + 'px';
+    const height = board.getBoundingClientRect().height;
+    if (height > 0) board.style.zoom = Math.min(1, Math.max(1, host.clientHeight - 16) / height);
+  }
+
+  fullscreen.addEventListener('click', async () => {
+    if (document.fullscreenElement === host) {
+      await document.exitFullscreen();
+    } else if (host.hasAttribute('data-expanded')) {
+      host.removeAttribute('data-expanded');
+    } else {
+      try {
+        await host.requestFullscreen();
+      } catch {
+        host.setAttribute('data-expanded', '');
+      }
+    }
+    fitFullscreen();
+  });
+  document.addEventListener('fullscreenchange', fitFullscreen);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && host.hasAttribute('data-expanded')) {
+      host.removeAttribute('data-expanded');
+      fitFullscreen();
+    }
+  });
+  window.addEventListener('resize', fitFullscreen);
+  for (const tab of [tabSanta, tabAcc]) tab.addEventListener('click', fitFullscreen);
+
+  buildThumbnails();
+  syncAll();
+})();
+</script>
+</div>
