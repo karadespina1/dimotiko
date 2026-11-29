@@ -1,0 +1,1492 @@
+<div id="santa-atelier-bright-blogger" lang="el">
+<script>
+(() => {
+  const host = document.currentScript.parentElement;
+  if (host.shadowRoot) return;
+  const shadow = host.attachShadow({ mode: 'open' });
+
+  shadow.innerHTML = `
+<style>
+  * { box-sizing: border-box; }
+  :host {
+    display: block;
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #1f2937;
+    background: linear-gradient(155deg, #fffdf9 0%, #fff4e6 55%, #ffedd5 100%);
+    border-radius: 24px;
+    padding: 16px;
+    border: 3px solid #f59e0b;
+    box-shadow: 0 12px 32px rgba(217, 119, 6, 0.16);
+    user-select: none;
+    container-type: inline-size;
+  }
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px dashed #fcd34d;
+  }
+  .top-bar h2 {
+    margin: 0;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(22px, 3.8cqw, 32px);
+    color: #b91c1c;
+    text-shadow: 0 1px 0 #ffffff;
+  }
+  .top-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .act-btn {
+    border: 2px solid #fde68a;
+    background: #ffffff;
+    color: #92400e;
+    border-radius: 12px;
+    height: 38px;
+    padding: 0 11px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transition: all 0.14s ease;
+  }
+  .act-btn:hover {
+    transform: translateY(-1px);
+    border-color: #f59e0b;
+    background: #fffbeb;
+  }
+  .act-btn[aria-pressed="true"] {
+    background: #f59e0b;
+    color: #ffffff;
+    border-color: #d97706;
+  }
+  .act-btn.primary-save {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    border-color: #16a34a;
+    color: #ffffff;
+  }
+  .act-btn.primary-save:hover {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+  }
+
+  .main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  .canvas-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .stage-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 20px;
+    padding: 6px;
+    background: linear-gradient(135deg, #ef4444, #f59e0b, #10b981);
+    box-shadow: 0 10px 26px rgba(185, 28, 28, 0.18);
+  }
+  .stage-viewport {
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    background: #bae6fd;
+    touch-action: none;
+  }
+  svg#bright-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Quick FX & Sticker Inspector Bar below canvas */
+  .inspector-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: #ffffff;
+    border: 2px solid #fde68a;
+    border-radius: 14px;
+    padding: 7px 10px;
+  }
+  .fx-group, .selected-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+  }
+  .mini-tool {
+    border: 1.5px solid #e5e7eb;
+    background: #f9fafb;
+    color: #374151;
+    border-radius: 9px;
+    height: 34px;
+    min-width: 34px;
+    padding: 0 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: all 0.12s;
+  }
+  .mini-tool:hover:not(:disabled) {
+    border-color: #f59e0b;
+    background: #fffbeb;
+  }
+  .mini-tool[aria-pressed="true"] {
+    background: #fee2e2;
+    border-color: #ef4444;
+    color: #b91c1c;
+  }
+  .mini-tool:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  /* Right Controls Panel */
+  .controls-card {
+    background: #ffffff;
+    border: 2px solid #fde68a;
+    border-radius: 20px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+  }
+  .tab-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    background: #fef3c7;
+    padding: 4px;
+    border-radius: 13px;
+  }
+  .tab-item {
+    border: 0;
+    background: transparent;
+    color: #92400e;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: clamp(11px, 1.75cqw, 13px);
+    padding: 8px 3px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tab-item[aria-selected="true"] {
+    background: #dc2626;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(220, 38, 38, 0.28);
+  }
+  .panel-page {
+    display: none;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .panel-page.active {
+    display: flex;
+  }
+  .section-box {
+    background: #fffbeb;
+    border: 1.5px solid #fef3c7;
+    border-radius: 13px;
+    padding: 8px;
+  }
+  .section-title {
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #b45309;
+    margin-bottom: 6px;
+  }
+  .grid-6 {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+  }
+  .choice-btn {
+    aspect-ratio: 1;
+    border-radius: 10px;
+    border: 2px solid #fde68a;
+    background: #ffffff;
+    color: #1f2937;
+    font-size: clamp(15px, 2.3cqw, 19px);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: transform 0.1s, border-color 0.15s;
+  }
+  .choice-btn:hover {
+    transform: scale(1.06);
+    border-color: #f59e0b;
+  }
+  .choice-btn[aria-pressed="true"] {
+    border: 2.5px solid #dc2626;
+    background: #fee2e2;
+    box-shadow: 0 2px 6px rgba(220, 38, 38, 0.2);
+  }
+
+  .scenes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+  }
+  .scene-opt {
+    border: 2px solid #fde68a;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #374151;
+    padding: 9px 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.14s;
+  }
+  .scene-opt:hover {
+    border-color: #f59e0b;
+    background: #fefce8;
+  }
+  .scene-opt[aria-pressed="true"] {
+    border-color: #dc2626;
+    background: #fee2e2;
+    color: #991b1b;
+  }
+
+  .banner-input-row {
+    display: flex;
+    gap: 6px;
+  }
+  .banner-input {
+    flex: 1;
+    border: 2px solid #fde68a;
+    border-radius: 10px;
+    padding: 7px 10px;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #991b1b;
+    background: #ffffff;
+    outline: none;
+  }
+  .banner-input:focus {
+    border-color: #dc2626;
+  }
+
+  .props-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 7px;
+  }
+  .size-pills {
+    display: flex;
+    gap: 4px;
+  }
+  .sz-btn {
+    border: 1.5px solid #fde68a;
+    background: #ffffff;
+    color: #92400e;
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .sz-btn[aria-pressed="true"] {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #ffffff;
+  }
+  .props-matrix {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+  .prop-item {
+    aspect-ratio: 1;
+    border-radius: 11px;
+    border: 1.5px solid #fde68a;
+    background: #ffffff;
+    font-size: clamp(20px, 3.2cqw, 26px);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.12s;
+  }
+  .prop-item:hover {
+    transform: scale(1.08);
+    border-color: #dc2626;
+    background: #fef2f2;
+  }
+
+  .placed-item {
+    cursor: grab;
+    touch-action: none;
+  }
+  .placed-item:active {
+    cursor: grabbing;
+  }
+
+  @keyframes snowDrift {
+    0% { transform: translate(0, -15px); }
+    50% { transform: translate(14px, 235px); }
+    100% { transform: translate(-8px, 485px); }
+  }
+  @keyframes bulbTwinkle {
+    0% { opacity: 0.55; }
+    100% { opacity: 1; }
+  }
+  .snow-flake { animation: snowDrift linear infinite; }
+  .bulb-dot { animation: bulbTwinkle 1.4s ease-in-out infinite alternate; }
+
+  @container (max-width: 700px) {
+    .main-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="top-bar">
+  <h2>🎅 Το Φωτεινό Εργαστήρι του Άη Βασίλη</h2>
+  <div class="top-actions">
+    <button class="act-btn" id="btn-magic" title="Τυχαίος Άγιος Βασίλης">🎲 Τυχαίο</button>
+    <button class="act-btn" id="btn-undo" title="Αναίρεση">↩️</button>
+    <button class="act-btn" id="btn-reset" title="Επαναφορά">🔄</button>
+    <button class="act-btn primary-save" id="btn-save" title="Αποθήκευση Εικόνας">💾 Αποθήκευση</button>
+  </div>
+</div>
+
+<div class="main-grid">
+  <div class="canvas-col">
+    <div class="stage-frame">
+      <div class="stage-viewport">
+        <svg id="bright-svg" viewBox="0 0 640 480" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Lifelike Skin & Shading Gradients -->
+            <radialGradient id="face-skin" cx="42%" cy="35%" r="62%">
+              <stop offset="0%" stop-color="#ffeadb"/>
+              <stop offset="60%" stop-color="#f8c5a0"/>
+              <stop offset="100%" stop-color="#d99468"/>
+            </radialGradient>
+            <radialGradient id="rosy-cheek" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.58"/>
+              <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="nose-berry" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#fda4af"/>
+              <stop offset="48%" stop-color="#e11d48"/>
+              <stop offset="100%" stop-color="#881337"/>
+            </radialGradient>
+            <linearGradient id="silver-beard" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="68%" stop-color="#f1f5f9"/>
+              <stop offset="100%" stop-color="#cbd5e1"/>
+            </linearGradient>
+            <linearGradient id="plush-fur" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#e2e8f0"/>
+            </linearGradient>
+            <linearGradient id="gold-metal" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fef08a"/>
+              <stop offset="50%" stop-color="#eab308"/>
+              <stop offset="100%" stop-color="#a16207"/>
+            </linearGradient>
+            <linearGradient id="leather-boot" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#18181b"/>
+              <stop offset="38%" stop-color="#3f3f46"/>
+              <stop offset="100%" stop-color="#09090b"/>
+            </linearGradient>
+
+            <!-- Vibrant Velvet Suit Gradients -->
+            <linearGradient id="suit-0" x1="0" y1="0" x2="1" y2="0.4">
+              <stop offset="0%" stop-color="#b91c1c"/>
+              <stop offset="45%" stop-color="#ef4444"/>
+              <stop offset="100%" stop-color="#991b1b"/>
+            </linearGradient>
+            <linearGradient id="suit-1" x1="0" y1="0" x2="1" y2="0.4">
+              <stop offset="0%" stop-color="#15803d"/>
+              <stop offset="45%" stop-color="#22c55e"/>
+              <stop offset="100%" stop-color="#166534"/>
+            </linearGradient>
+            <linearGradient id="suit-2" x1="0" y1="0" x2="1" y2="0.4">
+              <stop offset="0%" stop-color="#1d4ed8"/>
+              <stop offset="45%" stop-color="#3b82f6"/>
+              <stop offset="100%" stop-color="#1e40af"/>
+            </linearGradient>
+            <linearGradient id="suit-3" x1="0" y1="0" x2="1" y2="0.4">
+              <stop offset="0%" stop-color="#7e22ce"/>
+              <stop offset="45%" stop-color="#a855f7"/>
+              <stop offset="100%" stop-color="#6b21a8"/>
+            </linearGradient>
+            <linearGradient id="suit-4" x1="0" y1="0" x2="1" y2="0.4">
+              <stop offset="0%" stop-color="#b45309"/>
+              <stop offset="45%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#92400e"/>
+            </linearGradient>
+            <linearGradient id="suit-5" x1="0" y1="0" x2="1" y2="0.4">
+              <stop offset="0%" stop-color="#0e7490"/>
+              <stop offset="45%" stop-color="#06b6d4"/>
+              <stop offset="100%" stop-color="#155e75"/>
+            </linearGradient>
+
+            <!-- Bright Cheerful Backgrounds -->
+            <linearGradient id="sky-sunny-snow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="60%" stop-color="#bae6fd"/>
+              <stop offset="100%" stop-color="#f0f9ff"/>
+            </linearGradient>
+            <linearGradient id="sky-warm-room" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fef3c7"/>
+              <stop offset="100%" stop-color="#fde68a"/>
+            </linearGradient>
+            <linearGradient id="sky-candy" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fbcfe8"/>
+              <stop offset="55%" stop-color="#fce7f3"/>
+              <stop offset="100%" stop-color="#fff1f2"/>
+            </linearGradient>
+            <linearGradient id="sky-starlight" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1e3a8a"/>
+              <stop offset="65%" stop-color="#3b82f6"/>
+              <stop offset="100%" stop-color="#93c5fd"/>
+            </linearGradient>
+
+            <filter id="drop-sh" x="-15%" y="-15%" width="130%" height="130%">
+              <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#1e293b" flood-opacity="0.25"/>
+            </filter>
+          </defs>
+
+          <!-- 1. Background Scene -->
+          <g id="layer-scene"></g>
+
+          <!-- 2. Wooden / Ribbon Greeting Sign -->
+          <g id="layer-banner"></g>
+
+          <!-- 3. Ground Shadow -->
+          <ellipse cx="320" cy="442" rx="108" ry="17" fill="rgba(15, 23, 42, 0.2)"/>
+
+          <!-- 4. Realistic Santa Character (Scalable & Movable horizontally) -->
+          <g id="santa-root" transform="translate(320, 262) scale(1)" filter="url(#drop-sh)">
+            <!-- Trousers & Polished Boots -->
+            <g id="santa-legs">
+              <path d="M-46 110 L-52 154 L-14 154 L-12 110 Z" fill="#7f1d1d"/>
+              <path d="M12 110 L14 154 L52 154 L46 110 Z" fill="#7f1d1d"/>
+              <rect x="-56" y="140" width="44" height="14" rx="7" fill="url(#plush-fur)"/>
+              <rect x="12" y="140" width="44" height="14" rx="7" fill="url(#plush-fur)"/>
+              <path d="M-55 150 H-12 V170 C-12 176 -17 180 -24 180 H-64 C-72 180 -76 174 -74 167 C-72 158 -64 153 -55 150 Z" fill="url(#leather-boot)"/>
+              <path d="M12 150 H55 C64 153 72 158 74 167 C76 174 72 180 64 180 H24 C17 180 12 176 12 170 Z" fill="url(#leather-boot)"/>
+              <path d="M-63 165 Q-51 159 -39 161" stroke="rgba(255,255,255,0.4)" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <path d="M39 161 Q51 159 63 165" stroke="rgba(255,255,255,0.4)" stroke-width="3" stroke-linecap="round" fill="none"/>
+            </g>
+
+            <!-- Back Accessory (Gift Sack / Cape) -->
+            <g id="santa-back"></g>
+
+            <!-- Coat -->
+            <g id="santa-coat"></g>
+
+            <!-- Belt -->
+            <g id="santa-belt"></g>
+
+            <!-- Arms & Poses -->
+            <g id="santa-arms"></g>
+
+            <!-- Realistic Head & Facial Anatomy -->
+            <g id="santa-head" transform="translate(0, -96)">
+              <!-- Ears -->
+              <path d="M-40 -2 C-50 -6 -52 14 -40 16 Z" fill="#e5a67c"/>
+              <path d="M40 -2 C50 -6 52 14 40 16 Z" fill="#e5a67c"/>
+              <!-- Face Contour -->
+              <path d="M-40 -14 C-42 -42 42 -42 40 -14 C42 12 28 34 0 36 C-28 34 -42 12 -40 -14 Z" fill="url(#face-skin)"/>
+              <!-- Subtle Smile Wrinkles & Forehead Lines -->
+              <path d="M-15 -24 Q0 -27 15 -24" stroke="#c27d54" stroke-width="1.3" opacity="0.42" fill="none" stroke-linecap="round"/>
+              <path d="M-31 -4 L-36 -7 M-31 0 L-36 1" stroke="#c27d54" stroke-width="1.2" opacity="0.5" stroke-linecap="round"/>
+              <path d="M31 -4 L36 -7 M31 0 L36 1" stroke="#c27d54" stroke-width="1.2" opacity="0.5" stroke-linecap="round"/>
+              <!-- Warm Rosy Cheeks -->
+              <ellipse cx="-23" cy="6" rx="12" ry="8" fill="url(#rosy-cheek)"/>
+              <ellipse cx="23" cy="6" rx="12" ry="8" fill="url(#rosy-cheek)"/>
+            </g>
+
+            <!-- Beard & Mustache -->
+            <g id="santa-beard" transform="translate(0, -96)"></g>
+
+            <!-- Eyes & Eyebrows -->
+            <g id="santa-eyes" transform="translate(0, -96)"></g>
+
+            <!-- Nose -->
+            <g id="santa-nose" transform="translate(0, -96)"></g>
+
+            <!-- Hat / Headwear -->
+            <g id="santa-hat" transform="translate(0, -96)"></g>
+          </g>
+
+          <!-- 5. Draggable Stickers Layer -->
+          <g id="layer-props"></g>
+
+          <!-- 6. Foreground Lights & Snow -->
+          <g id="layer-fx" pointer-events="none"></g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Rich Interactive Tools Bar -->
+    <div class="inspector-bar">
+      <div class="fx-group">
+        <button class="mini-tool" id="fx-snow" aria-pressed="true" title="Χιόνι">❄️</button>
+        <button class="mini-tool" id="fx-lights" aria-pressed="true" title="Γιορτινά Λαμπάκια">💡</button>
+        <button class="mini-tool" id="fx-sparkles" aria-pressed="false" title="Χρυσόσκονη">✨</button>
+        <button class="mini-tool" id="fx-music" aria-pressed="false" title="Χριστουγεννιάτικη Μελωδία">🎵</button>
+        <button class="mini-tool" id="santa-size-toggle" title="Μέγεθος Άη Βασίλη">🔍 Μέγεθος</button>
+      </div>
+      <div class="selected-tools">
+        <button class="mini-tool" id="prop-bigger" disabled title="Μεγέθυνση επιλεγμένου">➕</button>
+        <button class="mini-tool" id="prop-smaller" disabled title="Σμίκρυνση επιλεγμένου">➖</button>
+        <button class="mini-tool" id="prop-flip" disabled title="Αναστροφή επιλεγμένου">↔️</button>
+        <button class="mini-tool" id="prop-front" disabled title="Μπροστά">⬆️</button>
+        <button class="mini-tool" id="prop-delete" disabled title="Διαγραφή επιλεγμένου">🗑️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Control Studio -->
+  <div class="controls-card">
+    <div class="tab-strip" role="tablist">
+      <button class="tab-item" id="t-face" role="tab" aria-selected="true">🎅 Πρόσωπο</button>
+      <button class="tab-item" id="t-suit" role="tab" aria-selected="false">🧥 Στολή</button>
+      <button class="tab-item" id="t-bg" role="tab" aria-selected="false">🏔️ Σκηνικό</button>
+      <button class="tab-item" id="t-props" role="tab" aria-selected="false">🎁 Στολίδια</button>
+    </div>
+
+    <!-- TAB 1: FACE -->
+    <div class="panel-page active" id="p-face">
+      <div class="section-box">
+        <div class="section-title">Γενειάδα & Μουστάκι</div>
+        <div class="grid-6" data-prop="beard">
+          <button class="choice-btn" data-v="0" aria-pressed="true">🎅</button>
+          <button class="choice-btn" data-v="1" aria-pressed="false">🧔</button>
+          <button class="choice-btn" data-v="2" aria-pressed="false">〰️</button>
+          <button class="choice-btn" data-v="3" aria-pressed="false">☁️</button>
+          <button class="choice-btn" data-v="4" aria-pressed="false">🌀</button>
+          <button class="choice-btn" data-v="-1" aria-pressed="false">✕</button>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <div class="section-title">Μάτια & Γυαλιά</div>
+        <div class="grid-6" data-prop="eyes">
+          <button class="choice-btn" data-v="0" aria-pressed="true">👁️</button>
+          <button class="choice-btn" data-v="1" aria-pressed="false">😊</button>
+          <button class="choice-btn" data-v="2" aria-pressed="false">👓</button>
+          <button class="choice-btn" data-v="3" aria-pressed="false">😉</button>
+          <button class="choice-btn" data-v="4" aria-pressed="false">😎</button>
+          <button class="choice-btn" data-v="5" aria-pressed="false">🧐</button>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <div class="section-title">Μύτη</div>
+        <div class="grid-6" data-prop="nose">
+          <button class="choice-btn" data-v="0" aria-pressed="true">🔴</button>
+          <button class="choice-btn" data-v="1" aria-pressed="false">🍑</button>
+          <button class="choice-btn" data-v="2" aria-pressed="false">🩷</button>
+          <button class="choice-btn" data-v="3" aria-pressed="false">🟠</button>
+          <button class="choice-btn" data-v="4" aria-pressed="false">✨</button>
+          <button class="choice-btn" data-v="5" aria-pressed="false">❄️\</button>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <div class="section-title">Σκούφος & Καπέλο</div>
+        <div class="grid-6" data-prop="hat">
+          <button class="choice-btn" data-v="0" aria-pressed="true">🎅</button>
+          <button class="choice-btn" data-v="1" aria-pressed="false">🎩</button>
+          <button class="choice-btn" data-v="2" aria-pressed="false">👑</button>
+          <button class="choice-btn" data-v="3" aria-pressed="false">🧝</button>
+          <button class="choice-btn" data-v="4" aria-pressed="false">🦌</button>
+          <button class="choice-btn" data-v="-1" aria-pressed="false">✕</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: OUTFIT -->
+    <div class="panel-page" id="p-suit">
+      <div class="section-box">
+        <div class="section-title">Χρώμα Βελούδινης Στολής</div>
+        <div class="grid-6" data-prop="suit">
+          <button class="choice-btn" data-v="0" aria-pressed="true" style="background:#fee2e2">🔴</button>
+          <button class="choice-btn" data-v="1" aria-pressed="false" style="background:#dcfce7">🟢</button>
+          <button class="choice-btn" data-v="2" aria-pressed="false" style="background:#dbeafe">🔵</button>
+          <button class="choice-btn" data-v="3" aria-pressed="false" style="background:#f3e8ff">🟣</button>
+          <button class="choice-btn" data-v="4" aria-pressed="false" style="background:#fef3c7">🟡</button>
+          <button class="choice-btn" data-v="5" aria-pressed="false" style="background:#cffafe">🩵</button>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <div class="section-title">Ζώνη & Αγκράφα</div>
+        <div class="grid-6" data-prop="belt">
+          <button class="choice-btn" data-v="0" aria-pressed="true">🟨</button>
+          <button class="choice-btn" data-v="1" aria-pressed="false">⬜</button>
+          <button class="choice-btn" data-v="2" aria-pressed="false">🟥</button>
+          <button class="choice-btn" data-v="3" aria-pressed="false">🟩</button>
+          <button class="choice-btn" data-v="4" aria-pressed="false">🟫</button>
+          <button class="choice-btn" data-v="-1" aria-pressed="false">✕</button>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <div class="section-title">Στάση & Αντικείμενα Χεριών</div>
+        <div class="grid-6" data-prop="pose">
+          <button class="choice-btn" data-v="0" aria-pressed="true">🎒</button>
+          <button class="choice-btn" data-v="1" aria-pressed="false">👋</button>
+          <button class="choice-btn" data-v="2" aria-pressed="false">📜</button>
+          <button class="choice-btn" data-v="3" aria-pressed="false">🔔</button>
+          <button class="choice-btn" data-v="4" aria-pressed="false">🏮</button>
+          <button class="choice-btn" data-v="5" aria-pressed="false">🎁</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: SCENES & GREETING SIGN -->
+    <div class="panel-page" id="p-bg">
+      <div class="section-box">
+        <div class="section-title">Φωτεινό Σκηνικό</div>
+        <div class="scenes-grid" id="scenes-grid">
+          <button class="scene-opt" data-sc="sunny" aria-pressed="true">☀️ Ηλιόλουστη Λαπωνία</button>
+          <button class="scene-opt" data-sc="living" aria-pressed="false">🔥 Ζεστό Τζάκι & Δέντρο</button>
+          <button class="scene-opt" data-sc="candy" aria-pressed="false">🍭 Ζαχαρωτό Χωριό</button>
+          <button class="scene-opt" data-sc="starlight" aria-pressed="false">🌟 Έναστρος Ουρανός</button>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <div class="section-title">Ευχές στην Πινακίδα</div>
+        <div class="banner-input-row">
+          <input type="text" class="banner-input" id="banner-text" maxlength="28" value="Καλά Χριστούγεννα!" placeholder="Γράψε ευχή...">
+          <button class="mini-tool" id="toggle-banner" aria-pressed="true">👁️</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: PROPS & STICKERS -->
+    <div class="panel-page" id="p-props">
+      <div class="section-box">
+        <div class="props-toolbar">
+          <div class="size-pills">
+            <button class="sz-btn" data-sz="38" aria-pressed="false">Μικρό</button>
+            <button class="sz-btn" data-sz="56" aria-pressed="true">Μεσαίο</button>
+            <button class="sz-btn" data-sz="78" aria-pressed="false">Μεγάλο</button>
+          </div>
+          <button class="mini-tool" id="btn-clear-all" title="Καθαρισμός Όλων">🧹 Όλα</button>
+        </div>
+        <div class="props-matrix" id="props-matrix">
+          <button class="prop-item">🎁</button>
+          <button class="prop-item">🎄</button>
+          <button class="prop-item">🦌</button>
+          <button class="prop-item">🛷</button>
+          <button class="prop-item">⛄</button>
+          <button class="prop-item">🧝</button>
+          <button class="prop-item">🔔</button>
+          <button class="prop-item">🍪</button>
+          <button class="prop-item">🥛</button>
+          <button class="prop-item">🧦</button>
+          <button class="prop-item">🕯️</button>
+          <button class="prop-item">🚂</button>
+          <button class="prop-item">🧸</button>
+          <button class="prop-item">🍬</button>
+          <button class="prop-item">🌟</button>
+          <button class="prop-item">🎀</button>
+          <button class="prop-item">🐧</button>
+          <button class="prop-item">🦊</button>
+          <button class="prop-item">🎶</button>
+          <button class="prop-item">❤️</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+  const state = {
+    scene: 'sunny',
+    bannerVisible: true,
+    bannerText: 'Καλά Χριστούγεννα!',
+    snow: true,
+    lights: true,
+    sparkles: false,
+    santaScale: 1,
+    beard: 0,
+    eyes: 0,
+    nose: 0,
+    hat: 0,
+    suit: 0,
+    belt: 0,
+    pose: 0,
+    newPropSize: 56,
+    selectedProp: null,
+    props: []
+  };
+
+  let history = [];
+  const snapshot = () => {
+    history.push(JSON.parse(JSON.stringify({ ...state, selectedProp: null })));
+    if (history.length > 25) history.shift();
+  };
+
+  const svg = shadow.getElementById('bright-svg');
+  const layerScene = shadow.getElementById('layer-scene');
+  const layerBanner = shadow.getElementById('layer-banner');
+  const santaRoot = shadow.getElementById('santa-root');
+  const santaBack = shadow.getElementById('santa-back');
+  const santaCoat = shadow.getElementById('santa-coat');
+  const santaBelt = shadow.getElementById('santa-belt');
+  const santaArms = shadow.getElementById('santa-arms');
+  const santaBeard = shadow.getElementById('santa-beard');
+  const santaEyes = shadow.getElementById('santa-eyes');
+  const santaNose = shadow.getElementById('santa-nose');
+  const santaHat = shadow.getElementById('santa-hat');
+  const layerProps = shadow.getElementById('layer-props');
+  const layerFx = shadow.getElementById('layer-fx');
+
+  const suitAccents = ['#991b1b', '#166534', '#1e40af', '#6b21a8', '#92400e', '#155e75'];
+
+  function renderScene() {
+    const sc = state.scene;
+    if (sc === 'living') {
+      layerScene.innerHTML = `
+        <rect width="640" height="480" fill="url(#sky-warm-room)"/>
+        <rect x="0" y="392" width="640" height="88" fill="#d97706"/>
+        <rect x="0" y="392" width="640" height="8" fill="#92400e"/>
+        <!-- Bright Cozy Fireplace -->
+        <rect x="30" y="185" width="205" height="207" rx="8" fill="#dc2626" stroke="#991b1b" stroke-width="3"/>
+        <rect x="18" y="170" width="229" height="22" rx="6" fill="#78350f"/>
+        <path d="M82 392 V285 C82 242 183 242 183 285 V392 Z" fill="#292524"/>
+        <path d="M105 392 Q120 315 133 358 Q148 302 162 392 Z" fill="#f97316"/>
+        <path d="M116 392 Q133 336 150 392 Z" fill="#fde047"/>
+        <!-- Stockings -->
+        <path d="M55 192 V222 C55 232 42 232 42 224 C42 218 50 216 55 216" fill="#16a34a" stroke="#fff" stroke-width="3"/>
+        <path d="M205 192 V222 C205 232 192 232 192 224 C192 218 200 216 205 216" fill="#ef4444" stroke="#fff" stroke-width="3"/>
+        <!-- Bright Christmas Tree -->
+        <polygon points="530,105 455,235 605,235" fill="#16a34a"/>
+        <polygon points="530,170 440,310 620,310" fill="#15803d"/>
+        <polygon points="530,240 425,392 635,392" fill="#166534"/>
+        <polygon points="530,82 536,98 553,98 539,108 544,124 530,114 516,124 521,108 507,98 524,98" fill="#facc15"/>
+        <circle cx="508" cy="212" r="7" fill="#ef4444"/><circle cx="554" cy="220" r="7" fill="#facc15"/>
+        <circle cx="488" cy="290" r="8" fill="#38bdf8"/><circle cx="570" cy="285" r="8" fill="#ef4444"/>
+        <circle cx="472" cy="360" r="8" fill="#facc15"/><circle cx="580" cy="355" r="8" fill="#f472b6"/>
+      `;
+    } else if (sc === 'candy') {
+      layerScene.innerHTML = `
+        <rect width="640" height="480" fill="url(#sky-candy)"/>
+        <circle cx="535" cy="85" r="38" fill="#fde047"/>
+        <!-- Candy Canes -->
+        <path d="M75 390 V250 A22 22 0 0 1 119 250 V268" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>
+        <path d="M75 390 V250 A22 22 0 0 1 119 250 V268" fill="none" stroke="#ef4444" stroke-width="14" stroke-dasharray="14 14" stroke-linecap="round"/>
+        <path d="M565 390 V260 A22 22 0 0 0 521 260 V278" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>
+        <path d="M565 390 V260 A22 22 0 0 0 521 260 V278" fill="none" stroke="#16a34a" stroke-width="14" stroke-dasharray="14 14" stroke-linecap="round"/>
+        <!-- Gingerbread House -->
+        <rect x="445" y="275" width="115" height="110" rx="8" fill="#b45309"/>
+        <polygon points="435,275 502,215 570,275" fill="#ffffff" stroke="#f43f5e" stroke-width="4"/>
+        <circle cx="502" cy="250" r="11" fill="#38bdf8" stroke="#fff" stroke-width="3"/>
+        <rect x="486" y="330" width="32" height="55" rx="14" fill="#fef3c7"/>
+        <!-- Frosting Snow Ground -->
+        <path d="M0 385 Q320 355 640 385 V480 H0 Z" fill="#ffffff"/>
+      `;
+    } else if (sc === 'starlight') {
+      layerScene.innerHTML = `
+        <rect width="640" height="480" fill="url(#sky-starlight)"/>
+        <circle cx="520" cy="95" r="44" fill="#fef08a"/>
+        <circle cx="110" cy="80" r="3" fill="#fff"/><circle cx="230" cy="55" r="3.5" fill="#fff"/><circle cx="380" cy="75" r="2.5" fill="#fff"/>
+        <polygon points="40,395 110,235 180,395" fill="#1e3a8a"/>
+        <polygon points="470,395 545,220 620,395" fill="#1e3a8a"/>
+        <path d="M0 388 Q320 358 640 388 V480 H0 Z" fill="#f0f9ff"/>
+      `;
+    } else {
+      // Bright Sunny Lapland (Default)
+      layerScene.innerHTML = `
+        <rect width="640" height="480" fill="url(#sky-sunny-snow)"/>
+        <circle cx="95" cy="80" r="38" fill="#fde047"/>
+        <circle cx="95" cy="80" r="48" fill="#fde047" opacity="0.28"/>
+        <!-- Fluffy Clouds -->
+        <ellipse cx="220" cy="85" rx="52" ry="20" fill="#ffffff" opacity="0.88"/>
+        <ellipse cx="485" cy="105" rx="64" ry="23" fill="#ffffff" opacity="0.88"/>
+        <!-- Bright Snow-Capped Mountains -->
+        <polygon points="20,395 185,155 350,395" fill="#64748b"/>
+        <polygon points="185,155 138,225 168,214 185,236 205,214 232,225" fill="#ffffff"/>
+        <polygon points="300,395 480,135 650,395" fill="#475569"/>
+        <polygon points="480,135 422,218 458,205 480,230 505,205 538,218" fill="#ffffff"/>
+        <!-- Red Nordic Cabin -->
+        <rect x="42" y="275" width="142" height="112" rx="4" fill="#dc2626"/>
+        <polygon points="30,275 113,208 196,275" fill="#ffffff"/>
+        <rect x="68" y="305" width="34" height="34" rx="4" fill="#fef08a" stroke="#ffffff" stroke-width="3"/>
+        <rect x="128" y="325" width="32" height="62" rx="3" fill="#78350f" stroke="#ffffff" stroke-width="2"/>
+        <!-- Sparkling Snow Ground -->
+        <path d="M0 385 Q320 355 640 385 V480 H0 Z" fill="#ffffff"/>
+      `;
+    }
+  }
+
+  function renderBanner() {
+    if (!state.bannerVisible || !state.bannerText.trim()) {
+      layerBanner.innerHTML = '';
+      return;
+    }
+    const safeText = state.bannerText.replace(/[<>&"]/g, '');
+    layerBanner.innerHTML = `
+      <g transform="translate(320, 44)">
+        <rect x="-175" y="-20" width="350" height="40" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="3"/>
+        <text x="0" y="6" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-weight="bold" fill="#b91c1c">${safeText}</text>
+      </g>
+    `;
+  }
+
+  function renderSanta() {
+    santaRoot.setAttribute('transform', `translate(320, 262) scale(${state.santaScale})`);
+    const suitUrl = `url(#suit-${state.suit})`;
+    const creaseCol = suitAccents[state.suit] || '#991b1b';
+
+    // Back Sack
+    if (state.pose === 0) {
+      santaBack.innerHTML = `
+        <path d="M-45 -55 C-115 -75 -135 35 -75 85 C-55 98 -35 80 -35 50 Z" fill="#92400e" stroke="#78350f" stroke-width="3"/>
+        <path d="M-58 -52 L-72 -74 L-45 -68 L-38 -82 L-32 -62" fill="#b45309"/>
+        <rect x="-25" y="-22" width="22" height="24" rx="4" fill="#16a34a" transform="rotate(-18 -25 -22)"/>
+        <rect x="-82" y="-32" width="22" height="22" rx="4" fill="#facc15" transform="rotate(-25 -82 -32)"/>
+      `;
+    } else {
+      santaBack.innerHTML = '';
+    }
+
+    // Coat
+    santaCoat.innerHTML = `
+      <path d="M-58 -58 C-78 5 -86 85 -74 126 C-35 136 35 136 74 126 C86 85 78 5 58 -58 Z" fill="${suitUrl}"/>
+      <path d="M-36 -35 C-42 25 -44 80 -38 125" stroke="${creaseCol}" stroke-width="3" opacity="0.38" fill="none"/>
+      <path d="M36 -35 C42 25 44 80 38 125" stroke="${creaseCol}" stroke-width="3" opacity="0.38" fill="none"/>
+      <path d="M-12 -58 H12 V132 H-12 Z" fill="url(#plush-fur)"/>
+      <path d="M-78 116 C-35 128 35 128 78 116 L75 134 C35 144 -35 144 -75 134 Z" fill="url(#plush-fur)"/>
+      <circle cx="0" cy="-16" r="5.5" fill="url(#gold-metal)"/>
+      <circle cx="0" cy="14" r="5.5" fill="url(#gold-metal)"/>
+      <circle cx="0" cy="86" r="5.5" fill="url(#gold-metal)"/>
+    `;
+
+    // Belt
+    if (state.belt === -1) {
+      santaBelt.innerHTML = '';
+    } else {
+      const beltCols = ['#18181b', '#ffffff', '#b91c1c', '#15803d', '#78350f'];
+      const bc = beltCols[state.belt] || '#18181b';
+      santaBelt.innerHTML = `
+        <path d="M-75 44 Q0 54 75 44 L77 64 Q0 74 -77 64 Z" fill="${bc}"/>
+        <rect x="-22" y="41" width="44" height="32" rx="7" fill="none" stroke="url(#gold-metal)" stroke-width="7"/>
+        <line x1="-6" y1="57" x2="8" y2="57" stroke="url(#gold-metal)" stroke-width="5" stroke-linecap="round"/>
+      `;
+    }
+
+    // Beard & Mustache
+    if (state.beard === -1) {
+      santaBeard.innerHTML = `
+        <path d="M-14 20 Q0 30 14 20" stroke="#be123c" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      `;
+    } else if (state.beard === 0) {
+      santaBeard.innerHTML = `
+        <path d="M-40 -12 C-48 2 -46 22 -36 28 Z" fill="#f1f5f9"/>
+        <path d="M40 -12 C48 2 46 22 36 28 Z" fill="#f1f5f9"/>
+        <path d="M-39 6 C-52 46 -32 88 0 96 C32 88 52 46 39 6 C26 24 -26 24 -39 6 Z" fill="url(#silver-beard)"/>
+        <path d="M-24 38 C-16 64 -6 78 0 84 C6 78 16 64 24 38" stroke="#cbd5e1" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M-11 22 Q0 33 11 22 Z" fill="#9f1239"/>
+        <path d="M-34 15 C-22 2 -6 6 0 15 C6 6 22 2 34 15 C24 26 8 22 0 17 C-8 22 -24 26 -34 15 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      `;
+    } else if (state.beard === 1) {
+      santaBeard.innerHTML = `
+        <path d="M-40 4 C-56 62 -36 122 0 132 C36 122 56 62 40 4 C24 24 -24 24 -40 4 Z" fill="url(#silver-beard)"/>
+        <path d="M-18 44 Q-10 88 0 115 M18 44 Q10 88 0 115" stroke="#cbd5e1" stroke-width="2.2" fill="none"/>
+        <path d="M-34 15 C-22 2 -6 6 0 15 C6 6 22 2 34 15 C24 26 8 22 0 17 C-8 22 -24 26 -34 15 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      `;
+    } else if (state.beard === 2) {
+      santaBeard.innerHTML = `
+        <path d="M-15 28 Q0 52 15 28 Z" fill="url(#silver-beard)"/>
+        <path d="M-38 10 C-28 24 -12 8 0 15 C12 8 28 24 38 10 C32 26 12 24 0 18 C-12 24 -32 26 -38 10 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      `;
+    } else if (state.beard === 3) {
+      santaBeard.innerHTML = `
+        <circle cx="-32" cy="22" r="15" fill="#f8fafc"/><circle cx="32" cy="22" r="15" fill="#f8fafc"/>
+        <circle cx="-22" cy="44" r="18" fill="#f1f5f9"/><circle cx="22" cy="44" r="18" fill="#f1f5f9"/>
+        <circle cx="0" cy="56" r="22" fill="#e2e8f0"/>
+        <circle cx="0" cy="46" r="19" fill="#ffffff"/>
+        <path d="M-32 14 C-20 3 -6 6 0 14 C6 6 20 3 32 14 C22 24 8 21 0 16 C-8 21 -22 24 -32 14 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      `;
+    } else if (state.beard === 4) {
+      santaBeard.innerHTML = `
+        <path d="M-38 6 C-45 48 -15 76 26 94 C44 74 52 42 38 6 C24 24 -24 24 -38 6 Z" fill="url(#silver-beard)"/>
+        <path d="M-34 15 C-22 2 -6 6 0 15 C6 6 22 2 34 15 C24 26 8 22 0 17 C-8 22 -24 26 -34 15 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      `;
+    }
+
+    // Eyes & Fluffy Brows
+    const brows = `
+      <path d="M-27 -16 Q-16 -24 -6 -16" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+      <path d="M6 -16 Q16 -24 27 -16" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+    `;
+    if (state.eyes === 0) {
+      santaEyes.innerHTML = brows + `
+        <ellipse cx="-15" cy="-7" rx="6.5" ry="5.5" fill="#ffffff"/>
+        <ellipse cx="15" cy="-7" rx="6.5" ry="5.5" fill="#ffffff"/>
+        <circle cx="-15" cy="-7" r="4" fill="#0284c7"/>
+        <circle cx="15" cy="-7" r="4" fill="#0284c7"/>
+        <circle cx="-15" cy="-7" r="2.2" fill="#0f172a"/>
+        <circle cx="15" cy="-7" r="2.2" fill="#0f172a"/>
+        <circle cx="-13.5" cy="-8.5" r="1.4" fill="#ffffff"/>
+        <circle cx="16.5" cy="-8.5" r="1.4" fill="#ffffff"/>
+      `;
+    } else if (state.eyes === 1) {
+      santaEyes.innerHTML = brows + `
+        <path d="M-22 -6 Q-15 -14 -8 -6" stroke="#451a03" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M8 -6 Q15 -14 22 -6" stroke="#451a03" stroke-width="3" fill="none" stroke-linecap="round"/>
+      `;
+    } else if (state.eyes === 2) {
+      santaEyes.innerHTML = brows + `
+        <circle cx="-15" cy="-6" r="4" fill="#1e293b"/>
+        <circle cx="15" cy="-6" r="4" fill="#1e293b"/>
+        <circle cx="-15" cy="-6" r="11" fill="rgba(255,255,255,0.28)" stroke="url(#gold-metal)" stroke-width="2.5"/>
+        <circle cx="15" cy="-6" r="11" fill="rgba(255,255,255,0.28)" stroke="url(#gold-metal)" stroke-width="2.5"/>
+        <path d="M-4 -6 Q0 -9 4 -6" stroke="url(#gold-metal)" stroke-width="2.5" fill="none"/>
+      `;
+    } else if (state.eyes === 3) {
+      santaEyes.innerHTML = brows + `
+        <circle cx="-15" cy="-7" r="4.5" fill="#1e293b"/>
+        <circle cx="-13.5" cy="-8.5" r="1.5" fill="#fff"/>
+        <path d="M8 -6 Q15 -13 22 -6" stroke="#451a03" stroke-width="3" fill="none" stroke-linecap="round"/>
+      `;
+    } else if (state.eyes === 4) {
+      santaEyes.innerHTML = brows + `
+        <path d="M-29 -12 H-4 L-6 1 C-10 4 -24 4 -27 1 Z" fill="#111827" stroke="#f59e0b" stroke-width="1.5"/>
+        <path d="M4 -12 H29 L27 1 C24 4 10 4 6 1 Z" fill="#111827" stroke="#f59e0b" stroke-width="1.5"/>
+        <line x1="-4" y1="-9" x2="4" y2="-9" stroke="#f59e0b" stroke-width="2.5"/>
+      `;
+    } else if (state.eyes === 5) {
+      santaEyes.innerHTML = brows + `
+        <circle cx="-15" cy="-7" r="4.2" fill="#1e293b"/>
+        <circle cx="15" cy="-7" r="4.2" fill="#1e293b"/>
+        <circle cx="15" cy="-7" r="11.5" fill="rgba(255,255,255,0.25)" stroke="url(#gold-metal)" stroke-width="2.5"/>
+        <path d="M26 -3 Q34 15 28 34" stroke="url(#gold-metal)" stroke-width="1.5" fill="none"/>
+      `;
+    }
+
+    // Nose
+    const nCols = ['url(#nose-berry)', '#f4a28c', '#fb7185', '#fb923c', '#facc15', '#38bdf8'];
+    santaNose.innerHTML = `
+      <ellipse cx="0" cy="4" rx="9" ry="7.5" fill="${nCols[state.nose] || 'url(#nose-berry)'}"/>
+      <ellipse cx="-2.5" cy="1.5" rx="3" ry="1.8" fill="#ffffff" opacity="0.72"/>
+    `;
+
+    // Hat
+    if (state.hat === -1) {
+      santaHat.innerHTML = `
+        <path d="M-36 -22 C-25 -42 25 -42 36 -22 C20 -28 -20 -28 -36 -22 Z" fill="#f8fafc"/>
+      `;
+    } else if (state.hat === 0) {
+      santaHat.innerHTML = `
+        <path d="M-39 -22 C-34 -76 26 -82 58 -36 C64 -26 56 -14 44 -20 C26 -38 -15 -34 -39 -22 Z" fill="${suitUrl}"/>
+        <circle cx="58" cy="-24" r="13" fill="url(#plush-fur)"/>
+        <path d="M-44 -28 C-15 -36 15 -36 44 -28 C47 -20 45 -13 40 -12 C14 -20 -14 -20 -40 -12 C-45 -13 -47 -20 -44 -28 Z" fill="url(#plush-fur)"/>
+      `;
+    } else if (state.hat === 1) {
+      santaHat.innerHTML = `
+        <rect x="-28" y="-76" width="56" height="52" rx="4" fill="#1e293b"/>
+        <rect x="-28" y="-38" width="56" height="10" fill="#dc2626"/>
+        <ellipse cx="0" cy="-24" rx="48" ry="9" fill="#0f172a"/>
+        <circle cx="22" cy="-34" r="4" fill="#ef4444"/><circle cx="27" cy="-31" r="3.5" fill="#ef4444"/>
+      `;
+    } else if (state.hat === 2) {
+      santaHat.innerHTML = `
+        <path d="M-34 -22 L-38 -60 L-18 -40 L0 -68 L18 -40 L38 -60 L34 -22 Z" fill="url(#gold-metal)" stroke="#92400e" stroke-width="1.5"/>
+        <circle cx="0" cy="-35" r="4.5" fill="#dc2626"/>
+        <circle cx="-20" cy="-33" r="3.5" fill="#2563eb"/>
+        <circle cx="20" cy="-33" r="3.5" fill="#16a34a"/>
+      `;
+    } else if (state.hat === 3) {
+      santaHat.innerHTML = `
+        <path d="M-38 -20 L0 -88 L38 -20 Z" fill="#16a34a"/>
+        <circle cx="0" cy="-90" r="9" fill="#facc15"/>
+        <path d="M-42 -24 L-26 -14 L-12 -24 L0 -14 L12 -24 L26 -14 L42 -24 L42 -32 H-42 Z" fill="#dc2626"/>
+      `;
+    } else if (state.hat === 4) {
+      santaHat.innerHTML = `
+        <path d="M-20 -30 L-34 -74 M-28 -54 L-44 -60 M-25 -44 L-14 -54" stroke="#92400e" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M20 -30 L34 -74 M28 -54 L44 -60 M25 -44 L14 -54" stroke="#92400e" stroke-width="6.5" stroke-linecap="round"/>
+      `;
+    }
+
+    // Arms & Poses
+    if (state.pose === 0) {
+      santaArms.innerHTML = `
+        <path d="M-56 -38 C-86 -10 -82 32 -54 34" stroke="${suitUrl}" stroke-width="26" stroke-linecap="round" fill="none"/>
+        <circle cx="-54" cy="34" r="14" fill="url(#plush-fur)"/>
+        <circle cx="-46" cy="34" r="13" fill="#16a34a"/>
+        <path d="M56 -38 C88 -4 96 34 84 56" stroke="${suitUrl}" stroke-width="26" stroke-linecap="round" fill="none"/>
+        <circle cx="84" cy="56" r="14" fill="url(#plush-fur)"/>
+        <circle cx="82" cy="66" r="13" fill="#16a34a"/>
+      `;
+    } else if (state.pose === 1) {
+      santaArms.innerHTML = `
+        <path d="M-56 -38 C-86 -4 -92 34 -80 56" stroke="${suitUrl}" stroke-width="26" stroke-linecap="round" fill="none"/>
+        <circle cx="-80" cy="56" r="14" fill="url(#plush-fur)"/>
+        <circle cx="-78" cy="66" r="13" fill="#dc2626"/>
+        <path d="M56 -38 C90 -52 104 -78 96 -98" stroke="${suitUrl}" stroke-width="26" stroke-linecap="round" fill="none"/>
+        <circle cx="96" cy="-98" r="14" fill="url(#plush-fur)"/>
+        <circle cx="95" cy="-109" r="14" fill="url(#face-skin)"/>
+      `;
+    } else if (state.pose === 2) {
+      santaArms.innerHTML = `
+        <path d="M-56 -38 C-84 -6 -76 28 -46 30" stroke="${suitUrl}" stroke-width="26" stroke-linecap="round" fill="none"/>
+        <path d="M56 -38 C84 -6 76 28 46 30" stroke="${suitUrl}" stroke-width="26" stroke-linecap="round" fill="none"/>
+        <rect x="-42" y="10" width="84" height="58" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+        <rect x="-48" y="6" width="96" height="9" rx="4.5" fill="#f59e0b"/>
+        <rect x="-48" y="64" width="96" height="9" rx="4.5" fill="#f59e0b"/>
+        <line x1="-26" y1="26" x2="26" y2="26" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="-26" y1="38" x2="22" y2="38" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="-26" y1="50" x2="18" y2="50" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="-46" cy="30" r="13" fill="url(#plush-fur)"/>
+        <circle cx="46" cy="30" r="13" fill="url(#plush-fur)"/>
+      `;
+    } else if (state.pose === 3) {
+      santaArms.innerHTML = `
+        <path d="M-56 -38 C-86 -4 -92 34 -80 56" stroke="${suitUrl}" stroke-width="26" stroke-linecap="round" fill="none"/>
+        <circle cx="-80" cy="56" r="14" fill="url(#plush-fur)"/>
+        <path d="M56 -38 C92 -28 106 -44 102 -64" stroke="${suitUrl}" stroke-width="26" stroke-linecap="round" fill="none"/>
+        <circle cx="102" cy="-64" r="14" fill="url(#plush-fur)"/>
+        <path d="M88 -74 L116 -74 L124 -48 L80 -48 Z" fill="url(#gold-metal)"/>
+        <circle cx="102" cy="-45" r="6" fill="#92400e"/>
+      `;
+    } else if (state.pose === 4) {
+      santaArms.innerHTML = `
+        <path d="M-56 -38 C-86 -4 -92 34 -80 56" stroke="${suitUrl}" stroke-width="26" stroke-linecap="round" fill="none"/>
+        <circle cx="-80" cy="56" r="14" fill="url(#plush-fur)"/>
+        <path d="M56 -38 C94 -22 110 -34 108 -54" stroke="${suitUrl}" stroke-width="26" stroke-linecap="round" fill="none"/>
+        <circle cx="108" cy="-54" r="14" fill="url(#plush-fur)"/>
+        <line x1="108" y1="-54" x2="108" y2="-34" stroke="#facc15" stroke-width="3"/>
+        <rect x="94" y="-34" width="28" height="36" rx="5" fill="#fef08a" stroke="#92400e" stroke-width="3"/>
+        <circle cx="108" cy="-16" r="24" fill="#fde047" opacity="0.45"/>
+      `;
+    } else if (state.pose === 5) {
+      santaArms.innerHTML = `
+        <path d="M-56 -38 C-84 -6 -76 26 -44 28" stroke="${suitUrl}" stroke-width="26" stroke-linecap="round" fill="none"/>
+        <path d="M56 -38 C84 -6 76 26 44 28" stroke="${suitUrl}" stroke-width="26" stroke-linecap="round" fill="none"/>
+        <rect x="-32" y="2" width="64" height="52" rx="6" fill="#16a34a"/>
+        <rect x="-6" y="2" width="12" height="52" fill="#facc15"/>
+        <rect x="-32" y="22" width="64" height="12" fill="#facc15"/>
+        <circle cx="-44" cy="28" r="13" fill="url(#plush-fur)"/>
+        <circle cx="44" cy="28" r="13" fill="url(#plush-fur)"/>
+      `;
+    }
+  }
+
+  function renderFx() {
+    let html = '';
+    if (state.lights) {
+      const cols = ['#facc15', '#ef4444', '#38bdf8', '#22c55e', '#f472b6'];
+      html += `<path d="M0 8 Q160 32 320 10 T640 12" stroke="#334155" stroke-width="2.5" fill="none"/>`;
+      for (let i = 0; i < 16; i++) {
+        const lx = 20 + i * 40;
+        const ly = 15 + Math.sin(i * 0.85) * 8;
+        html += `<circle class="bulb-dot" cx="${lx}" cy="${ly}" r="5.5" fill="${cols[i % cols.length]}" style="animation-delay:${(i * 0.2).toFixed(2)}s"/>`;
+      }
+    }
+    if (state.sparkles) {
+      for (let i = 0; i < 18; i++) {
+        const gx = (i * 89 + 45) % 600 + 20;
+        const gy = (i * 67 + 35) % 390 + 40;
+        html += `<text x="${gx}" y="${gy}" font-size="${12 + (i % 3) * 4}" fill="#facc15" opacity="0.85">✦</text>`;
+      }
+    }
+    if (state.snow) {
+      for (let i = 0; i < 36; i++) {
+        const sx = (i * 61 + 19) % 640;
+        const sr = (i % 3) + 2.5;
+        const dur = 4.2 + (i % 5) * 0.8;
+        const del = -(i * 0.35);
+        html += `<circle class="snow-flake" cx="${sx}" cy="0" r="${sr}" fill="#ffffff" opacity="0.9" style="animation-duration:${dur}s;animation-delay:${del}s"/>`;
+      }
+    }
+    layerFx.innerHTML = html;
+  }
+
+  function renderProps() {
+    layerProps.innerHTML = state.props.map((item, idx) => {
+      const isSel = idx === state.selectedProp;
+      const flipTransform = item.flip ? `translate(${item.x * 2}, 0) scale(-1, 1)` : '';
+      const ring = isSel
+        ? `<circle cx="${item.x}" cy="${item.y}" r="${item.size * 0.62}" fill="rgba(254, 240, 138, 0.25)" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5 4"/>`
+        : '';
+      return `
+        <g class="placed-item" data-idx="${idx}">
+          ${ring}
+          <text x="${item.x}" y="${item.y}" font-size="${item.size}" text-anchor="middle" dominant-baseline="central" transform="${flipTransform}">${item.emoji}</text>
+        </g>
+      `;
+    }).join('');
+
+    const hasSel = state.selectedProp !== null && state.props[state.selectedProp];
+    ['prop-bigger', 'prop-smaller', 'prop-flip', 'prop-front', 'prop-delete'].forEach(id => {
+      shadow.getElementById(id).disabled = !hasSel;
+    });
+  }
+
+  function updateAll() {
+    shadow.querySelectorAll('[data-prop]').forEach(g => {
+      const key = g.dataset.prop;
+      g.querySelectorAll('.choice-btn').forEach(b => {
+        b.setAttribute('aria-pressed', String(Number(b.dataset.v) === state[key]));
+      });
+    });
+    shadow.querySelectorAll('#scenes-grid .scene-opt').forEach(b => {
+      b.setAttribute('aria-pressed', String(b.dataset.sc === state.scene));
+    });
+    shadow.getElementById('fx-snow').setAttribute('aria-pressed', String(state.snow));
+    shadow.getElementById('fx-lights').setAttribute('aria-pressed', String(state.lights));
+    shadow.getElementById('fx-sparkles').setAttribute('aria-pressed', String(state.sparkles));
+    shadow.getElementById('toggle-banner').setAttribute('aria-pressed', String(state.bannerVisible));
+
+    renderScene();
+    renderBanner();
+    renderSanta();
+    renderFx();
+    renderProps();
+  }
+
+  // Tabs
+  const tabPairs = [
+    { t: shadow.getElementById('t-face'), p: shadow.getElementById('p-face') },
+    { t: shadow.getElementById('t-suit'), p: shadow.getElementById('p-suit') },
+    { t: shadow.getElementById('t-bg'), p: shadow.getElementById('p-bg') },
+    { t: shadow.getElementById('t-props'), p: shadow.getElementById('p-props') }
+  ];
+  tabPairs.forEach(({ t, p }) => {
+    t.addEventListener('click', () => {
+      tabPairs.forEach(x => {
+        x.t.setAttribute('aria-selected', 'false');
+        x.p.classList.remove('active');
+      });
+      t.setAttribute('aria-selected', 'true');
+      p.classList.add('active');
+    });
+  });
+
+  // Character Options
+  shadow.querySelectorAll('[data-prop]').forEach(group => {
+    group.addEventListener('click', e => {
+      const btn = e.target.closest('.choice-btn');
+      if (!btn) return;
+      snapshot();
+      state[group.dataset.prop] = Number(btn.dataset.v);
+      updateAll();
+    });
+  });
+
+  // Scene & Greeting Banner
+  shadow.getElementById('scenes-grid').addEventListener('click', e => {
+    const opt = e.target.closest('.scene-opt');
+    if (!opt) return;
+    snapshot();
+    state.scene = opt.dataset.sc;
+    updateAll();
+  });
+
+  shadow.getElementById('banner-text').addEventListener('input', e => {
+    state.bannerText = e.target.value;
+    renderBanner();
+  });
+
+  shadow.getElementById('toggle-banner').addEventListener('click', () => {
+    state.bannerVisible = !state.bannerVisible;
+    updateAll();
+  });
+
+  // Props Addition & Size Pills
+  shadow.querySelector('.size-pills').addEventListener('click', e => {
+    const btn = e.target.closest('[data-sz]');
+    if (!btn) return;
+    state.newPropSize = Number(btn.dataset.sz);
+    shadow.querySelectorAll('[data-sz]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+  });
+
+  shadow.getElementById('props-matrix').addEventListener('click', e => {
+    const item = e.target.closest('.prop-item');
+    if (!item) return;
+    snapshot();
+    state.props.push({
+      emoji: item.textContent.trim(),
+      x: 140 + Math.random() * 360,
+      y: 150 + Math.random() * 240,
+      size: state.newPropSize,
+      flip: false
+    });
+    state.selectedProp = state.props.length - 1;
+    renderProps();
+  });
+
+  shadow.getElementById('btn-clear-all').addEventListener('click', () => {
+    if (!state.props.length) return;
+    snapshot();
+    state.props = [];
+    state.selectedProp = null;
+    renderProps();
+  });
+
+  // Selected Sticker Inspector Tools
+  shadow.getElementById('prop-bigger').addEventListener('click', () => {
+    if (state.selectedProp === null) return;
+    snapshot();
+    state.props[state.selectedProp].size = Math.min(130, state.props[state.selectedProp].size + 10);
+    renderProps();
+  });
+
+  shadow.getElementById('prop-smaller').addEventListener('click', () => {
+    if (state.selectedProp === null) return;
+    snapshot();
+    state.props[state.selectedProp].size = Math.max(24, state.props[state.selectedProp].size - 10);
+    renderProps();
+  });
+
+  shadow.getElementById('prop-flip').addEventListener('click', () => {
+    if (state.selectedProp === null) return;
+    snapshot();
+    state.props[state.selectedProp].flip = !state.props[state.selectedProp].flip;
+    renderProps();
+  });
+
+  shadow.getElementById('prop-front').addEventListener('click', () => {
+    if (state.selectedProp === null) return;
+    snapshot();
+    const [item] = state.props.splice(state.selectedProp, 1);
+    state.props.push(item);
+    state.selectedProp = state.props.length - 1;
+    renderProps();
+  });
+
+  shadow.getElementById('prop-delete').addEventListener('click', () => {
+    if (state.selectedProp === null) return;
+    snapshot();
+    state.props.splice(state.selectedProp, 1);
+    state.selectedProp = null;
+    renderProps();
+  });
+
+  // Dragging & Selecting Stickers on Canvas
+  let dragIndex = null;
+  const getPoint = e => {
+    const r = svg.getBoundingClientRect();
+    return {
+      x: ((e.clientX - r.left) / r.width) * 640,
+      y: ((e.clientY - r.top) / r.height) * 480
+    };
+  };
+
+  svg.addEventListener('pointerdown', e => {
+    const target = e.target.closest('.placed-item');
+    if (!target) {
+      if (state.selectedProp !== null) {
+        state.selectedProp = null;
+        renderProps();
+      }
+      return;
+    }
+    snapshot();
+    dragIndex = Number(target.dataset.idx);
+    state.selectedProp = dragIndex;
+    renderProps();
+    svg.setPointerCapture(e.pointerId);
+  });
+
+  svg.addEventListener('pointermove', e => {
+    if (dragIndex === null) return;
+    const pt = getPoint(e);
+    state.props[dragIndex].x = pt.x;
+    state.props[dragIndex].y = pt.y;
+    renderProps();
+  });
+
+  svg.addEventListener('pointerup', () => {
+    if (dragIndex === null) return;
+    const p = state.props[dragIndex];
+    if (p.x < -10 || p.x > 650 || p.y < -10 || p.y > 490) {
+      state.props.splice(dragIndex, 1);
+      state.selectedProp = null;
+      renderProps();
+    }
+    dragIndex = null;
+  });
+
+  // FX & Top Actions
+  shadow.getElementById('fx-snow').addEventListener('click', () => {
+    snapshot();
+    state.snow = !state.snow;
+    updateAll();
+  });
+
+  shadow.getElementById('fx-lights').addEventListener('click', () => {
+    snapshot();
+    state.lights = !state.lights;
+    updateAll();
+  });
+
+  shadow.getElementById('fx-sparkles').addEventListener('click', () => {
+    snapshot();
+    state.sparkles = !state.sparkles;
+    updateAll();
+  });
+
+  const scales = [1, 1.12, 0.88];
+  let scaleStep = 0;
+  shadow.getElementById('santa-size-toggle').addEventListener('click', () => {
+    snapshot();
+    scaleStep = (scaleStep + 1) % scales.length;
+    state.santaScale = scales[scaleStep];
+    renderSanta();
+  });
+
+  shadow.getElementById('btn-magic').addEventListener('click', () => {
+    snapshot();
+    const scs = ['sunny', 'living', 'candy', 'starlight'];
+    state.scene = scs[Math.floor(Math.random() * scs.length)];
+    state.beard = Math.floor(Math.random() * 5);
+    state.eyes = Math.floor(Math.random() * 6);
+    state.nose = Math.floor(Math.random() * 6);
+    state.hat = Math.floor(Math.random() * 5);
+    state.suit = Math.floor(Math.random() * 6);
+    state.belt = Math.floor(Math.random() * 5);
+    state.pose = Math.floor(Math.random() * 6);
+    updateAll();
+  });
+
+  shadow.getElementById('btn-undo').addEventListener('click', () => {
+    if (!history.length) return;
+    Object.assign(state, history.pop());
+    updateAll();
+  });
+
+  shadow.getElementById('btn-reset').addEventListener('click', () => {
+    snapshot();
+    Object.assign(state, {
+      scene: 'sunny', bannerVisible: true, bannerText: 'Καλά Χριστούγεννα!',
+      snow: true, lights: true, sparkles: false, santaScale: 1,
+      beard: 0, eyes: 0, nose: 0, hat: 0, suit: 0, belt: 0, pose: 0,
+      selectedProp: null, props: []
+    });
+    shadow.getElementById('banner-text').value = state.bannerText;
+    updateAll();
+  });
+
+  // Web Audio Melody ("Deck the Halls")
+  let audioCtx = null, timer = null, playing = false;
+  const notes = [392, 349, 330, 294, 262, 294, 330, 262, 294, 330, 349, 294, 330, 294, 262, 247, 262, 0];
+  let idxNote = 0;
+  shadow.getElementById('fx-music').addEventListener('click', e => {
+    const btn = e.currentTarget;
+    if (playing) {
+      clearInterval(timer);
+      playing = false;
+      btn.setAttribute('aria-pressed', 'false');
+    } else {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      playing = true;
+      btn.setAttribute('aria-pressed', 'true');
+      timer = setInterval(() => {
+        const f = notes[idxNote % notes.length];
+        idxNote++;
+        if (f > 0) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.value = f;
+          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.26);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.28);
+        }
+      }, 280);
+    }
+  });
+
+  // Save Image PNG (without selection ring)
+  shadow.getElementById('btn-save').addEventListener('click', () => {
+    const prevSel = state.selectedProp;
+    state.selectedProp = null;
+    renderProps();
+
+    const clone = svg.cloneNode(true);
+    const fx = clone.querySelector('#layer-fx');
+    fx.innerHTML = '';
+    if (state.lights) {
+      const cols = ['#facc15', '#ef4444', '#38bdf8', '#22c55e', '#f472b6'];
+      fx.innerHTML += `<path d="M0 8 Q160 32 320 10 T640 12" stroke="#334155" stroke-width="2.5" fill="none"/>`;
+      for (let i = 0; i < 16; i++) {
+        fx.innerHTML += `<circle cx="${20 + i * 40}" cy="${15 + Math.sin(i * 0.85) * 8}" r="5.5" fill="${cols[i % cols.length]}"/>`;
+      }
+    }
+    if (state.sparkles) {
+      for (let i = 0; i < 18; i++) {
+        fx.innerHTML += `<text x="${(i * 89 + 45) % 600 + 20}" y="${(i * 67 + 35) % 390 + 40}" font-size="${12 + (i % 3) * 4}" fill="#facc15" opacity="0.85">✦</text>`;
+      }
+    }
+    if (state.snow) {
+      for (let i = 0; i < 36; i++) {
+        fx.innerHTML += `<circle cx="${(i * 61 + 19) % 640}" cy="${(i * 43 + 17) % 460}" r="${(i % 3) + 2.5}" fill="#ffffff" opacity="0.9"/>`;
+      }
+    }
+
+    const xml = new XMLSerializer().serializeToString(clone);
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1280;
+      canvas.height = 960;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, 1280, 960);
+      const a = document.createElement('a');
+      a.download = 'agios-vasilis.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    };
+    img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(xml)));
+
+    state.selectedProp = prevSel;
+    renderProps();
+  });
+
+  updateAll();
+})();
+</script>
+</div>
