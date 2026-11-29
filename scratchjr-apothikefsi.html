@@ -360,6 +360,9 @@ el('editorLeft').onclick = () => { editorViewport.scrollLeft -= Math.max(70, edi
 el('editorRight').onclick = () => { editorViewport.scrollLeft += Math.max(70, editorViewport.clientWidth / 2); };
 const editorPanel = el('editorFrame');
 const fullscreenButton = el('editorFull');
+function tellBlogspot(expanded) {
+  if (window.parent !== window) window.parent.postMessage({type:'scratchjr:fullscreen', expanded}, '*');
+}
 function updateFullscreen() {
   const expanded = document.fullscreenElement === editorPanel || editorPanel.classList.contains('editor-expanded');
   fullscreenButton.setAttribute('aria-pressed', String(expanded));
@@ -368,6 +371,7 @@ function updateFullscreen() {
 }
 function closeEditorFullscreen() {
   editorPanel.classList.remove('editor-expanded');
+  tellBlogspot(false);
   if (document.fullscreenElement === editorPanel) document.exitFullscreen().catch(updateFullscreen);
   updateFullscreen();
 }
@@ -380,9 +384,13 @@ fullscreenButton.onclick = async () => {
     await editorPanel.requestFullscreen();
   } catch (_) {
     editorPanel.classList.add('editor-expanded');
+    tellBlogspot(true);
   }
   updateFullscreen();
 };
+window.addEventListener('message', event => {
+  if (event.source === window.parent && event.data?.type === 'scratchjr:close-fullscreen') closeEditorFullscreen();
+});
 document.addEventListener('fullscreenchange', updateFullscreen);
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && editorPanel.classList.contains('editor-expanded')) closeEditorFullscreen();
