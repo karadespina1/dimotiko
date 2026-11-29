@@ -1,0 +1,1467 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Φτιάχνω το Μπισκοτόσπιτό μου!</title>
+<div id="mpiskotospito-blogger-app" lang="el">
+<script>
+(() => {
+  const host = document.currentScript.parentElement;
+  if (host.shadowRoot) return;
+  const shadow = host.attachShadow({ mode: 'open' });
+
+  shadow.innerHTML = `
+<style>
+  * { box-sizing: border-box; }
+  :host {
+    display: block;
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #4a2511;
+    background: linear-gradient(155deg, #fffdf9 0%, #fff0f5 50%, #fef3c7 100%);
+    border-radius: 22px;
+    padding: 14px;
+    border: 3px solid #f43f5e;
+    box-shadow: 0 12px 32px rgba(225, 29, 72, 0.14);
+    user-select: none;
+    container-type: inline-size;
+  }
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .header-row h2 {
+    margin: 0;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(22px, 3.6cqw, 31px);
+    color: #be123c;
+    font-weight: 800;
+    text-shadow: 0 1px 0 #ffffff;
+  }
+  .top-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .pill-btn {
+    border: 2px solid #fecdd3;
+    background: #ffffff;
+    color: #9f1239;
+    border-radius: 11px;
+    height: 36px;
+    padding: 0 11px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.14s;
+  }
+  .pill-btn:hover {
+    background: #fff1f2;
+    border-color: #f43f5e;
+    transform: translateY(-1px);
+  }
+  .pill-btn[aria-pressed="true"] {
+    background: #e11d48;
+    color: #ffffff;
+    border-color: #be123c;
+  }
+  .pill-btn.download-btn {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    color: #ffffff;
+    border-color: #16a34a;
+  }
+  .pill-btn.download-btn:hover {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+  }
+
+  .main-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+  }
+  .left-pane {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .canvas-card {
+    background: linear-gradient(135deg, #f43f5e, #f59e0b, #10b981);
+    border-radius: 16px;
+    padding: 5px;
+    box-shadow: 0 8px 22px rgba(190, 18, 60, 0.16);
+  }
+  .canvas-viewport {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #bae6fd;
+    touch-action: none;
+  }
+  svg#house-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Scene Strip */
+  .scene-strip {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    background: #ffffff;
+    border: 2px solid #fecdd3;
+    border-radius: 14px;
+    padding: 6px;
+  }
+  .scene-thumb {
+    aspect-ratio: 16 / 10;
+    border: 2px solid #ffe4e6;
+    border-radius: 9px;
+    overflow: hidden;
+    padding: 0;
+    cursor: pointer;
+    background: #fff1f2;
+    transition: transform 0.1s, border-color 0.15s;
+  }
+  .scene-thumb:hover {
+    transform: translateY(-1px);
+    border-color: #f43f5e;
+  }
+  .scene-thumb[aria-pressed="true"] {
+    border: 2.5px solid #be123c;
+    box-shadow: 0 0 0 2px #fecdd3;
+  }
+  .scene-thumb svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Bottom Bar */
+  .bottom-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+  }
+  .action-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  /* Right Panel */
+  .right-pane {
+    background: #ffffff;
+    border: 2px solid #fecdd3;
+    border-radius: 16px;
+    padding: 10px;
+    max-height: 625px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    box-shadow: 0 6px 18px rgba(190, 18, 60, 0.06);
+  }
+  .right-pane::-webkit-scrollbar {
+    width: 7px;
+  }
+  .right-pane::-webkit-scrollbar-thumb {
+    background: #fda4af;
+    border-radius: 6px;
+  }
+
+  .top-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    position: sticky;
+    top: 0;
+    background: #ffffff;
+    z-index: 5;
+    padding-bottom: 4px;
+  }
+  .main-tab {
+    border: 2px solid #fecdd3;
+    background: #fff1f2;
+    color: #9f1239;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.14s;
+  }
+  .main-tab[aria-selected="true"] {
+    border-color: #be123c;
+    background: #e11d48;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(225, 29, 72, 0.25);
+  }
+
+  .cat-block {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .cat-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #9f1239;
+  }
+  .thumb-row {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .thumb-btn {
+    aspect-ratio: 1;
+    border: 1.5px solid #fecdd3;
+    border-radius: 9px;
+    background: #fffafb;
+    padding: 2px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9f1239;
+    font-size: 15px;
+    font-weight: 800;
+    transition: transform 0.1s, border-color 0.14s, background 0.14s;
+  }
+  .thumb-btn:hover {
+    transform: scale(1.05);
+    border-color: #e11d48;
+    background: #fff1f2;
+  }
+  .thumb-btn[aria-pressed="true"] {
+    border: 2.5px solid #be123c;
+    background: #ffe4e6;
+  }
+  .thumb-btn svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .name-row {
+    display: flex;
+    gap: 6px;
+  }
+  .name-input {
+    flex: 1;
+    border: 2px solid #fecdd3;
+    border-radius: 9px;
+    padding: 6px 9px;
+    font-family: Georgia, serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #881337;
+    background: #fffafb;
+    outline: none;
+  }
+  .name-input:focus {
+    border-color: #e11d48;
+  }
+
+  /* Candies / Accessories Tab */
+  .candy-panel {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .candy-panel.active {
+    display: flex;
+  }
+  .house-panel.hidden {
+    display: none;
+  }
+  .candy-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: #fff1f2;
+    padding: 6px 8px;
+    border-radius: 10px;
+    border: 1.5px solid #fecdd3;
+  }
+  .sz-group, .sel-group {
+    display: flex;
+    gap: 4px;
+  }
+  .mini-btn {
+    border: 1.5px solid #fda4af;
+    background: #ffffff;
+    color: #9f1239;
+    border-radius: 8px;
+    height: 30px;
+    min-width: 30px;
+    padding: 0 7px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mini-btn[aria-pressed="true"] {
+    background: #e11d48;
+    color: #ffffff;
+    border-color: #be123c;
+  }
+  .mini-btn:disabled {
+    opacity: 0.38;
+    cursor: default;
+  }
+  .candy-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+  .candy-tile {
+    aspect-ratio: 1;
+    border: 1.5px solid #fecdd3;
+    border-radius: 10px;
+    background: #fffafb;
+    font-size: clamp(21px, 3cqw, 27px);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.1s;
+  }
+  .candy-tile:hover {
+    transform: scale(1.08);
+    border-color: #e11d48;
+    background: #ffe4e6;
+  }
+
+  .placed-candy {
+    cursor: grab;
+    touch-action: none;
+  }
+  .placed-candy:active {
+    cursor: grabbing;
+  }
+
+  @keyframes snowDrift {
+    0% { transform: translate(0, -15px); }
+    50% { transform: translate(12px, 240px); }
+    100% { transform: translate(-8px, 495px); }
+  }
+  @keyframes smokeRise {
+    0% { transform: translate(0, 0) scale(0.8); opacity: 0.7; }
+    100% { transform: translate(18px, -65px) scale(1.5); opacity: 0; }
+  }
+  @keyframes bulbGlow {
+    0% { opacity: 0.55; }
+    100% { opacity: 1; }
+  }
+  .snow-p { animation: snowDrift linear infinite; }
+  .smoke-puff { animation: smokeRise 3.2s ease-out infinite; }
+  .roof-bulb { animation: bulbGlow 1.3s ease-in-out infinite alternate; }
+
+
+  #btn-fullscreen { min-width: 42px; min-height: 38px; font-size: 23px; line-height: 1; }
+  :host(:fullscreen), :host([data-expanded]) {
+    width: 100%; max-width: none; height: 100%; margin: 0;
+    padding: 8px; border: 0; border-radius: 0; overflow: auto;
+  }
+  :host([data-expanded]) { position: fixed; inset: 0; height: 100dvh; z-index: 2147483647; }
+  .game-board { margin-inline: auto; }
+  :host(:fullscreen) .right-pane, :host([data-expanded]) .right-pane { max-height: none; }
+
+  :host { background:#fff8ed; border:0; border-radius:0; padding:5px; box-shadow:none; }
+  .header-row { position:relative; display:grid; place-items:center; min-height:50px; margin-bottom:5px; padding:0 50px; }
+  .header-row h2 { font:700 clamp(19px,4.4cqw,36px) Georgia,serif; color:#922744; text-align:center; }
+  #btn-fullscreen { position:absolute; top:0; right:0; width:48px; height:48px; padding:0; border:2px solid #922744; border-radius:12px; background:#fff8ed; color:#922744; font-size:28px; }
+  #btn-fullscreen:hover { background:#922744; color:white; }
+  .main-layout { grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:9px; }
+  .canvas-card { padding:0; box-shadow:none; }
+  .right-pane { min-width:0; max-height:none; overflow:visible; border:1px solid #efd0bd; border-radius:18px; }
+  .candy-grid { grid-template-columns:repeat(5,minmax(0,1fr)); }
+  .candy-tile { min-width:0; background:#fff1e6; border-color:#efcbb8; }
+  @container (max-width: 480px) {
+    .main-layout { grid-template-columns:minmax(0,1fr); }
+  }
+</style>
+
+<div class="game-board">
+<div class="header-row">
+  <h2>🍪 Φτιάχνω το Μπισκοτόσπιτό μου!</h2>
+    <button type="button" class="pill-btn" id="btn-fullscreen" aria-label="Πλήρης οθόνη" title="Πλήρης οθόνη" aria-pressed="false">⛶</button>
+
+</div>
+
+<div class="main-layout">
+  <!-- Left Column: Gingerbread House Canvas + Scene Thumbnails + Bottom Controls -->
+  <div class="left-pane">
+    <div class="canvas-card">
+      <div class="canvas-viewport">
+        <svg id="house-canvas" viewBox="0 0 640 480" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Baked Gingerbread Wall Gradients -->
+            <linearGradient id="gb-0" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#c67d3b"/><stop offset="55%" stop-color="#a85e24"/><stop offset="100%" stop-color="#7c3f12"/>
+            </linearGradient>
+            <linearGradient id="gb-1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e3a869"/><stop offset="55%" stop-color="#c98442"/><stop offset="100%" stop-color="#9a5b25"/>
+            </linearGradient>
+            <linearGradient id="gb-2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#6b3e26"/><stop offset="55%" stop-color="#4a2715"/><stop offset="100%" stop-color="#2e1509"/>
+            </linearGradient>
+            <linearGradient id="gb-3" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f472b6"/><stop offset="55%" stop-color="#db2777"/><stop offset="100%" stop-color="#9d174d"/>
+            </linearGradient>
+            <linearGradient id="gb-4" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#38bdf8"/><stop offset="55%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0369a1"/>
+            </linearGradient>
+            <linearGradient id="gb-5" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#a78bfa"/><stop offset="55%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#5b21b6"/>
+            </linearGradient>
+
+            <!-- Window Warm Glow -->
+            <radialGradient id="win-glow" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="#fef9c3"/><stop offset="65%" stop-color="#facc15"/><stop offset="100%" stop-color="#ea580c"/>
+            </radialGradient>
+
+            <!-- Icing Gradient -->
+            <linearGradient id="icing-white" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#f1f5f9"/>
+            </linearGradient>
+
+            <!-- Skies -->
+            <linearGradient id="sc-candy" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7dd3fc"/><stop offset="55%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#fff1f2"/>
+            </linearGradient>
+            <linearGradient id="sc-night" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1e1b4b"/><stop offset="60%" stop-color="#3730a3"/><stop offset="100%" stop-color="#818cf8"/>
+            </linearGradient>
+            <linearGradient id="sc-sunset" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fb7185"/><stop offset="50%" stop-color="#fdba74"/><stop offset="100%" stop-color="#fef08a"/>
+            </linearGradient>
+            <linearGradient id="sc-mint" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#6ee7b7"/><stop offset="60%" stop-color="#a7f3d0"/><stop offset="100%" stop-color="#ecfdf5"/>
+            </linearGradient>
+            <linearGradient id="sc-berry" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f9a8d4"/><stop offset="60%" stop-color="#fbcfe8"/><stop offset="100%" stop-color="#fff1f2"/>
+            </linearGradient>
+            <linearGradient id="sc-table" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#fde68a"/>
+            </linearGradient>
+
+            <filter id="house-sh" x="-15%" y="-15%" width="130%" height="130%">
+              <feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#451a03" flood-opacity="0.28"/>
+            </filter>
+          </defs>
+
+          <!-- 1. Scenic Background -->
+          <g id="bg-layer"></g>
+
+          <!-- 2. Ground Shadow -->
+          <ellipse cx="320" cy="422" rx="185" ry="20" fill="rgba(74, 37, 17, 0.22)"/>
+
+          <!-- 3. Gingerbread House Group -->
+          <g id="house-root" transform="translate(320, 255)" filter="url(#house-sh)">
+            <!-- Chimney & Smoke -->
+            <g id="part-chimney"></g>
+
+            <!-- Main House Walls & Corner Candy Pillars -->
+            <g id="part-walls"></g>
+
+            <!-- Door & Pathway -->
+            <g id="part-door"></g>
+
+            <!-- Windows -->
+            <g id="part-windows"></g>
+
+            <!-- Roof & Icing Eaves -->
+            <g id="part-roof"></g>
+
+            <!-- Roof Candies & Garland -->
+            <g id="part-roof-decor"></g>
+
+            <!-- Gable Plaque / Name -->
+            <g id="part-plaque"></g>
+
+            <!-- Yard Characters & Fence -->
+            <g id="part-yard"></g>
+          </g>
+
+          <!-- 4. Draggable Candies & Stickers -->
+          <g id="candies-layer"></g>
+
+          <!-- 5. Snow & Twinkling Lights -->
+          <g id="fx-layer" pointer-events="none"></g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 6 Scene Visual Thumbnails -->
+    <div class="scene-strip" id="scene-strip">
+      <button class="scene-thumb" data-scene="0" aria-pressed="true" title="Ζαχαρωτή Λαπωνία">
+        <svg viewBox="0 0 160 100">
+          <rect width="160" height="100" fill="url(#sc-candy)"/>
+          <circle cx="132" cy="22" r="10" fill="#fde047"/>
+          <path d="M0 78 Q80 68 160 78 V100 H0 Z" fill="#ffffff"/>
+          <path d="M25 78 V52 A7 7 0 0 1 39 52" fill="none" stroke="#ef4444" stroke-width="5"/>
+          <polygon points="130,45 120,78 140,78" fill="#16a34a"/>
+        </svg>
+      </button>
+      <button class="scene-thumb" data-scene="1" aria-pressed="false" title="Μαγική Νύχτα">
+        <svg viewBox="0 0 160 100">
+          <rect width="160" height="100" fill="url(#sc-night)"/>
+          <circle cx="130" cy="24" r="10" fill="#fef9c3"/>
+          <circle cx="35" cy="25" r="2" fill="#fff"/><circle cx="80" cy="18" r="2" fill="#fff"/>
+          <path d="M0 78 Q80 70 160 78 V100 H0 Z" fill="#f1f5f9"/>
+        </svg>
+      </button>
+      <button class="scene-thumb" data-scene="2" aria-pressed="false" title="Ηλιοβασίλεμα Καραμέλας">
+        <svg viewBox="0 0 160 100">
+          <rect width="160" height="100" fill="url(#sc-sunset)"/>
+          <circle cx="80" cy="75" r="22" fill="#fef08a"/>
+          <path d="M0 78 Q80 72 160 78 V100 H0 Z" fill="#fff1f2"/>
+        </svg>
+      </button>
+      <button class="scene-thumb" data-scene="3" aria-pressed="false" title="Δάσος Μέντας">
+        <svg viewBox="0 0 160 100">
+          <rect width="160" height="100" fill="url(#sc-mint)"/>
+          <polygon points="28,78 40,40 52,78" fill="#059669"/>
+          <polygon points="112,78 125,36 138,78" fill="#047857"/>
+          <path d="M0 78 Q80 72 160 78 V100 H0 Z" fill="#ffffff"/>
+        </svg>
+      </button>
+      <button class="scene-thumb" data-scene="4" aria-pressed="false" title="Ροζ Ζαχαροπλαστείο">
+        <svg viewBox="0 0 160 100">
+          <rect width="160" height="100" fill="url(#sc-berry)"/>
+          <circle cx="30" cy="25" r="9" fill="#ffffff"/>
+          <path d="M0 78 Q80 70 160 78 V100 H0 Z" fill="#ffffff"/>
+        </svg>
+      </button>
+      <button class="scene-thumb" data-scene="5" aria-pressed="false" title="Χριστουγεννιάτικο Τραπέζι">
+        <svg viewBox="0 0 160 100">
+          <rect width="160" height="100" fill="url(#sc-table)"/>
+          <rect x="0" y="76" width="160" height="24" fill="#b45309"/>
+          <rect x="18" y="30" width="38" height="38" rx="4" fill="#93c5fd" stroke="#fff" stroke-width="3"/>
+        </svg>
+      </button>
+    </div>
+
+  <div class="top-controls">
+    <button class="pill-btn" id="btn-snow" aria-pressed="true">❄️ Χιόνι</button>
+    <button class="pill-btn" id="btn-lights" aria-pressed="true">💡 Φωτάκια</button>
+    <button class="pill-btn" id="btn-music" aria-pressed="false">🎵 Μουσική</button>
+  </div>
+
+    <!-- Bottom Action Buttons -->
+    <div class="bottom-actions">
+      <div class="action-group">
+        <button class="pill-btn" id="btn-undo">↩️ Αναίρεση</button>
+        <button class="pill-btn" id="btn-surprise">🎲 Έκπληξη</button>
+        <button class="pill-btn" id="btn-reset">🔄 Επαναφορά</button>
+      </div>
+      <button class="pill-btn download-btn" id="btn-download">💾 Λήψη εικόνας (PNG)</button>
+    </div>
+  </div>
+
+  <!-- Right Column: Scrollable Rich Customization Categories -->
+  <div class="right-pane">
+    <div class="top-tabs" role="tablist">
+      <button class="main-tab" id="tab-house" role="tab" aria-selected="true">🏠 Μπισκοτόσπιτο</button>
+      <button class="main-tab" id="tab-candies" role="tab" aria-selected="false">🍭 Γλυκά & Στολίδια</button>
+    </div>
+
+    <!-- HOUSE CUSTOMIZATION (8 Rich Categories!) -->
+    <div class="house-panel" id="house-panel">
+      <!-- 1. Ζύμη / Τοίχοι -->
+      <div class="cat-block">
+        <div class="cat-title">Ζύμη & Τοίχοι</div>
+        <div class="thumb-row" data-cat="walls" id="row-walls"></div>
+      </div>
+
+      <!-- 2. Στέγη & Γλάσο -->
+      <div class="cat-block">
+        <div class="cat-title">Στέγη & Γλάσο</div>
+        <div class="thumb-row" data-cat="roof" id="row-roof"></div>
+      </div>
+
+      <!-- 3. Στολισμός Στέγης -->
+      <div class="cat-block">
+        <div class="cat-title">Ζαχαρωτά Στέγης</div>
+        <div class="thumb-row" data-cat="roofDecor" id="row-roofDecor"></div>
+      </div>
+
+      <!-- 4. Πόρτα -->
+      <div class="cat-block">
+        <div class="cat-title">Πόρτα</div>
+        <div class="thumb-row" data-cat="door" id="row-door"></div>
+      </div>
+
+      <!-- 5. Παράθυρα -->
+      <div class="cat-block">
+        <div class="cat-title">Παράθυρα</div>
+        <div class="thumb-row" data-cat="windows" id="row-windows"></div>
+      </div>
+
+      <!-- 6. Καμινάδα -->
+      <div class="cat-block">
+        <div class="cat-title">Καμινάδα</div>
+        <div class="thumb-row" data-cat="chimney" id="row-chimney"></div>
+      </div>
+
+      <!-- 7. Αυλή & Φράχτης -->
+      <div class="cat-block">
+        <div class="cat-title">Αυλή & Φίλοι</div>
+        <div class="thumb-row" data-cat="yard" id="row-yard"></div>
+      </div>
+
+      <!-- 8. Επιγραφή Σπιτιού -->
+      <div class="cat-block">
+        <div class="cat-title">Επιγραφή</div>
+        <div class="name-row">
+          <input type="text" class="name-input" id="plaque-input" maxlength="22" value="Γλυκά Χριστούγεννα" placeholder="Γράψε όνομα...">
+          <button class="mini-btn" id="toggle-plaque" aria-pressed="true">👁️</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CANDIES & STICKERS TAB -->
+    <div class="candy-panel" id="candy-panel">
+      <div class="candy-tools">
+        <div class="sz-group">
+          <button class="mini-btn" data-sz="34" aria-pressed="false">Μικρό</button>
+          <button class="mini-btn" data-sz="50" aria-pressed="true">Μεσαίο</button>
+          <button class="mini-btn" data-sz="70" aria-pressed="false">Μεγάλο</button>
+        </div>
+        <div class="sel-group">
+          <button class="mini-btn" id="c-plus" disabled title="Μεγέθυνση">➕</button>
+          <button class="mini-btn" id="c-minus" disabled title="Σμίκρυνση">➖</button>
+          <button class="mini-btn" id="c-flip" disabled title="Αναστροφή">↔️</button>
+          <button class="mini-btn" id="c-del" disabled title="Διαγραφή">🗑️</button>
+          <button class="mini-btn" id="c-clear" title="Καθαρισμός Όλων">🧹</button>
+        </div>
+      </div>
+      <div class="candy-grid" id="candy-grid">
+        <button class="candy-tile">🍭</button>
+        <button class="candy-tile">🍬</button>
+        <button class="candy-tile">🍫</button>
+        <button class="candy-tile">🍩</button>
+        <button class="candy-tile">🧁</button>
+        <button class="candy-tile">🍪</button>
+        <button class="candy-tile">🍨</button>
+        <button class="candy-tile">🍓</button>
+        <button class="candy-tile">🍒</button>
+        <button class="candy-tile">🥨</button>
+        <button class="candy-tile">🎅</button>
+        <button class="candy-tile">⛄</button>
+        <button class="candy-tile">🦌</button>
+        <button class="candy-tile">🧝</button>
+        <button class="candy-tile">🎄</button>
+        <button class="candy-tile">🎁</button>
+        <button class="candy-tile">🔔</button>
+        <button class="candy-tile">⭐</button>
+        <button class="candy-tile">🎀</button>
+        <button class="candy-tile">🕯️</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+`;
+
+  const state = {
+    scene: 0,
+    snow: true,
+    lights: true,
+    walls: 0,      // 0..5 baked dough colors
+    roof: 0,       // 0..5 roof icing & shingles
+    roofDecor: 0,  // 0..4 roof candies, -1 none
+    door: 0,       // 0..5 doors
+    windows: 0,    // 0..5 windows
+    chimney: 0,    // 0..4 chimneys, -1 none
+    yard: 0,       // 0..4 yard decor, -1 none
+    plaqueVisible: true,
+    plaqueText: 'Γλυκά Χριστούγεννα',
+    candySize: 50,
+    selectedCandy: null,
+    candies: []
+  };
+
+  let undoStack = [];
+  const pushHistory = () => {
+    undoStack.push(JSON.parse(JSON.stringify({ ...state, selectedCandy: null })));
+    if (undoStack.length > 30) undoStack.shift();
+  };
+
+  const wallPalettes = [
+    { grad: 'url(#gb-0)', solid: '#a85e24', pillar: '#ef4444' },
+    { grad: 'url(#gb-1)', solid: '#c98442', pillar: '#16a34a' },
+    { grad: 'url(#gb-2)', solid: '#4a2715', pillar: '#f59e0b' },
+    { grad: 'url(#gb-3)', solid: '#db2777', pillar: '#ffffff' },
+    { grad: 'url(#gb-4)', solid: '#0284c7', pillar: '#f43f5e' },
+    { grad: 'url(#gb-5)', solid: '#7c3aed', pillar: '#fde047' }
+  ];
+
+  const roofPalettes = [
+    { base: '#ffffff', scallop: '#f8fafc', shingle: '#e2e8f0' },
+    { base: '#fda4af', scallop: '#ffe4e6', shingle: '#f43f5e' },
+    { base: '#6ee7b7', scallop: '#d1fae5', shingle: '#10b981' },
+    { base: '#7dd3fc', scallop: '#e0f2fe', shingle: '#0284c7' },
+    { base: '#78350f', scallop: '#ffffff', shingle: '#451a03' },
+    { base: '#fde047', scallop: '#ffffff', shingle: '#eab308' }
+  ];
+
+  function buildThumbnails() {
+    // 1. Walls
+    shadow.getElementById('row-walls').innerHTML = wallPalettes.map((w, i) =>
+      `<button class="thumb-btn" data-v="${i}" aria-pressed="${i === 0}">
+        <svg viewBox="0 0 60 60">
+          <polygon points="12,28 30,12 48,28 48,50 12,50" fill="${w.solid}"/>
+          <rect x="10" y="26" width="5" height="24" rx="2" fill="${w.pillar}"/>
+          <rect x="45" y="26" width="5" height="24" rx="2" fill="${w.pillar}"/>
+        </svg>
+      </button>`
+    ).join('');
+
+    // 2. Roof
+    shadow.getElementById('row-roof').innerHTML = roofPalettes.map((r, i) =>
+      `<button class="thumb-btn" data-v="${i}" aria-pressed="${i === 0}">
+        <svg viewBox="0 0 60 60">
+          <polygon points="8,36 30,14 52,36" fill="${r.shingle}"/>
+          <path d="M8 36 L30 14 L52 36" fill="none" stroke="${r.base}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="15" cy="37" r="4" fill="${r.base}"/><circle cx="30" cy="22" r="4" fill="${r.base}"/><circle cx="45" cy="37" r="4" fill="${r.base}"/>
+        </svg>
+      </button>`
+    ).join('');
+
+    // 3. Roof Decor
+    const decorIcons = [
+      `<circle cx="20" cy="34" r="5" fill="#ef4444"/><circle cx="30" cy="24" r="5" fill="#16a34a"/><circle cx="40" cy="34" r="5" fill="#eab308"/>`,
+      `<rect x="16" y="30" width="8" height="10" rx="2" fill="#f43f5e"/><rect x="26" y="20" width="8" height="10" rx="2" fill="#38bdf8"/><rect x="36" y="30" width="8" height="10" rx="2" fill="#a855f7"/>`,
+      `<path d="M16 38 Q30 22 44 38" fill="none" stroke="#15803d" stroke-width="5"/><circle cx="22" cy="33" r="3" fill="#ef4444"/><circle cx="30" cy="29" r="3" fill="#facc15"/><circle cx="38" cy="33" r="3" fill="#ef4444"/>`,
+      `<polygon points="30,18 33,26 42,26 35,31 37,39 30,34 23,39 25,31 18,26 27,26" fill="#facc15"/>`,
+      `<path d="M22 40 V26 A6 6 0 0 1 34 26" fill="none" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/>`
+    ];
+    shadow.getElementById('row-roofDecor').innerHTML = decorIcons.map((d, i) =>
+      `<button class="thumb-btn" data-v="${i}" aria-pressed="${i === 0}"><svg viewBox="0 0 60 60">${d}</svg></button>`
+    ).join('') + `<button class="thumb-btn" data-v="-1" aria-pressed="false">✕</button>`;
+
+    // 4. Door
+    const doorIcons = [
+      `<path d="M21 48 V26 A9 9 0 0 1 39 26 V48 Z" fill="#dc2626" stroke="#fff" stroke-width="3"/><circle cx="30" cy="28" r="5" fill="none" stroke="#16a34a" stroke-width="3"/>`,
+      `<path d="M21 48 V26 A9 9 0 0 1 39 26 V48 Z" fill="#16a34a" stroke="#fff" stroke-width="3"/><circle cx="34" cy="35" r="2.5" fill="#facc15"/>`,
+      `<rect x="21" y="20" width="18" height="28" rx="3" fill="#78350f" stroke="#fff" stroke-width="3"/><circle cx="30" cy="30" r="4" fill="#f43f5e"/>`,
+      `<path d="M21 48 V26 A9 9 0 0 1 39 26 V48 Z" fill="#f43f5e" stroke="#fef08a" stroke-width="3"/><path d="M26 32 L30 36 L34 32" stroke="#fff" stroke-width="2" fill="none"/>`,
+      `<rect x="21" y="20" width="18" height="28" rx="2" fill="#0284c7" stroke="#fff" stroke-width="3"/><line x1="30" y1="20" x2="30" y2="48" stroke="#fff" stroke-width="2"/>`,
+      `<path d="M20 48 V28 A10 10 0 0 1 40 28 V48 Z" fill="#eab308" stroke="#fff" stroke-width="3"/>`
+    ];
+    shadow.getElementById('row-door').innerHTML = doorIcons.map((d, i) =>
+      `<button class="thumb-btn" data-v="${i}" aria-pressed="${i === 0}"><svg viewBox="0 0 60 60">${d}</svg></button>`
+    ).join('');
+
+    // 5. Windows
+    const winIcons = [
+      `<circle cx="30" cy="30" r="12" fill="#facc15" stroke="#fff" stroke-width="3"/><line x1="30" y1="18" x2="30" y2="42" stroke="#fff" stroke-width="2.5"/><line x1="18" y1="30" x2="42" y2="30" stroke="#fff" stroke-width="2.5"/>`,
+      `<rect x="19" y="19" width="22" height="22" rx="4" fill="#facc15" stroke="#fff" stroke-width="3"/><line x1="30" y1="19" x2="30" y2="41" stroke="#fff" stroke-width="2.5"/><line x1="19" y1="30" x2="41" y2="30" stroke="#fff" stroke-width="2.5"/>`,
+      `<path d="M30 41 C18 33 16 22 23 20 C27 19 30 23 30 23 C30 23 33 19 37 20 C44 22 42 33 30 41 Z" fill="#f43f5e" stroke="#fff" stroke-width="2.5"/>`,
+      `<polygon points="30,17 34,26 43,26 36,32 38,41 30,36 22,41 24,32 17,26 26,26" fill="#fde047" stroke="#fff" stroke-width="2"/>`,
+      `<path d="M20 40 V28 A10 10 0 0 1 40 28 V40 Z" fill="#38bdf8" stroke="#fff" stroke-width="3"/>`,
+      `<circle cx="30" cy="30" r="12" fill="#fda4af" stroke="#ef4444" stroke-width="3" stroke-dasharray="5 3"/>`
+    ];
+    shadow.getElementById('row-windows').innerHTML = winIcons.map((w, i) =>
+      `<button class="thumb-btn" data-v="${i}" aria-pressed="${i === 0}"><svg viewBox="0 0 60 60">${w}</svg></button>`
+    ).join('');
+
+    // 6. Chimney
+    const chimIcons = [
+      `<rect x="22" y="24" width="16" height="22" fill="#b91c1c" stroke="#fff" stroke-width="2"/><ellipse cx="30" cy="24" rx="11" ry="4" fill="#fff"/><circle cx="32" cy="14" r="4" fill="#cbd5e1"/>`,
+      `<rect x="22" y="24" width="16" height="22" fill="#ffffff" stroke="#ef4444" stroke-width="3" stroke-dasharray="6 4"/><circle cx="32" cy="14" r="4" fill="#fda4af"/>`,
+      `<rect x="22" y="24" width="16" height="22" fill="#78350f" stroke="#fde047" stroke-width="2"/><ellipse cx="30" cy="24" rx="11" ry="4" fill="#fff"/>`,
+      `<rect x="22" y="24" width="16" height="22" fill="#15803d" stroke="#fff" stroke-width="2"/><circle cx="30" cy="14" r="4" fill="#facc15"/>`,
+      `<rect x="22" y="24" width="16" height="22" fill="#db2777" stroke="#fff" stroke-width="2"/><circle cx="32" cy="14" r="4" fill="#fbcfe8"/>`
+    ];
+    shadow.getElementById('row-chimney').innerHTML = chimIcons.map((c, i) =>
+      `<button class="thumb-btn" data-v="${i}" aria-pressed="${i === 0}"><svg viewBox="0 0 60 60">${c}</svg></button>`
+    ).join('') + `<button class="thumb-btn" data-v="-1" aria-pressed="false">✕</button>`;
+
+    // 7. Yard
+    const yardIcons = [
+      `<text x="30" y="34" font-size="24" text-anchor="middle" dominant-baseline="central">🍪</text>`,
+      `<text x="30" y="34" font-size="24" text-anchor="middle" dominant-baseline="central">⛄</text>`,
+      `<text x="30" y="34" font-size="24" text-anchor="middle" dominant-baseline="central">🎅</text>`,
+      `<text x="30" y="34" font-size="24" text-anchor="middle" dominant-baseline="central">🦌</text>`,
+      `<text x="30" y="34" font-size="24" text-anchor="middle" dominant-baseline="central">🎄</text>`
+    ];
+    shadow.getElementById('row-yard').innerHTML = yardIcons.map((y, i) =>
+      `<button class="thumb-btn" data-v="${i}" aria-pressed="${i === 0}"><svg viewBox="0 0 60 60">${y}</svg></button>`
+    ).join('') + `<button class="thumb-btn" data-v="-1" aria-pressed="false">✕</button>`;
+  }
+
+  const svg = shadow.getElementById('house-canvas');
+  const bgLayer = shadow.getElementById('bg-layer');
+  const partChimney = shadow.getElementById('part-chimney');
+  const partWalls = shadow.getElementById('part-walls');
+  const partDoor = shadow.getElementById('part-door');
+  const partWindows = shadow.getElementById('part-windows');
+  const partRoof = shadow.getElementById('part-roof');
+  const partRoofDecor = shadow.getElementById('part-roof-decor');
+  const partPlaque = shadow.getElementById('part-plaque');
+  const partYard = shadow.getElementById('part-yard');
+  const candiesLayer = shadow.getElementById('candies-layer');
+  const fxLayer = shadow.getElementById('fx-layer');
+
+  function renderBackground() {
+    const sc = state.scene;
+    if (sc === 1) {
+      // Magical Starry Night
+      bgLayer.innerHTML = `
+        <rect width="640" height="480" fill="url(#sc-night)"/>
+        <circle cx="525" cy="88" r="40" fill="#fef9c3"/>
+        <circle cx="95" cy="70" r="3" fill="#fff"/><circle cx="220" cy="50" r="2.5" fill="#fff"/><circle cx="380" cy="75" r="3" fill="#fff"/>
+        <polygon points="10,385 155,175 300,385" fill="#312e81"/>
+        <polygon points="340,385 495,155 640,385" fill="#1e1b4b"/>
+        <path d="M0 385 Q320 355 640 385 V480 H0 Z" fill="#f8fafc"/>
+      `;
+    } else if (sc === 2) {
+      // Candy Sunset
+      bgLayer.innerHTML = `
+        <rect width="640" height="480" fill="url(#sc-sunset)"/>
+        <circle cx="320" cy="350" r="78" fill="#fef08a" opacity="0.85"/>
+        <path d="M0 385 Q320 355 640 385 V480 H0 Z" fill="#fff1f2"/>
+      `;
+    } else if (sc === 3) {
+      // Peppermint Forest
+      bgLayer.innerHTML = `
+        <rect width="640" height="480" fill="url(#sc-mint)"/>
+        <circle cx="105" cy="80" r="35" fill="#fef08a"/>
+        <polygon points="55,385 105,215 155,385" fill="#059669"/>
+        <polygon points="485,385 535,205 585,385" fill="#047857"/>
+        <path d="M0 385 Q320 355 640 385 V480 H0 Z" fill="#ffffff"/>
+      `;
+    } else if (sc === 4) {
+      // Pink Sugar Bakery
+      bgLayer.innerHTML = `
+        <rect width="640" height="480" fill="url(#sc-berry)"/>
+        <ellipse cx="145" cy="95" rx="65" ry="24" fill="#ffffff" opacity="0.85"/>
+        <ellipse cx="495" cy="85" rx="75" ry="26" fill="#ffffff" opacity="0.85"/>
+        <path d="M0 385 Q320 355 640 385 V480 H0 Z" fill="#ffffff"/>
+      `;
+    } else if (sc === 5) {
+      // Warm Christmas Kitchen Table
+      bgLayer.innerHTML = `
+        <rect width="640" height="480" fill="url(#sc-table)"/>
+        <rect x="42" y="95" width="135" height="145" rx="8" fill="#7dd3fc" stroke="#ffffff" stroke-width="6"/>
+        <line x1="109" y1="95" x2="109" y2="240" stroke="#ffffff" stroke-width="5"/>
+        <line x1="42" y1="167" x2="177" y2="167" stroke="#ffffff" stroke-width="5"/>
+        <rect x="0" y="382" width="640" height="98" fill="#b45309"/>
+        <rect x="0" y="382" width="640" height="10" fill="#78350f"/>
+      `;
+    } else {
+      // Default: Candyland Lapland
+      bgLayer.innerHTML = `
+        <rect width="640" height="480" fill="url(#sc-candy)"/>
+        <circle cx="535" cy="80" r="38" fill="#fde047"/>
+        <ellipse cx="155" cy="85" rx="60" ry="22" fill="#ffffff" opacity="0.9"/>
+        <!-- Giant Candy Canes -->
+        <path d="M68 385 V225 A26 26 0 0 1 120 225 V248" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round"/>
+        <path d="M68 385 V225 A26 26 0 0 1 120 225 V248" fill="none" stroke="#ef4444" stroke-width="16" stroke-dasharray="16 16" stroke-linecap="round"/>
+        <path d="M572 385 V235 A26 26 0 0 0 520 235 V258" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round"/>
+        <path d="M572 385 V235 A26 26 0 0 0 520 235 V258" fill="none" stroke="#16a34a" stroke-width="16" stroke-dasharray="16 16" stroke-linecap="round"/>
+        <!-- Frosted Snow Ground -->
+        <path d="M0 382 Q320 352 640 382 V480 H0 Z" fill="#ffffff"/>
+      `;
+    }
+  }
+
+  function renderHouse() {
+    const wp = wallPalettes[state.walls] || wallPalettes[0];
+    const rp = roofPalettes[state.roof] || roofPalettes[0];
+
+    // 1. Chimney
+    if (state.chimney === -1) {
+      partChimney.innerHTML = '';
+    } else {
+      const chimCols = ['#b91c1c', '#ffffff', '#78350f', '#15803d', '#db2777'];
+      const cc = chimCols[state.chimney] || '#b91c1c';
+      const stripe = state.chimney === 1 ? `stroke="#ef4444" stroke-width="6" stroke-dasharray="10 8"` : `stroke="#ffffff" stroke-width="3"`;
+      partChimney.innerHTML = `
+        <g transform="translate(88, -142)">
+          <circle class="smoke-puff" cx="22" cy="-16" r="11" fill="#ffffff"/>
+          <circle class="smoke-puff" cx="30" cy="-32" r="14" fill="#f8fafc" style="animation-delay:1.1s"/>
+          <rect x="4" y="0" width="38" height="68" rx="4" fill="${cc}" ${stripe}/>
+          <rect x="-2" y="-6" width="50" height="14" rx="7" fill="#ffffff"/>
+        </g>
+      `;
+    }
+
+    // 2. Main Gingerbread House Walls + Candy Corner Columns + Base Frosting
+    partWalls.innerHTML = `
+      <!-- Gable & Main Body -->
+      <polygon points="-145,-25 0,-148 145,-25 145,155 -145,155" fill="${wp.grad}" stroke="#5c2d16" stroke-width="2.5"/>
+      <!-- Cookie Crumb Texture Dots -->
+      <circle cx="-95" cy="20" r="2" fill="rgba(255,255,255,0.22)"/><circle cx="105" cy="40" r="2.5" fill="rgba(255,255,255,0.22)"/>
+      <circle cx="-75" cy="115" r="2" fill="rgba(0,0,0,0.15)"/><circle cx="85" cy="120" r="2" fill="rgba(0,0,0,0.15)"/>
+      <!-- Left & Right Candy Cane Pillars -->
+      <rect x="-153" y="-22" width="16" height="177" rx="8" fill="#ffffff"/>
+      <rect x="-153" y="-22" width="16" height="177" rx="8" fill="none" stroke="${wp.pillar}" stroke-width="10" stroke-dasharray="14 14"/>
+      <rect x="137" y="-22" width="16" height="177" rx="8" fill="#ffffff"/>
+      <rect x="137" y="-22" width="16" height="177" rx="8" fill="none" stroke="${wp.pillar}" stroke-width="10" stroke-dasharray="14 14"/>
+      <!-- Foundation Frosting Snowbank -->
+      <path d="M-162 152 Q-120 140 -80 152 Q-40 140 0 152 Q40 140 80 152 Q120 140 162 152 V166 H-162 Z" fill="url(#icing-white)"/>
+    `;
+
+    // 3. Door & Candy Stepping Stones
+    const doorConfigs = [
+      { fill: '#dc2626', frame: '#ffffff', round: true, wreath: true },
+      { fill: '#16a34a', frame: '#ffffff', round: true, wreath: false },
+      { fill: '#78350f', frame: '#fef08a', round: false, wreath: true },
+      { fill: '#f43f5e', frame: '#ffffff', round: true, wreath: false },
+      { fill: '#0284c7', frame: '#ffffff', round: false, wreath: true },
+      { fill: '#eab308', frame: '#ffffff', round: true, wreath: false }
+    ];
+    const dc = doorConfigs[state.door] || doorConfigs[0];
+    const doorShape = dc.round
+      ? `<path d="M-32 152 V76 A32 32 0 0 1 32 76 V152 Z" fill="${dc.fill}" stroke="${dc.frame}" stroke-width="6"/>`
+      : `<rect x="-32" y="54" width="64" height="98" rx="6" fill="${dc.fill}" stroke="${dc.frame}" stroke-width="6"/>`;
+    const wreathSvg = dc.wreath
+      ? `<circle cx="0" cy="86" r="14" fill="none" stroke="#15803d" stroke-width="6"/><circle cx="0" cy="73" r="3.5" fill="#ef4444"/><circle cx="-11" cy="88" r="3" fill="#facc15"/><circle cx="11" cy="88" r="3" fill="#ef4444"/>`
+      : `<path d="M-10 85 Q0 95 10 85" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+
+    partDoor.innerHTML = `
+      <!-- Gumdrop Pathway -->
+      <ellipse cx="0" cy="166" rx="34" ry="7" fill="#fda4af"/>
+      <ellipse cx="0" cy="180" rx="42" ry="8" fill="#fef08a"/>
+      ${doorShape}
+      ${wreathSvg}
+      <circle cx="21" cy="108" r="4.5" fill="#facc15"/>
+    `;
+
+    // 4. Windows (Left & Right)
+    const renderSingleWin = (cx, cy) => {
+      const w = state.windows;
+      if (w === 0) {
+        return `<g transform="translate(${cx}, ${cy})">
+          <circle cx="0" cy="0" r="24" fill="url(#win-glow)" stroke="#ffffff" stroke-width="5"/>
+          <line x1="0" y1="-24" x2="0" y2="24" stroke="#ffffff" stroke-width="4"/>
+          <line x1="-24" y1="0" x2="24" y2="0" stroke="#ffffff" stroke-width="4"/>
+        </g>`;
+      } else if (w === 1) {
+        return `<g transform="translate(${cx}, ${cy})">
+          <rect x="-22" y="-22" width="44" height="44" rx="6" fill="url(#win-glow)" stroke="#ffffff" stroke-width="5"/>
+          <line x1="0" y1="-22" x2="0" y2="22" stroke="#ffffff" stroke-width="4"/>
+          <line x1="-22" y1="0" x2="22" y2="0" stroke="#ffffff" stroke-width="4"/>
+        </g>`;
+      } else if (w === 2) {
+        return `<g transform="translate(${cx}, ${cy})">
+          <path d="M0 24 C-26 8 -30 -16 -14 -20 C-6 -22 0 -13 0 -13 C0 -13 6 -22 14 -20 C30 -16 26 8 0 24 Z" fill="#f43f5e" stroke="#ffffff" stroke-width="4.5"/>
+        </g>`;
+      } else if (w === 3) {
+        return `<g transform="translate(${cx}, ${cy})">
+          <polygon points="0,-26 7,-8 26,-8 11,4 16,22 0,11 -16,22 -11,4 -26,-8 -7,-8" fill="url(#win-glow)" stroke="#ffffff" stroke-width="4"/>
+        </g>`;
+      } else if (w === 4) {
+        return `<g transform="translate(${cx}, ${cy})">
+          <path d="M-20 22 V-4 A20 20 0 0 1 20 -4 V22 Z" fill="#38bdf8" stroke="#ffffff" stroke-width="5"/>
+          <line x1="0" y1="-24" x2="0" y2="22" stroke="#ffffff" stroke-width="3.5"/>
+          <line x1="-20" y1="2" x2="20" y2="2" stroke="#ffffff" stroke-width="3.5"/>
+        </g>`;
+      } else {
+        return `<g transform="translate(${cx}, ${cy})">
+          <circle cx="0" cy="0" r="24" fill="#fda4af" stroke="#ef4444" stroke-width="6" stroke-dasharray="10 6"/>
+          <circle cx="0" cy="0" r="12" fill="#fff"/>
+        </g>`;
+      }
+    };
+    partWindows.innerHTML = renderSingleWin(-88, 76) + renderSingleWin(88, 76);
+
+    // 5. Roof & Thick Wavy Icing Eaves
+    let scallops = '';
+    for (let i = 0; i <= 7; i++) {
+      const t = i / 7;
+      const lx = -168 + t * 168;
+      const ly = -12 - t * 144;
+      const rx = 168 - t * 168;
+      const ry = -12 - t * 144;
+      scallops += `<circle cx="${lx}" cy="${ly + 8}" r="11" fill="${rp.base}"/>`;
+      scallops += `<circle cx="${rx}" cy="${ry + 8}" r="11" fill="${rp.base}"/>`;
+    }
+    partRoof.innerHTML = `
+      <polygon points="-172,-14 0,-162 172,-14 148,-4 0,-132 -148,-4" fill="${rp.shingle}"/>
+      <path d="M-172,-14 L0,-162 L172,-14" fill="none" stroke="${rp.base}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+      ${scallops}
+    `;
+
+    // 6. Roof Candy Decorations
+    const rd = state.roofDecor;
+    if (rd === -1) {
+      partRoofDecor.innerHTML = '';
+    } else if (rd === 0) {
+      // Gumdrops along roof
+      const cols = ['#ef4444', '#16a34a', '#eab308', '#3b82f6', '#ec4899', '#f97316'];
+      let drops = '';
+      for (let i = 1; i <= 5; i++) {
+        const t = i / 6;
+        drops += `<circle cx="${-162 + t * 162}" cy="${-22 - t * 140}" r="8" fill="${cols[i % cols.length]}" stroke="#fff" stroke-width="2"/>`;
+        drops += `<circle cx="${162 - t * 162}" cy="${-22 - t * 140}" r="8" fill="${cols[(i + 2) % cols.length]}" stroke="#fff" stroke-width="2"/>`;
+      }
+      partRoofDecor.innerHTML = drops;
+    } else if (rd === 1) {
+      // Peppermint Swirl Candies
+      let mints = '';
+      for (let i = 1; i <= 4; i++) {
+        const t = i / 5;
+        mints += `<circle cx="${-162 + t * 162}" cy="${-24 - t * 140}" r="10" fill="#ffffff" stroke="#ef4444" stroke-width="4" stroke-dasharray="6 4"/>`;
+        mints += `<circle cx="${162 - t * 162}" cy="${-24 - t * 140}" r="10" fill="#ffffff" stroke="#16a34a" stroke-width="4" stroke-dasharray="6 4"/>`;
+      }
+      partRoofDecor.innerHTML = mints;
+    } else if (rd === 2) {
+      // Pine Garland & Berries
+      partRoofDecor.innerHTML = `
+        <path d="M-135 -18 Q-68 18 0 -18 Q68 18 135 -18" fill="none" stroke="#15803d" stroke-width="11" stroke-linecap="round"/>
+        <circle cx="-100" cy="-2" r="4.5" fill="#ef4444"/><circle cx="-68" cy="4" r="4.5" fill="#facc15"/><circle cx="-35" cy="-2" r="4.5" fill="#ef4444"/>
+        <circle cx="35" cy="-2" r="4.5" fill="#ef4444"/><circle cx="68" cy="4" r="4.5" fill="#facc15"/><circle cx="100" cy="-2" r="4.5" fill="#ef4444"/>
+      `;
+    } else if (rd === 3) {
+      // Giant Golden Star Topper
+      partRoofDecor.innerHTML = `
+        <polygon points="0,-196 9,-174 32,-174 14,-160 21,-138 0,-152 -21,-138 -14,-160 -32,-174 -9,-174" fill="#facc15" stroke="#ffffff" stroke-width="3"/>
+      `;
+    } else {
+      // Candy Cane Arch
+      partRoofDecor.innerHTML = `
+        <path d="M-125 -10 Q0 -95 125 -10" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+        <path d="M-125 -10 Q0 -95 125 -10" fill="none" stroke="#ef4444" stroke-width="10" stroke-dasharray="12 12" stroke-linecap="round"/>
+      `;
+    }
+
+    // 7. Gable Plaque
+    if (!state.plaqueVisible || !state.plaqueText.trim()) {
+      partPlaque.innerHTML = '';
+    } else {
+      const clean = state.plaqueText.replace(/[<>&"]/g, '');
+      partPlaque.innerHTML = `
+        <g transform="translate(0, -52)">
+          <rect x="-86" y="-16" width="172" height="32" rx="16" fill="#fffbeb" stroke="#f43f5e" stroke-width="3"/>
+          <text x="0" y="5" text-anchor="middle" font-family="Georgia, serif" font-size="13.5" font-weight="bold" fill="#9f1239">${clean}</text>
+        </g>
+      `;
+    }
+
+    // 8. Yard Friends & Candy Fence
+    const yd = state.yard;
+    if (yd === -1) {
+      partYard.innerHTML = '';
+    } else {
+      const friends = ['🍪', '⛄', '🎅', '🦌', '🎄'];
+      const icon = friends[yd] || '🍪';
+      partYard.innerHTML = `
+        <!-- Candy Fence -->
+        <rect x="-235" y="128" width="65" height="8" rx="4" fill="#ffffff"/>
+        <rect x="-225" y="110" width="10" height="46" rx="5" fill="#ef4444"/>
+        <rect x="-195" y="110" width="10" height="46" rx="5" fill="#16a34a"/>
+        <rect x="170" y="128" width="65" height="8" rx="4" fill="#ffffff"/>
+        <rect x="185" y="110" width="10" height="46" rx="5" fill="#16a34a"/>
+        <rect x="215" y="110" width="10" height="46" rx="5" fill="#ef4444"/>
+        <!-- Character Friend -->
+        <text x="-195" y="115" font-size="68" text-anchor="middle" dominant-baseline="central">${icon}</text>
+      `;
+    }
+  }
+
+  function renderFx() {
+    let out = '';
+    if (state.lights) {
+      const cols = ['#facc15', '#ef4444', '#38bdf8', '#22c55e', '#f472b6'];
+      for (let i = 0; i <= 8; i++) {
+        const t = i / 8;
+        const lx1 = 158 + t * 162;
+        const ly1 = 242 - t * 140;
+        const lx2 = 482 - t * 162;
+        const ly2 = 242 - t * 140;
+        out += `<circle class="roof-bulb" cx="${lx1}" cy="${ly1}" r="5" fill="${cols[i % cols.length]}" style="animation-delay:${(i * 0.2).toFixed(2)}s"/>`;
+        out += `<circle class="roof-bulb" cx="${lx2}" cy="${ly2}" r="5" fill="${cols[(i + 2) % cols.length]}" style="animation-delay:${(i * 0.25).toFixed(2)}s"/>`;
+      }
+    }
+    if (state.snow) {
+      for (let i = 0; i < 36; i++) {
+        const sx = (i * 59 + 17) % 640;
+        const sr = (i % 3) + 2;
+        const dur = 4.2 + (i % 5) * 0.85;
+        const del = -(i * 0.35);
+        out += `<circle class="snow-p" cx="${sx}" cy="0" r="${sr}" fill="#ffffff" opacity="0.88" style="animation-duration:${dur}s;animation-delay:${del}s"/>`;
+      }
+    }
+    fxLayer.innerHTML = out;
+  }
+
+  function renderCandies() {
+    candiesLayer.innerHTML = state.candies.map((c, idx) => {
+      const isSel = idx === state.selectedCandy;
+      const flipT = c.flip ? `translate(${c.x * 2}, 0) scale(-1, 1)` : '';
+      const ring = isSel ? `<circle cx="${c.x}" cy="${c.y}" r="${c.size * 0.62}" fill="rgba(255,255,255,0.28)" stroke="#e11d48" stroke-width="2" stroke-dasharray="4 3"/>` : '';
+      return `<g class="placed-candy" data-idx="${idx}">${ring}<text x="${c.x}" y="${c.y}" font-size="${c.size}" text-anchor="middle" dominant-baseline="central" transform="${flipT}">${c.emoji}</text></g>`;
+    }).join('');
+
+    const hasSel = state.selectedCandy !== null && state.candies[state.selectedCandy];
+    ['c-plus', 'c-minus', 'c-flip', 'c-del'].forEach(id => {
+      shadow.getElementById(id).disabled = !hasSel;
+    });
+  }
+
+  function syncAll() {
+    shadow.querySelectorAll('#scene-strip .scene-thumb').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(Number(btn.dataset.scene) === state.scene));
+    });
+    shadow.querySelectorAll('[data-cat]').forEach(row => {
+      const cat = row.dataset.cat;
+      row.querySelectorAll('.thumb-btn').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(Number(btn.dataset.v) === state[cat]));
+      });
+    });
+    shadow.getElementById('btn-snow').setAttribute('aria-pressed', String(state.snow));
+    shadow.getElementById('btn-lights').setAttribute('aria-pressed', String(state.lights));
+    shadow.getElementById('toggle-plaque').setAttribute('aria-pressed', String(state.plaqueVisible));
+    renderBackground();
+    renderHouse();
+    renderFx();
+    renderCandies();
+  }
+
+  // Tabs
+  const tabHouse = shadow.getElementById('tab-house');
+  const tabCandies = shadow.getElementById('tab-candies');
+  const panelHouse = shadow.getElementById('house-panel');
+  const panelCandy = shadow.getElementById('candy-panel');
+
+  tabHouse.addEventListener('click', () => {
+    tabHouse.setAttribute('aria-selected', 'true');
+    tabCandies.setAttribute('aria-selected', 'false');
+    panelHouse.classList.remove('hidden');
+    panelCandy.classList.remove('active');
+  });
+
+  tabCandies.addEventListener('click', () => {
+    tabCandies.setAttribute('aria-selected', 'true');
+    tabHouse.setAttribute('aria-selected', 'false');
+    panelHouse.classList.add('hidden');
+    panelCandy.classList.add('active');
+  });
+
+  // House Categories
+  shadow.querySelectorAll('[data-cat]').forEach(row => {
+    row.addEventListener('click', e => {
+      const btn = e.target.closest('.thumb-btn');
+      if (!btn) return;
+      pushHistory();
+      state[row.dataset.cat] = Number(btn.dataset.v);
+      syncAll();
+    });
+  });
+
+  // Scene Strip
+  shadow.getElementById('scene-strip').addEventListener('click', e => {
+    const thumb = e.target.closest('.scene-thumb');
+    if (!thumb) return;
+    pushHistory();
+    state.scene = Number(thumb.dataset.scene);
+    syncAll();
+  });
+
+  // Plaque Text
+  shadow.getElementById('plaque-input').addEventListener('input', e => {
+    state.plaqueText = e.target.value;
+    renderHouse();
+  });
+  shadow.getElementById('toggle-plaque').addEventListener('click', () => {
+    state.plaqueVisible = !state.plaqueVisible;
+    syncAll();
+  });
+
+  // Candy Size & Add
+  shadow.querySelector('.sz-group').addEventListener('click', e => {
+    const btn = e.target.closest('[data-sz]');
+    if (!btn) return;
+    state.candySize = Number(btn.dataset.sz);
+    shadow.querySelectorAll('[data-sz]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+  });
+
+  shadow.getElementById('candy-grid').addEventListener('click', e => {
+    const tile = e.target.closest('.candy-tile');
+    if (!tile) return;
+    pushHistory();
+    state.candies.push({
+      emoji: tile.textContent.trim(),
+      x: 150 + Math.random() * 340,
+      y: 150 + Math.random() * 230,
+      size: state.candySize,
+      flip: false
+    });
+    state.selectedCandy = state.candies.length - 1;
+    renderCandies();
+  });
+
+  // Selected Candy Tools
+  shadow.getElementById('c-plus').addEventListener('click', () => {
+    if (state.selectedCandy === null) return;
+    pushHistory();
+    state.candies[state.selectedCandy].size = Math.min(120, state.candies[state.selectedCandy].size + 10);
+    renderCandies();
+  });
+  shadow.getElementById('c-minus').addEventListener('click', () => {
+    if (state.selectedCandy === null) return;
+    pushHistory();
+    state.candies[state.selectedCandy].size = Math.max(22, state.candies[state.selectedCandy].size - 10);
+    renderCandies();
+  });
+  shadow.getElementById('c-flip').addEventListener('click', () => {
+    if (state.selectedCandy === null) return;
+    pushHistory();
+    state.candies[state.selectedCandy].flip = !state.candies[state.selectedCandy].flip;
+    renderCandies();
+  });
+  shadow.getElementById('c-del').addEventListener('click', () => {
+    if (state.selectedCandy === null) return;
+    pushHistory();
+    state.candies.splice(state.selectedCandy, 1);
+    state.selectedCandy = null;
+    renderCandies();
+  });
+  shadow.getElementById('c-clear').addEventListener('click', () => {
+    if (!state.candies.length) return;
+    pushHistory();
+    state.candies = [];
+    state.selectedCandy = null;
+    renderCandies();
+  });
+
+  // Drag Candies
+  let dragIdx = null;
+  const toPoint = e => {
+    const r = svg.getBoundingClientRect();
+    return {
+      x: ((e.clientX - r.left) / r.width) * 640,
+      y: ((e.clientY - r.top) / r.height) * 480
+    };
+  };
+
+  svg.addEventListener('pointerdown', e => {
+    const target = e.target.closest('.placed-candy');
+    if (!target) {
+      if (state.selectedCandy !== null) {
+        state.selectedCandy = null;
+        renderCandies();
+      }
+      return;
+    }
+    pushHistory();
+    dragIdx = Number(target.dataset.idx);
+    state.selectedCandy = dragIdx;
+    renderCandies();
+    svg.setPointerCapture(e.pointerId);
+  });
+
+  svg.addEventListener('pointermove', e => {
+    if (dragIdx === null) return;
+    const pt = toPoint(e);
+    state.candies[dragIdx].x = pt.x;
+    state.candies[dragIdx].y = pt.y;
+    renderCandies();
+  });
+
+  svg.addEventListener('pointerup', () => {
+    if (dragIdx === null) return;
+    const c = state.candies[dragIdx];
+    if (c.x < -10 || c.x > 650 || c.y < -10 || c.y > 490) {
+      state.candies.splice(dragIdx, 1);
+      state.selectedCandy = null;
+      renderCandies();
+    }
+    dragIdx = null;
+  });
+
+  // Top & Bottom Buttons
+  shadow.getElementById('btn-snow').addEventListener('click', () => {
+    pushHistory();
+    state.snow = !state.snow;
+    syncAll();
+  });
+  shadow.getElementById('btn-lights').addEventListener('click', () => {
+    pushHistory();
+    state.lights = !state.lights;
+    syncAll();
+  });
+  shadow.getElementById('btn-undo').addEventListener('click', () => {
+    if (!undoStack.length) return;
+    Object.assign(state, undoStack.pop());
+    syncAll();
+  });
+  shadow.getElementById('btn-surprise').addEventListener('click', () => {
+    pushHistory();
+    state.scene = Math.floor(Math.random() * 6);
+    state.walls = Math.floor(Math.random() * 6);
+    state.roof = Math.floor(Math.random() * 6);
+    state.roofDecor = Math.floor(Math.random() * 5);
+    state.door = Math.floor(Math.random() * 6);
+    state.windows = Math.floor(Math.random() * 6);
+    state.chimney = Math.floor(Math.random() * 5);
+    state.yard = Math.floor(Math.random() * 5);
+    syncAll();
+  });
+  shadow.getElementById('btn-reset').addEventListener('click', () => {
+    pushHistory();
+    Object.assign(state, {
+      scene: 0, snow: true, lights: true,
+      walls: 0, roof: 0, roofDecor: 0, door: 0, windows: 0, chimney: 0, yard: 0,
+      plaqueVisible: true, plaqueText: 'Γλυκά Χριστούγεννα',
+      selectedCandy: null, candies: []
+    });
+    shadow.getElementById('plaque-input').value = state.plaqueText;
+    syncAll();
+  });
+
+  // Music Box ("Sugar Plum Fairy" / Festive Chime)
+  let audioCtx = null, timer = null, playing = false;
+  const melody = [392, 494, 392, 370, 311, 330, 294, 294, 294, 277, 277, 277, 262, 262, 262, 0];
+  let step = 0;
+  shadow.getElementById('btn-music').addEventListener('click', e => {
+    const btn = e.currentTarget;
+    if (playing) {
+      clearInterval(timer);
+      playing = false;
+      btn.setAttribute('aria-pressed', 'false');
+    } else {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      playing = true;
+      btn.setAttribute('aria-pressed', 'true');
+      timer = setInterval(() => {
+        const f = melody[step % melody.length];
+        step++;
+        if (f > 0) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = f;
+          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.24);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.25);
+        }
+      }, 260);
+    }
+  });
+
+  // Export PNG
+  shadow.getElementById('btn-download').addEventListener('click', () => {
+    const prevSel = state.selectedCandy;
+    state.selectedCandy = null;
+    renderCandies();
+
+    const clone = svg.cloneNode(true);
+    const fx = clone.querySelector('#fx-layer');
+    fx.innerHTML = '';
+    if (state.lights) {
+      const cols = ['#facc15', '#ef4444', '#38bdf8', '#22c55e', '#f472b6'];
+      for (let i = 0; i <= 8; i++) {
+        const t = i / 8;
+        fx.innerHTML += `<circle cx="${158 + t * 162}" cy="${242 - t * 140}" r="5" fill="${cols[i % cols.length]}"/>`;
+        fx.innerHTML += `<circle cx="${482 - t * 162}" cy="${242 - t * 140}" r="5" fill="${cols[(i + 2) % cols.length]}"/>`;
+      }
+    }
+    if (state.snow) {
+      for (let i = 0; i < 36; i++) {
+        fx.innerHTML += `<circle cx="${(i * 59 + 17) % 640}" cy="${(i * 41 + 19) % 460}" r="${(i % 3) + 2}" fill="#ffffff" opacity="0.88"/>`;
+      }
+    }
+
+    const xml = new XMLSerializer().serializeToString(clone);
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1280;
+      canvas.height = 960;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, 1280, 960);
+      const a = document.createElement('a');
+      a.download = 'mpiskotospito.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    };
+    img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(xml)));
+
+    state.selectedCandy = prevSel;
+    renderCandies();
+  });
+
+  const fullscreen = shadow.getElementById('btn-fullscreen');
+  const board = shadow.querySelector('.game-board');
+  const isExpanded = () => document.fullscreenElement === host || host.hasAttribute('data-expanded');
+
+  function fitFullscreen() {
+    const expanded = isExpanded();
+    fullscreen.textContent = expanded ? '×' : '⛶';
+    fullscreen.title = expanded ? 'Έξοδος πλήρους οθόνης' : 'Πλήρης οθόνη';
+    fullscreen.setAttribute('aria-label', fullscreen.title);
+    fullscreen.setAttribute('aria-pressed', String(expanded));
+    board.style.zoom = '';
+    board.style.width = '';
+    if (!expanded) return;
+
+    const width = Math.min(1120, host.clientWidth - 16);
+    board.style.width = width + 'px';
+    const height = board.getBoundingClientRect().height;
+    if (height > 0) board.style.zoom = Math.min(1, (host.clientHeight - 16) / height);
+  }
+
+  fullscreen.addEventListener('click', async () => {
+    if (document.fullscreenElement === host) {
+      await document.exitFullscreen();
+    } else if (host.hasAttribute('data-expanded')) {
+      host.removeAttribute('data-expanded');
+    } else {
+      try {
+        await host.requestFullscreen();
+      } catch {
+        host.setAttribute('data-expanded', '');
+      }
+    }
+    fitFullscreen();
+  });
+  document.addEventListener('fullscreenchange', fitFullscreen);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && host.hasAttribute('data-expanded')) {
+      host.removeAttribute('data-expanded');
+      fitFullscreen();
+    }
+  });
+  window.addEventListener('resize', fitFullscreen);
+  for (const tab of [tabHouse, tabCandies]) tab.addEventListener('click', fitFullscreen);
+
+  buildThumbnails();
+  syncAll();
+})();
+</script>
+</div>
