@@ -1,0 +1,155 @@
+<!-- ΟΔΗΓΟΣ ΔΗΜΙΟΥΡΓΙΑΣ - Β΄ ΔΗΜΟΤΙΚΟΥ (ΓΙΑ BLOGGER) -->
+<style>
+  #gp-guide-b {
+    --ink: #17254a;
+    --accent: #6045d6;
+    --line: #dce1f6;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    margin: 16px auto;
+    padding: clamp(14px, 3vw, 24px);
+    background: #ffffff;
+    border: 2px solid var(--line);
+    border-radius: 24px;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16.5px;
+    line-height: 1.5;
+    color: var(--ink);
+    isolation: isolate;
+    container-type: inline-size;
+  }
+  #gp-guide-b *, #gp-guide-b *::before, #gp-guide-b *::after { box-sizing: border-box; }
+  #gp-guide-b .gp-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #e6f7ee;
+    border: 2px solid #94deba;
+    border-radius: 18px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+  }
+  #gp-guide-b .gp-badge-class {
+    background: #174e38;
+    color: #fff;
+    font-weight: 900;
+    font-size: 1.1rem;
+    padding: 8px 14px;
+    border-radius: 12px;
+    white-space: nowrap;
+  }
+  #gp-guide-b h2 {
+    margin: 0;
+    font-size: clamp(1.2rem, 3.5vw, 1.55rem);
+    font-weight: 850;
+  }
+  #gp-guide-b .gp-sub {
+    margin: 2px 0 0;
+    font-size: 0.9rem;
+    color: #174e38;
+  }
+  #gp-guide-b .gp-tips-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  #gp-guide-b .gp-tip {
+    background: #fff9e6;
+    border: 1px solid #f5d67b;
+    border-radius: 14px;
+    padding: 10px 12px;
+    font-size: 0.92rem;
+  }
+  #gp-guide-b .gp-missions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+    gap: 14px;
+  }
+  #gp-guide-b .gp-card {
+    border: 2px solid var(--line);
+    border-radius: 18px;
+    padding: 16px;
+    background: #fafbff;
+  }
+  #gp-guide-b .gp-card.m1 { border-color: #c5b8ff; background: #f6f3ff; }
+  #gp-guide-b .gp-card.m2 { border-color: #a9d4ff; background: #f2f8ff; }
+  #gp-guide-b .gp-card.m3 { border-color: #f5b8d4; background: #fff4f9; }
+  #gp-guide-b .gp-card h3 {
+    margin: 0 0 10px;
+    font-size: 1.12rem;
+  }
+  #gp-guide-b ol {
+    margin: 0;
+    padding-left: 22px;
+  }
+  #gp-guide-b li {
+    margin-bottom: 8px;
+  }
+  #gp-guide-b .tag {
+    display: inline-block;
+    background: #fff;
+    border: 1px solid #cbc6fb;
+    border-radius: 8px;
+    padding: 1px 7px;
+    font-weight: 750;
+    font-size: 0.9rem;
+  }
+  @container (max-width: 520px) {
+    #gp-guide-b { padding: 12px; font-size: 15.5px; }
+    #gp-guide-b .gp-header { flex-direction: column; text-align: center; }
+    #gp-guide-b .gp-missions, #gp-guide-b .gp-tips-row { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div id="gp-guide-b" lang="el">
+  <div class="gp-header">
+    <span class="gp-badge-class">Β΄ Δημοτικού</span>
+    <div>
+      <h2>🎨 Δημιουργώ με Σχήματα, Μοτίβα &amp; Αρχεία!</h2>
+      <p class="gp-sub">Μαθήματα 2, 15–17 &amp; 23–24: Επεξεργασία αντικειμένων, Εργαλεία ζωγραφικής &amp; Αποθήκευση</p>
+    </div>
+  </div>
+
+  <div class="gp-tips-row">
+    <div class="gp-tip">⌨️ <b>Τόνος:</b> Πατώ πρώτα τον <b>τόνο</b> και μετά το γράμμα!</div>
+    <div class="gp-tip">💾 <b>Φυλάω τη δουλειά μου:</b> Πατώ <span class="tag">💾 Αποθήκευση</span> ή <span class="tag">↓ Λήψη PNG</span>.</div>
+    <div class="gp-tip">📂 <b>Τη βρίσκω ξανά:</b> Με το <span class="tag">▣ Άνοιγμα</span>.</div>
+  </div>
+
+  <div class="gp-missions">
+    <!-- Αποστολή 1 -->
+    <div class="gp-card m1">
+      <h3>🤖 1. Φτιάχνω το δικό μου Ρομπότ</h3>
+      <ol>
+        <li>Πάτησε <span class="tag">🔷 Σχήματα</span> και διάλεξε <b>Γεμάτο</b> (στα δεξιά).</li>
+        <li>Φτιάξε το σώμα, το κεφάλι και τα χέρια του ρομπότ.</li>
+        <li><b>Μετακίνηση &amp; Μέγεθος:</b> Όσο φαίνεται το μοβ πλαίσιο γύρω από το σχήμα, σύρε το από μέσα για να το μετακινήσεις ή τράβηξε μια γωνία για να το μεγαλώσεις!</li>
+        <li>Πάτησε <span class="tag">🏷️ Ετικέτα</span> και γράψε το όνομα του ρομπότ σου.</li>
+      </ol>
+    </div>
+
+    <!-- Αποστολή 2 -->
+    <div class="gp-card m2">
+      <h3>🌈 2. Βραχιόλι με Μοτίβο</h3>
+      <ol>
+        <li>Πάτησε <span class="tag">＋ Νέο</span> και διάλεξε το χαρτί <b>Τετραγωνάκια</b>.</li>
+        <li>Πάτησε <span class="tag">🐾 Σφραγίδες</span> και διάλεξε μια ομάδα (π.χ. <i>Φαγητό</i>).</li>
+        <li>Ρύθμισε το <b>Μέγεθος σφραγίδας</b> (στα δεξιά) σε <b>60 px</b>.</li>
+        <li>Φτιάξε ένα μοτίβο που επαναλαμβάνεται (π.χ. 🍎 🍌 🍓 – 🍎 🍌 🍓 – 🍎 🍌 🍓).</li>
+      </ol>
+    </div>
+
+    <!-- Αποστολή 3 -->
+    <div class="gp-card m3">
+      <h3>🗺️ 3. Εννοιολογικός Χάρτης: Τροφές</h3>
+      <ol>
+        <li>Φτιάξε 4 <span class="tag">🔷 Σχήματα</span>: ένα πάνω (κύρια έννοια) και τρία κάτω.</li>
+        <li>Με το <span class="tag">А Κείμενο</span> γράψε πάνω <b>Ο άνθρωπος</b> και κάτω <b>λαχανικά</b>, <b>κρέας</b>, <b>δημητριακά</b>.</li>
+        <li>Με τις <span class="tag">╱ Γραμμές</span> ένωσε το πάνω σχήμα με τα κάτω και γράψε πάνω στις γραμμές τη λέξη <b>τρώει</b>.</li>
+        <li>Πάτησε <span class="tag">💾 Αποθήκευση</span>!</li>
+      </ol>
+    </div>
+  </div>
+</div>

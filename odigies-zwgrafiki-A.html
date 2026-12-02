@@ -1,0 +1,162 @@
+<!-- ΟΔΗΓΟΣ ΔΗΜΙΟΥΡΓΙΑΣ - Α΄ ΔΗΜΟΤΙΚΟΥ (ΓΙΑ BLOGGER) -->
+<style>
+  #gp-guide-a {
+    --ink: #17254a;
+    --accent: #6045d6;
+    --line: #dce1f6;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    margin: 16px auto;
+    padding: clamp(14px, 3vw, 24px);
+    background: #ffffff;
+    border: 2px solid var(--line);
+    border-radius: 24px;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--ink);
+    isolation: isolate;
+    container-type: inline-size;
+  }
+  #gp-guide-a *, #gp-guide-a *::before, #gp-guide-a *::after { box-sizing: border-box; }
+  #gp-guide-a .gp-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #fff4cc;
+    border: 2px solid #f7d56e;
+    border-radius: 18px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+  }
+  #gp-guide-a .gp-badge-class {
+    background: #e23945;
+    color: #fff;
+    font-weight: 900;
+    font-size: 1.1rem;
+    padding: 8px 14px;
+    border-radius: 12px;
+    white-space: nowrap;
+  }
+  #gp-guide-a h2 {
+    margin: 0;
+    font-size: clamp(1.2rem, 3.5vw, 1.55rem);
+    font-weight: 850;
+  }
+  #gp-guide-a .gp-sub {
+    margin: 2px 0 0;
+    font-size: 0.9rem;
+    color: #5c4305;
+  }
+  #gp-guide-a .gp-mouse-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #f4f5ff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    font-size: 0.95rem;
+  }
+  #gp-guide-a .gp-mouse-box div {
+    flex: 1 1 200px;
+    background: #fff;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+  }
+  #gp-guide-a .gp-missions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  #gp-guide-a .gp-card {
+    border: 2px solid var(--line);
+    border-radius: 18px;
+    padding: 16px;
+    background: #fafbff;
+  }
+  #gp-guide-a .gp-card.c1 { border-color: #a9d4ff; background: #f2f8ff; }
+  #gp-guide-a .gp-card.c2 { border-color: #94deba; background: #effcf5; }
+  #gp-guide-a .gp-card.c3 { border-color: #c5b8ff; background: #f6f3ff; }
+  #gp-guide-a .gp-card h3 {
+    margin: 0 0 10px;
+    font-size: 1.15rem;
+    color: var(--ink);
+  }
+  #gp-guide-a ol {
+    margin: 0;
+    padding-left: 22px;
+  }
+  #gp-guide-a li {
+    margin-bottom: 8px;
+  }
+  #gp-guide-a .tag {
+    display: inline-block;
+    background: #fff;
+    border: 1px solid #cbc6fb;
+    border-radius: 8px;
+    padding: 1px 7px;
+    font-weight: 750;
+    font-size: 0.92rem;
+  }
+  @container (max-width: 520px) {
+    #gp-guide-a { padding: 12px; font-size: 16px; }
+    #gp-guide-a .gp-header { flex-direction: column; text-align: center; }
+    #gp-guide-a .gp-missions { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div id="gp-guide-a" lang="el">
+  <div class="gp-header">
+    <span class="gp-badge-class">Α΄ Δημοτικού</span>
+    <div>
+      <h2>🎨 Οι πρώτες μου ζωγραφιές!</h2>
+      <p class="gp-sub">Μαθήματα 21–22 &amp; 28–29: Ποντίκι, Ζωγραφική &amp; Εννοιολογικός Χάρτης</p>
+    </div>
+  </div>
+
+  <div class="gp-mouse-box">
+    <div>🖱️ <b>Κλικ (1 πάτημα):</b> Διαλέγω εργαλείο ή χρώμα.</div>
+    <div>👆 <b>Σύρε (κρατώ πατημένο):</b> Ζωγραφίζω στο χαρτί.</div>
+    <div>↶ <b>Αναίρεση:</b> Έκανα λάθος; Πάω ένα βήμα πίσω!</div>
+  </div>
+
+  <div class="gp-missions">
+    <!-- Αποστολή 1 -->
+    <div class="gp-card c1">
+      <h3>🖌️ 1. Το αγαπημένο μου ζωάκι</h3>
+      <ol>
+        <li>Πάτησε <span class="tag">＋ Νέο</span> και διάλεξε <b>Λευκό</b> ή <b>Λιβάδι</b>.</li>
+        <li>Πάτησε <span class="tag">🖌️ Πινέλο</span> και διάλεξε χρώμα από κάτω.</li>
+        <li>Ρύθμισε το <span class="tag">Μέγεθος</span> (λεπτό ή χοντρό).</li>
+        <li>Κράτα πατημένο το ποντίκι (ή το δάχτυλο) και ζωγράφισε!</li>
+        <li>Αν χρειαστεί, σβήσε με τη <span class="tag">◩ Γόμα</span>.</li>
+      </ol>
+    </div>
+
+    <!-- Αποστολή 2 -->
+    <div class="gp-card c2">
+      <h3>🤖 2. Σπίτι ή Ρομπότ με Σχήματα</h3>
+      <ol>
+        <li>Πάτησε <span class="tag">🔷 Σχήματα</span> (κύκλος, τετράγωνο, τρίγωνο).</li>
+        <li>Διάλεξε χρώμα και σύρε πάνω στο χαρτί.</li>
+        <li>Πάτησε <span class="tag">🪣 Γέμισμα</span>, διάλεξε άλλο χρώμα και πάτα μέσα στο σχήμα για να βαφτεί!</li>
+        <li>Πάτησε <span class="tag">А Κείμενο</span>, γράψε το όνομά σου (με <b>ΚΕΦΑΛΑΙΑ</b>) και πάτα <b>✓</b>.</li>
+      </ol>
+    </div>
+
+    <!-- Αποστολή 3 -->
+    <div class="gp-card c3">
+      <h3>🗺️ 3. Ο πρώτος μου Χάρτης (Ζώα)</h3>
+      <ol>
+        <li>Με τα <span class="tag">🔷 Σχήματα</span> φτιάξε 2 ορθογώνια.</li>
+        <li>Με το <span class="tag">А Κείμενο</span> γράψε στο ένα <b>ΖΩΑ</b> και στο άλλο <b>ΚΑΤΟΙΚΙΔΙΑ</b>.</li>
+        <li>Πάτησε <span class="tag">╱ Γραμμές</span> και ένωσε τα δύο σχήματα.</li>
+        <li>Βάλε δίπλα και τη σφραγίδα ενός σκύλου από τις <span class="tag">🐾 Σφραγίδες</span>!</li>
+      </ol>
+    </div>
+  </div>
+</div>
