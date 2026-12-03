@@ -160,6 +160,9 @@
 #greek-paint .gp-shape-selection span:nth-child(3){top:100%}
 #greek-paint .gp-shape-selection span:nth-child(4){left:100%;top:100%}
 #greek-paint [data-stamp-pixels]{font-size:.77rem;color:var(--muted)}
+#greek-paint .gp-delete-confirm{margin:8px 0;padding:8px 10px;border:1px solid #f1c3b4;border-radius:10px;background:#fff2ed}
+#greek-paint [data-gallery=delete],#greek-paint [data-gallery=confirm-delete]{color:#8e3023;border-color:#e8b0a1}
+#greek-paint [data-gallery=confirm-delete]{background:#fffaf7}
 </style>
 <section id="greek-paint" lang="el" aria-label="Εργαστήρι ζωγραφικής">
 <header><div class="gp-brand"><span class="gp-logo" aria-hidden="true">🎨</span><h2>Ζωγραφική</h2></div><button type="button" data-action="full" aria-pressed="false">Πλήρης οθόνη</button></header>
@@ -277,11 +280,19 @@
 <canvas class="gp-playback" width="400" height="250" aria-label="Προβολή κινούμενης εικόνας" hidden></canvas>
 <div class="gp-row">
 <button type="button" data-gallery="load" disabled>Άνοιγμα ζωγραφιάς</button>
+<button type="button" data-gallery="delete" disabled aria-expanded="false" aria-controls="gp-delete-confirm">Διαγραφή</button>
 <button type="button" data-gallery="import">Άνοιγμα από αρχείο</button>
 <label data-speed>Ταχύτητα <select aria-label="Ταχύτητα κίνησης"><option value="800">Αργά</option><option value="400" selected>Μεσαία</option><option value="180">Γρήγορα</option></select></label>
 <button type="button" data-gallery="play" disabled>▶ Παίξε</button>
 <button type="button" data-gallery="gif" disabled>Λήψη GIF</button>
 
+</div>
+<div id="gp-delete-confirm" class="gp-delete-confirm" hidden>
+<p data-delete-question></p>
+<div class="gp-row">
+<button type="button" data-gallery="cancel-delete">Ακύρωση</button>
+<button type="button" data-gallery="confirm-delete">Οριστική διαγραφή</button>
+</div>
 </div>
 <p role="status" data-gallery-status></p>
 </dialog>
@@ -1112,7 +1123,12 @@
   const galleryButton = action => get('[data-gallery='+action+']');
   const message = value => { get('[data-gallery-status]').textContent = value; };
   const speed = () => Number(get('[data-speed] select').value);
+  const deletePrompt = get('#gp-delete-confirm');
   let entries = [], selection = [], galleryMode, timer, run = 0, gallerySession = 0, busy = false;
+  function hideDeletePrompt() {
+    deletePrompt.hidden = true;
+    galleryButton('delete').setAttribute('aria-expanded',false);
+  }
 
   function stopPlayback() {
     run++;
@@ -1124,10 +1140,12 @@
     frames.querySelectorAll('button').forEach((el,index) => {
       const position = selection.indexOf(index);
       el.setAttribute('aria-pressed',position !== -1);
-      const title = 'Ζωγραφιά '+(index+1);
+      const title = 'Ζωγραφιά '+entries[index].key;
       el.lastElementChild.textContent = position === -1 || galleryMode === 'open' ? title : (position+1)+'. '+title;
     });
     galleryButton('load').disabled = busy || selection.length !== 1;
+    galleryButton('delete').disabled = busy || selection.length !== 1 || !deletePrompt.hidden;
+    galleryButton('confirm-delete').disabled = busy;
     galleryButton('play').disabled = busy || selection.length < 2;
     galleryButton('gif').disabled = busy || selection.length < 2;
   }
@@ -1135,6 +1153,25 @@
     const image = new Image();
     image.src = source;
     return image.decode().then(() => image);
+  }
+  function renderFrames() {
+    frames.replaceChildren();
+    entries.forEach((drawing,index) => {
+      const preview = new Image();
+      preview.alt = '';
+      preview.src = drawing.image;
+      preview.loading = 'lazy';
+      const el = makeButton(frames,'','Ζωγραφιά '+drawing.key,() => {
+        if (busy) return;
+        hideDeletePrompt();
+        stopPlayback();
+        if (galleryMode === 'open') selection = [index];
+        else if (selection.includes(index)) selection = selection.filter(item => item !== index);
+        else selection.push(index);
+        updateGallery();
+      });
+      el.append(preview,document.createElement('span'));
+    });
   }
   async function openGallery(mode) {
     flushWriting();
@@ -1148,7 +1185,9 @@
     frames.replaceChildren();
     playback.hidden = true;
     busy = false;
+    hideDeletePrompt();
     galleryButton('load').hidden = mode !== 'open';
+    galleryButton('delete').hidden = mode !== 'open';
     for (const action of ['play','gif']) galleryButton(action).hidden = mode !== 'slides';
     get('[data-speed]').hidden = mode !== 'slides';
     get('[data-gallery-hint]').textContent = mode === 'slides'
@@ -1163,23 +1202,17 @@
     galleryButton('close').focus({preventScroll:true});
     const loadId = run;
     try {
-      const drawings = await pictures('readonly',store => store.getAll());
+      const drawings = await pictures('readonly',store => {
+        const keys = store.getAllKeys();
+        const values = store.getAll();
+        return {
+          get result() { return values.result.map((record,index) => ({...record,key:keys.result[index]})); },
+          get error() { return keys.error || values.error; }
+        };
+      });
       if (run !== loadId || !gallery.open) return;
       entries = drawings;
-      entries.forEach((drawing,index) => {
-        const preview = new Image();
-        preview.alt = '';
-        preview.src = drawing.image;
-        preview.loading = 'lazy';
-        const el = makeButton(frames,'','Ζωγραφιά '+(index+1),() => {
-          stopPlayback();
-          if (galleryMode === 'open') selection = [index];
-          else if (selection.includes(index)) selection = selection.filter(item => item !== index);
-          else selection.push(index);
-          updateGallery();
-        });
-        el.append(preview,document.createElement('span'));
-      });
+      renderFrames();
       updateGallery();
       message(entries.length ? '' : 'Πάτησε πρώτα «Αποθήκευση» για να προσθέσεις ζωγραφιές στη συλλογή.');
     } catch {
@@ -1205,6 +1238,42 @@
   });
   galleryButton('close').onclick = closeGallery;
   galleryButton('import').onclick = () => { closeGallery(); file.click(); };
+  galleryButton('delete').onclick = () => {
+    const drawing = entries[selection[0]];
+    if (busy || galleryMode !== 'open' || !drawing) return;
+    get('[data-delete-question]').textContent = 'Να διαγραφεί οριστικά η ζωγραφιά '+drawing.key+' από τη συλλογή;';
+    deletePrompt.hidden = false;
+    galleryButton('delete').setAttribute('aria-expanded',true);
+    updateGallery();
+    galleryButton('cancel-delete').focus();
+  };
+  galleryButton('cancel-delete').onclick = () => {
+    if (busy) return;
+    hideDeletePrompt();
+    updateGallery();
+    galleryButton('delete').focus();
+  };
+  galleryButton('confirm-delete').onclick = async () => {
+    const drawing = entries[selection[0]];
+    if (busy || deletePrompt.hidden || !drawing) return;
+    const session = gallerySession;
+    busy = true;
+    hideDeletePrompt();
+    updateGallery();
+    try {
+      await pictures('readwrite',store => store.delete(drawing.key));
+      if (session !== gallerySession || !gallery.open) return;
+      entries = entries.filter(entry => entry.key !== drawing.key);
+      selection = [];
+      renderFrames();
+      message(entries.length ? 'Η ζωγραφιά διαγράφηκε.' : 'Η ζωγραφιά διαγράφηκε. Η συλλογή είναι άδεια.');
+      (frames.firstElementChild || galleryButton('close')).focus();
+    } catch {
+      if (session === gallerySession && gallery.open) message('Η διαγραφή απέτυχε. Δοκίμασε ξανά.');
+    } finally {
+      if (session === gallerySession) { busy = false; updateGallery(); }
+    }
+  };
   galleryButton('load').onclick = async () => {
     const drawing = entries[selection[0]];
     const session = gallerySession;
