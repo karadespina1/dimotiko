@@ -95,6 +95,16 @@ main{max-width:1130px;padding:12px} h1{margin-bottom:10px} #editorFrame{margin-i
 #editorFrame:fullscreen #editorViewport,#editorFrame.editor-expanded #editorViewport{min-height:0;flex:1}
 #editorFrame:fullscreen #editorControls,#editorFrame.editor-expanded #editorControls{margin:0}
 #editorFrame:fullscreen > .hint,#editorFrame.editor-expanded > .hint{margin:2px 0}
+/* Πλήρης οθόνη: μόνο το ScratchJr και ένα κουμπί επιστροφής */
+#editorFrame:fullscreen > .hint,#editorFrame.editor-expanded > .hint,
+#editorFrame:fullscreen #editorZoom,#editorFrame.editor-expanded #editorZoom,
+#editorFrame:fullscreen #editorLeft,#editorFrame.editor-expanded #editorLeft,
+#editorFrame:fullscreen #editorRight,#editorFrame.editor-expanded #editorRight{display:none!important}
+#editorFrame:fullscreen,#editorFrame.editor-expanded{padding:4px}
+#editorFrame:fullscreen #editorControls,#editorFrame.editor-expanded #editorControls{justify-content:flex-end;flex:none}
+#editorFrame:fullscreen #editorFull,#editorFrame.editor-expanded #editorFull{min-height:36px;padding:6px 14px;background:#e0475f}
+#editorFrame:fullscreen #editorViewport,#editorFrame.editor-expanded #editorViewport{overflow:hidden;display:flex;align-items:center;justify-content:center;border:0;border-radius:0}
+#editorFrame:fullscreen #editorSurface,#editorFrame.editor-expanded #editorSurface{flex:none}
 </style></head><body><main><h1>ScratchJr</h1>
 <section id="projectsPanel" hidden><h2><span aria-hidden="true">🏠</span> Τα έργα μου</h2>
 <p>Πάτησε μια μικρογραφία για να ανοίξεις το έργο σου.</p>
@@ -336,11 +346,23 @@ const editorViewport = el('editorViewport');
 const editorSurface = el('editorSurface');
 const editorFrame = el('scratchjr');
 let editorZoomed = false;
+function editorIsFull() {
+  const panel = el('editorFrame');
+  return document.fullscreenElement === panel || panel.classList.contains('editor-expanded');
+}
 function fitEditor() {
   const width = editorViewport.clientWidth;
   if (!width) return;
-  const fit = Math.min(1, width / 1040);
-  const scale = editorZoomed ? Math.max(fit, .72) : fit;
+  let scale;
+  if (editorIsFull()) {
+    // Σε πλήρη οθόνη χωράει ολόκληρο το ScratchJr, χωρίς κύλιση
+    const height = editorViewport.clientHeight;
+    scale = Math.min(width / 1040, height / 810);
+    editorViewport.scrollLeft = editorViewport.scrollTop = 0;
+  } else {
+    const fit = Math.min(1, width / 1040);
+    scale = editorZoomed ? Math.max(fit, .72) : fit;
+  }
   editorSurface.style.width = Math.ceil(1040 * scale) + 'px';
   editorSurface.style.height = Math.ceil(810 * scale) + 'px';
   editorFrame.style.transform = 'scale(' + scale + ')';
