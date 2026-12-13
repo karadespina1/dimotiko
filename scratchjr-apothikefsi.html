@@ -305,7 +305,36 @@ function readBackup() {
   if (!project) throw new Error('Το έργο δεν είναι ακόμη έτοιμο.');
   return new Blob([JSON.stringify(project)], {type:'application/json'});
 }
+function framedByOtherSite() {
+  if (window.parent === window) return false;
+  try { void window.parent.location.href; return false; } catch (_) { return true; }
+}
+let parentSaveTimer = null;
+window.addEventListener('message', event => {
+  if (event.source !== window.parent || event.data?.type !== 'scratchjr:save-result') return;
+  clearTimeout(parentSaveTimer);
+  const messages = {
+    received:'Διάλεξε φάκελο και όνομα στο παράθυρο αποθήκευσης.',
+    saved:'Το έργο αποθηκεύτηκε στον φάκελο που διάλεξες.',
+    downloaded:'Το έργο κατέβηκε στις Λήψεις (Downloads).',
+    cancelled:'Η αποθήκευση ακυρώθηκε.',
+    failed:'Δεν ολοκληρώθηκε η αποθήκευση σε φάκελο. Δοκίμασε ξανά ή πάτησε «Λήψη έργου».'
+  };
+  if (messages[event.data.status]) say('fileStatus', messages[event.data.status]);
+});
 el('saveToFolder').onclick = async () => {
+  if (framedByOtherSite()) {
+    // Μέσα σε iframe άλλου site (π.χ. Blogger) ο browser δεν ανοίγει παράθυρο αποθήκευσης,
+    // γι' αυτό το ανοίγει η σελίδα που περιέχει το iframe.
+    let text;
+    try { text = JSON.stringify(el('scratchjr').contentWindow.getScratchJrBackup?.() || null); } catch (_) { text = 'null'; }
+    if (text === 'null') { say('fileStatus', 'Το έργο δεν είναι ακόμη έτοιμο. Δοκίμασε ξανά σε λίγο.'); return; }
+    window.parent.postMessage({type:'scratchjr:save-file', name:'Ergo-ScratchJr.sjrweb', text}, '*');
+    clearTimeout(parentSaveTimer);
+    parentSaveTimer = setTimeout(() => say('fileStatus',
+      'Η αποθήκευση σε φάκελο δεν είναι διαθέσιμη σε αυτή τη σελίδα. Πάτησε «Λήψη έργου».'), 2000);
+    return;
+  }
   if (typeof window.showSaveFilePicker !== 'function') {
     say('fileStatus', 'Η επιλογή φακέλου δεν είναι διαθέσιμη εδώ. Δοκίμασε Chrome ή Edge σε υπολογιστή ή πάτησε «Λήψη έργου».');
     return;
