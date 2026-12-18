@@ -1,0 +1,119 @@
+<html lang="el">
+<head>
+  <meta charset="utf-8"></meta>
+  <meta content="width=device-width, initial-scale=1" name="viewport"></meta>
+  <title>Μάθημα 12 · Το υλικό του υπολογιστή</title>  
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #edf4f8;
+      color: #193044;
+      font: 1rem/1.55 system-ui, sans-serif;
+    }
+    main {
+      max-width: 780px;
+      margin: 1.5rem auto;
+      padding: clamp(1rem, 4vw, 2.5rem);
+      background: white;
+      border-radius: 20px;
+    }
+    h1, h2, h3 { color: #184e69; line-height: 1.2; }
+    h1 { margin: .25rem 0 .75rem; }
+    h2 { margin: 1.5rem 0 .7rem; }
+    h3, p { margin: 0 0 .55rem; }
+    figure { margin: 0; }
+    .parts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+      gap: .75rem;
+    }
+    article {
+      padding: .9rem;
+      background: #edf6f6;
+      border-radius: 14px;
+    }
+    article p { margin-bottom: 0; }
+    .icon { display: block; font-size: 2rem; }
+    .flow {
+      padding: .8rem 1rem;
+      background: #fff1d6;
+      border-radius: 12px;
+      font-weight: 650;
+    }
+    footer { margin-top: 1.25rem; color: #456172; }
+    @media print {
+      body { background: white; }
+      main { margin: 0; padding: 0; max-width: none; }
+      article, figure { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <small>Πληροφορική ΣΤ΄ Δημοτικού · Μάθημα 12</small>
+      <p>Υλικό είναι τα εξαρτήματα και οι συσκευές του υπολογιστή.</p>
+    </header>
+
+    <section>
+      <h2>Τρία βασικά εξαρτήματα, σαν μια κουζίνα</h2>
+      <div class="parts">
+        <article>
+          <span aria-hidden="true" class="icon">👩‍🍳</span>
+          <h3>CPU · Ο σεφ</h3>
+          <p>Η <strong>Κεντρική Μονάδα Επεξεργασίας</strong>
+            εκτελεί τις εντολές των προγραμμάτων, όπως ο σεφ
+            ακολουθεί μια συνταγή. Η συχνότητά της μετριέται
+            σε <strong>GHz</strong>.</p>
+        </article>
+        <article>
+          <span aria-hidden="true" class="icon">🥣</span>
+          <h3>RAM · Ο πάγκος</h3>
+          <p>Κρατά προσωρινά όσα χρειάζονται τα ανοιχτά προγράμματα.
+            Η χωρητικότητά της μετριέται σε <strong>GB</strong>.
+            Το περιεχόμενό της χάνεται όταν σβήνει ο υπολογιστής.</p>
+        </article>
+        <article>
+          <span aria-hidden="true" class="icon">🧊</span>
+          <h3>Δίσκος · Το ψυγείο</h3>
+          <p>Κρατά τα αρχεία σου ακόμη κι όταν σβήνει ο υπολογιστής.
+            Η χωρητικότητά του μετριέται σε <strong>GB ή TB</strong>.
+            Ο <strong>SSD</strong> είναι συνήθως πιο γρήγορος από τον HDD.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Από το κλικ στην οθόνη</h2>
+      <figure>
+        <figcaption class="flow">
+          🖱️ Ποντίκι → Μητρική → CPU → Κάρτα γραφικών → 🖥️ Οθόνη
+        </figcaption>
+      </figure>
+      <p>Η <strong>μητρική πλακέτα</strong> συνδέει τα εξαρτήματα.
+        Με ένα κλικ, ο επεξεργαστής υπολογίζει τι πρέπει να συμβεί
+        και η <strong>κάρτα γραφικών (GPU)</strong> δημιουργεί την
+        εικόνα που βλέπεις στην οθόνη.</p>
+    </section>
+
+    <section>
+      <h2>Περιφερειακά και τεχνικά χαρακτηριστικά</h2>
+      <p><strong>Είσοδος:</strong> το ποντίκι, το πληκτρολόγιο,
+        το μικρόφωνο και η κάμερα στέλνουν δεδομένα στον υπολογιστή.
+        <strong>Έξοδος:</strong> η οθόνη και τα ηχεία παρουσιάζουν
+        το αποτέλεσμα. Οι <strong>θύρες</strong> συνδέουν συσκευές.</p>
+      <p><strong>Οθόνη:</strong> οι ίντσες δείχνουν το μέγεθος της
+        διαγωνίου, τα pixel την ανάλυση και τα Hz πόσες φορές
+        το δευτερόλεπτο ανανεώνεται η εικόνα. Η ανάλυση της
+        κάμερας συχνά αναφέρεται σε <strong>MP</strong>.</p>
+      <p><strong>Φορητός υπολογιστής:</strong> μετράνε το βάρος,
+        η αυτονομία και η ταχύτητα φόρτισης της μπαταρίας.
+        Στις <strong>Ρυθμίσεις</strong> του συστήματος μπορείς να
+        δεις ποια CPU και πόση RAM έχει ο υπολογιστής σου.</p>
+    </section>
+
+   
+  </main>
+</body>
+</html>
