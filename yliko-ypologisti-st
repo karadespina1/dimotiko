@@ -1,8 +1,9 @@
+<!DOCTYPE html>
 <html lang="el">
 <head>
-  <meta charset="utf-8"></meta>
-  <meta content="width=device-width, initial-scale=1" name="viewport"></meta>
-  <title>Μάθημα 12 · Το υλικό του υπολογιστή</title>  
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Μάθημα 12 · Το υλικό του υπολογιστή</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -112,8 +113,6 @@
         Στις <strong>Ρυθμίσεις</strong> του συστήματος μπορείς να
         δεις ποια CPU και πόση RAM έχει ο υπολογιστής σου.</p>
     </section>
-
-   
   </main>
 </body>
 </html>
