@@ -89,10 +89,14 @@
 #greek-paint .gp-stamp-preview{display:grid;place-items:center;width:100%;height:62px;background:#f4f4ff;border:1px dashed #cbc6fb;border-radius:8px;overflow:hidden}
 #greek-paint .gp-stamp-preview span{line-height:1}
 #greek-paint .gp-new-options .gp-examples{max-height:300px;overflow:auto;padding:3px}
+#greek-paint [data-options=magic] .gp-examples{max-height:min(430px,62vh);overflow:auto;padding:3px}
+#greek-paint button{-webkit-user-select:none;user-select:none}
 #greek-paint .gp-rotate-note{display:none;margin:0 0 10px;color:var(--muted);font-size:.84rem}
 #greek-paint .gp-paper,#greek-paint .gp-dock,#greek-paint .gp-tools{min-width:0}
 #greek-paint .gp-paper canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #greek-paint .gp-writing input{font-size:16px}
+#greek-paint .gp-writing [data-move-text]{cursor:move;touch-action:none;font-size:22px;padding:4px 9px}
+#greek-paint .gp-writing:not([hidden]){width:min(260px,100%)}
 #greek-paint:is(.gp-expanded,:fullscreen){
   padding-top:max(8px,env(safe-area-inset-top));
   padding-right:max(8px,env(safe-area-inset-right));
@@ -110,6 +114,7 @@
 #greek-paint [data-action=full]{max-width:100%;white-space:normal}
 #greek-paint .gp-choices select{width:auto;min-width:0}
 #greek-paint .gp-palette{gap:4px}
+#greek-paint .gp-palette .gp-color{width:38px;height:38px;min-width:38px;min-height:38px}
 #greek-paint .gp-dock label{display:flex;align-items:center;gap:4px;max-width:100%}
 @media (max-width:700px) and (orientation:portrait){
   #greek-paint .gp-main{grid-template-columns:minmax(0,1fr);grid-template-areas:"tools" "paper" "dock" "choices";gap:8px}
@@ -192,6 +197,7 @@
 <canvas class="gp-drawing" width="960" height="600" role="img" aria-label="Καμβάς ζωγραφικής"></canvas>
 <div class="gp-shape-selection" aria-hidden="true" hidden><span></span><span></span><span></span><span></span></div>
 <div class="gp-writing" role="group" aria-label="Γράψε στον καμβά" hidden>
+<button type="button" data-move-text aria-label="Σύρε για μετακίνηση" title="Σύρε για μετακίνηση">✥</button>
 <input type="text" maxlength="100" placeholder="Γράψε εδώ…" aria-label="Κείμενο στον καμβά" autocomplete="off">
 <button type="button" data-confirm-text aria-label="Τοποθέτηση κειμένου">✓</button>
 </div>
@@ -218,6 +224,10 @@
 <button type="button" data-paper="rocket"><span class="gp-sample" style="--sample:#fff" aria-hidden="true">✧</span>Πύραυλος</button>
 <button type="button" data-paper="fish"><span class="gp-sample" style="--sample:#fff" aria-hidden="true">◁</span>Ψάρι</button>
 <button type="button" data-paper="butterfly"><span class="gp-sample" style="--sample:#fff" aria-hidden="true">♡</span>Πεταλούδα</button>
+<button type="button" data-paper="#ffe3c7"><span class="gp-sample" style="--sample:#ffe3c7" aria-hidden="true"></span>Ροδακινί</button>
+<button type="button" data-paper="#d9f7ef"><span class="gp-sample" style="--sample:#d9f7ef" aria-hidden="true"></span>Μέντα</button>
+<button type="button" data-paper="rainbow"><span class="gp-sample" style="background:linear-gradient(90deg,#ffd1d1,#ffe9c2,#fffbc2,#d6f5d0,#cfe8ff,#e6d6ff)" aria-hidden="true"></span>Ουράνιο τόξο</button>
+<button type="button" data-paper="sunset"><span class="gp-sample" style="background:linear-gradient(#ffb36b,#ff7aa8 60%,#6a4bb5)" aria-hidden="true"></span>Ηλιοβασίλεμα</button>
 <button type="button" data-paper="frames"><span class="gp-sample" style="--sample:#fff" aria-hidden="true">⊞</span>Τέσσερα καρέ</button></div>
 <button type="button" data-cancel-new>Ακύρωση</button>
 </div>
@@ -244,12 +254,14 @@
 <label><input type="checkbox" data-solid> Γεμάτο</label>
 </div>
 <div class="gp-options" data-options="text label" hidden>
-<label>Μέγεθος γραμμάτων <input type="range" data-text-size min="12" max="36" value="22"></label>
+<label>Μέγεθος γραμμάτων <input type="range" data-text-size min="12" max="90" value="32"></label>
 <label>Γραμματοσειρά <select data-font><option>sans-serif</option><option>serif</option><option>monospace</option></select></label>
 <label><input type="checkbox" data-bold> Έντονα</label>
+<label><input type="checkbox" data-rainbow-text> 🌈 Ουράνια γράμματα</label>
+<label data-label-bg-wrap>Φόντο ετικέτας <select data-label-bg><option value="#fff2aa">Κίτρινο</option><option value="#ffd6e7">Ροζ</option><option value="#d6f0ff">Γαλάζιο</option><option value="#d9f7d6">Πράσινο</option><option value="#eadcff">Λιλά</option><option value="#ffe0c2">Πορτοκαλί</option><option value="#ffffff">Λευκό</option><option value="rainbow">Ουράνιο τόξο</option></select></label>
 </div>
 <div class="gp-options" data-options="magic" hidden>
-<label>Εφέ <select data-magic><option value="rainbow">Ουράνιο τόξο</option><option value="spray">Σπρέι</option><option value="sparkle">Λάμψεις</option><option value="mirror">Συμμετρία</option><option value="gray">Ασπρόμαυρο</option><option value="invert">Αντιστροφή χρωμάτων</option><option value="warm">Ζεστά χρώματα</option><option value="cool">Ψυχρά χρώματα</option><option value="light">Φωτεινότητα</option><option value="dark">Σκίαση</option><option value="kaleido">Καλειδοσκόπιο</option><option value="confetti">Κομφετί</option><option value="neon">Νέον</option><option value="bubbles">Σαπουνόφουσκες</option><option value="hearts">Καρδιές</option><option value="grass">Χορτάρι</option><option value="snowfall">Νιφάδες</option><option value="ribbon">Κορδέλα</option><option value="dots">Πουά</option><option value="blocks">Τουβλάκια</option><option value="rain">Βροχή</option></select></label>
+<label>Εφέ <select data-magic><option value="rainbow">Ουράνιο τόξο</option><option value="spray">Σπρέι</option><option value="sparkle">Λάμψεις</option><option value="mirror">Συμμετρία</option><option value="gray">Ασπρόμαυρο</option><option value="invert">Αντιστροφή χρωμάτων</option><option value="warm">Ζεστά χρώματα</option><option value="cool">Ψυχρά χρώματα</option><option value="light">Φωτεινότητα</option><option value="dark">Σκίαση</option><option value="kaleido">Καλειδοσκόπιο</option><option value="confetti">Κομφετί</option><option value="neon">Νέον</option><option value="bubbles">Σαπουνόφουσκες</option><option value="hearts">Καρδιές</option><option value="grass">Χορτάρι</option><option value="snowfall">Νιφάδες</option><option value="ribbon">Κορδέλα</option><option value="dots">Πουά</option><option value="blocks">Τουβλάκια</option><option value="rain">Βροχή</option><option value="glitter">Χρυσόσκονη</option><option value="stars">Αστεράκια</option><option value="fireworks">Πυροτεχνήματα</option><option value="flowers">Λουλουδάκια</option><option value="butterflies">Πεταλούδες</option><option value="lightning">Κεραυνός</option><option value="watercolor">Νερομπογιά</option><option value="chalk">Κιμωλία</option><option value="galaxy">Γαλαξίας</option><option value="rainbowneon">Ουράνιο νέον</option><option value="mirror4">Τετραπλή συμμετρία</option><option value="sepia">Παλιά φωτογραφία</option><option value="pixel">Πιξελάκια</option><option value="pastel">Παστέλ</option><option value="rainbowwash">Ουράνιο φίλτρο</option></select></label>
 </div>
 <div class="gp-options" data-options="line" hidden><div class="gp-examples" aria-label="Παραδείγματα γραμμής"><button type="button" data-size="5"><span aria-hidden="true">╱</span>Λεπτή</button><button type="button" data-size="15"><span aria-hidden="true">╱</span>Μεσαία</button><button type="button" data-size="35"><span aria-hidden="true">╱</span>Χοντρή</button></div></div>
 <div class="gp-options" data-options="eraser" hidden><div class="gp-examples" aria-label="Μεγέθη γόμας">
@@ -317,13 +329,56 @@
   const undo = [], redo = [];
   const writing = get('.gp-writing');
   const writingInput = writing.querySelector('input');
-  let writingAt;
+  let writingAt, writingTool;
+  function textFont(style,px) {
+    return (style.bold ? 'bold ' : '')+px+'px '+style.font;
+  }
+  function textBounds(p,style) {
+    ctx.font = textFont(style,style.size);
+    const w = ctx.measureText(style.value).width+12;
+    return {x:p.x-6,y:p.y-style.size*.7,w,h:style.size*1.4};
+  }
+  function rainbowGradient(x,w) {
+    const g = ctx.createLinearGradient(x,0,x+Math.max(1,w),0);
+    ['#e23945','#ff8722','#ffd640','#32a462','#366ae1','#864bbd'].forEach((c,i,a) => g.addColorStop(i/(a.length-1),c));
+    return g;
+  }
+  function drawText(bounds,style) {
+    const px = bounds.h/1.4;
+    ctx.save();
+    ctx.font = textFont(style,px);
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    if (style.label) {
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(bounds.x,bounds.y,bounds.w,bounds.h,px*.25);
+      else ctx.rect(bounds.x,bounds.y,bounds.w,bounds.h);
+      if (style.bg === 'rainbow') { ctx.globalAlpha = .45; ctx.fillStyle = rainbowGradient(bounds.x,bounds.w); }
+      else ctx.fillStyle = style.bg;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+    ctx.fillStyle = style.rainbow ? rainbowGradient(bounds.x+6,bounds.w-12) : style.ink;
+    ctx.fillText(style.value,bounds.x+6,bounds.y+bounds.h/2);
+    ctx.restore();
+  }
   function flushWriting(commit = true) {
     if (!writingAt) return;
     const value = writingInput.value;
     if (commit && value.trim()) {
       record(snapshot());
-      place(writingAt, value);
+      const style = {
+        kind:'text', value, label:writingTool === 'label',
+        size:Number(get('[data-text-size]').value)*Math.max(1,W/Math.max(1,canvas.clientWidth)), font:get('[data-font]').value,
+        bold:get('[data-bold]').checked, ink:color.value,
+        rainbow:get('[data-rainbow-text]').checked, bg:get('[data-label-bg]').value
+      };
+      const base = snapshot();
+      const bounds = textBounds(writingAt,style);
+      drawText(bounds,style);
+      activeShape = {bounds,style,base};
+      refreshShapeSelection();
+      status('Σύρε '+(style.label ? 'την ετικέτα' : 'το κείμενο')+' από μέσα για μετακίνηση ή τράβηξε μια γωνία για μέγεθος.');
     }
     writingAt = undefined;
     writing.hidden = true;
@@ -337,14 +392,51 @@
     event.stopPropagation();
     flushWriting(event.key === 'Enter');
   });
+  function positionWriting() {
+    const parent = get('.gp-paper');
+    const sx = canvas.clientWidth/W, sy = canvas.clientHeight/H;
+    const left = Math.max(0,Math.min(canvas.offsetLeft + writingAt.x*sx,parent.clientWidth-writing.offsetWidth));
+    const top = Math.max(0,Math.min(canvas.offsetTop + writingAt.y*sy,parent.clientHeight-writing.offsetHeight));
+    writing.style.left = left+'px';
+    writing.style.top = top+'px';
+    // Το κείμενο ξεκινά εκεί που αρχίζει το πεδίο γραφής, δίπλα στο χερούλι.
+    writingAt = {x:(left+writingInput.offsetLeft-canvas.offsetLeft)/sx,y:(top+writing.offsetHeight/2-canvas.offsetTop)/sy};
+  }
+  const moveHandle = get('[data-move-text]');
+  let writingDrag;
+  moveHandle.addEventListener('mousedown',event => event.preventDefault());
+  moveHandle.addEventListener('pointerdown',event => {
+    if (!writingAt) return;
+    event.preventDefault();
+    const box = writing.getBoundingClientRect();
+    writingDrag = {id:event.pointerId,dx:event.clientX-box.left,dy:event.clientY-box.top};
+    try { moveHandle.setPointerCapture(event.pointerId); } catch {}
+  });
+  moveHandle.addEventListener('pointermove',event => {
+    if (writingDrag?.id !== event.pointerId) return;
+    const paper = get('.gp-paper').getBoundingClientRect();
+    const sx = canvas.clientWidth/W, sy = canvas.clientHeight/H;
+    const left = event.clientX-writingDrag.dx-paper.left;
+    const top = event.clientY-writingDrag.dy-paper.top;
+    const parent = get('.gp-paper');
+    writing.style.left = Math.max(0,Math.min(left,parent.clientWidth-writing.offsetWidth))+'px';
+    writing.style.top = Math.max(0,Math.min(top,parent.clientHeight-writing.offsetHeight))+'px';
+    const l = parseFloat(writing.style.left), t = parseFloat(writing.style.top);
+    writingAt = {x:(l+writingInput.offsetLeft-canvas.offsetLeft)/sx,y:(t+writing.offsetHeight/2-canvas.offsetTop)/sy};
+  });
+  const endWritingDrag = event => {
+    if (writingDrag?.id !== event.pointerId) return;
+    writingDrag = undefined;
+    writingInput.focus({preventScroll:true});
+  };
+  moveHandle.addEventListener('pointerup',endWritingDrag);
+  moveHandle.addEventListener('pointercancel',endWritingDrag);
+  moveHandle.addEventListener('click',() => writingInput.focus({preventScroll:true}));
   function startWriting(p) {
     writingAt = p;
-    const parent = get('.gp-paper');
-    const width = canvas.clientWidth;
-    const height = canvas.clientHeight;
-    writing.style.left = Math.max(0,Math.min(canvas.offsetLeft + p.x*width/W,parent.clientWidth-215))+'px';
-    writing.style.top = Math.max(0,Math.min(canvas.offsetTop + p.y*height/H,parent.clientHeight-46))+'px';
+    writingTool = tool;
     writing.hidden = false;
+    positionWriting();
     writingInput.focus({preventScroll:true});
   }
   let tool = 'brush', stamp = '', gesture, hue = 0, background = '#ffffff';
@@ -400,6 +492,19 @@
         paint.fillStyle = '#efb86e';
         paint.fillRect(0,389,W,H-389);
         break;
+      case 'rainbow': {
+        const g = paint.createLinearGradient(0,0,W,0);
+        ['#ffd1d1','#ffe9c2','#fffbc2','#d6f5d0','#cfe8ff','#e6d6ff'].forEach((c,i,a) => g.addColorStop(i/(a.length-1),c));
+        paint.fillStyle = g; paint.fillRect(0,0,W,H);
+        break;
+      }
+      case 'sunset': {
+        const g = paint.createLinearGradient(0,0,0,H);
+        g.addColorStop(0,'#ffb36b'); g.addColorStop(.6,'#ff7aa8'); g.addColorStop(1,'#6a4bb5');
+        paint.fillStyle = g; paint.fillRect(0,0,W,H);
+        circle(480,380,80,'#ffe27a');
+        break;
+      }
       case 'graph':
         paint.strokeStyle = '#c9daef';
         paint.lineWidth = 1;
@@ -472,7 +577,7 @@
     updateHistory();
   }
   function step(from,to) {
-    if (gesture || !from.length) return;
+    if (drawingNow() || !from.length) return;
     clearShapeSelection();
     to.push({picture:snapshot(), background});
     const state = from.pop();
@@ -480,7 +585,7 @@
     restore(state.picture);
     updateHistory();
   }
-  const palette = [['#172e35','Μαύρο'],['#ffffff','Λευκό'],['#e23945','Κόκκινο'],['#ff8722','Πορτοκαλί'],['#ffd640','Κίτρινο'],['#32a462','Πράσινο'],['#12a8ba','Τιρκουάζ'],['#366ae1','Μπλε'],['#864bbd','Μοβ'],['#f37ab0','Ροζ'],['#875234','Καφέ']];
+  const palette = [['#172e35','Μαύρο'],['#ffffff','Λευκό'],['#8a94a6','Γκρι'],['#b8c2cc','Ασημί'],['#e23945','Κόκκινο'],['#a3162b','Βυσσινί'],['#ff6f61','Κοραλλί'],['#ff8722','Πορτοκαλί'],['#ffb84d','Βερίκοκο'],['#ffd640','Κίτρινο'],['#fff3a0','Λεμονί'],['#d4a017','Χρυσό'],['#b5e655','Λαχανί'],['#32a462','Πράσινο'],['#1f6b3a','Σκούρο πράσινο'],['#7fd8c4','Μέντα'],['#12a8ba','Τιρκουάζ'],['#7cc6ff','Γαλάζιο'],['#366ae1','Μπλε'],['#1d2b7a','Σκούρο μπλε'],['#864bbd','Μοβ'],['#c9a6f2','Λιλά'],['#e040c0','Φούξια'],['#f37ab0','Ροζ'],['#ffc4d8','Απαλό ροζ'],['#875234','Καφέ'],['#d9a066','Μπεζ']];
   function swatchState() {
     app.querySelectorAll('.gp-color').forEach(el => el.setAttribute('aria-pressed',el.dataset.color === color.value));
   }
@@ -505,7 +610,7 @@
   const previews = {
     brush:['●','■','⋯'],
     shape:['▭','◯','△','◇','☆','⬡','⬠','⯃'],
-    magic:['🌈','⋰','✦','◧','◐','◒','☀','❄','☼','◑','❋','🎉','⚡','◌','♥','☘','❄','〰','⦿','▦','💧']
+    magic:['🌈','⋰','✦','◧','◐','◒','☀','❄','☼','◑','❋','🎉','⚡','◌','♥','☘','❄','〰','⦿','▦','💧','✨','⭐','🎆','🌸','🦋','⚡','💦','🖍️','🌌','🌈','❖','📜','👾','🍬','🎨']
   };
   Object.entries(previews).forEach(([name,icons]) => {
     const select = get('[data-'+name+']');
@@ -657,9 +762,10 @@
     app.querySelectorAll('[data-options]').forEach(panel => {
       panel.hidden = !panel.dataset.options.split(' ').includes(tool);
     });
+    get('[data-label-bg-wrap]').hidden = tool !== 'label';
   }
   app.querySelectorAll('[data-tool]').forEach(el => el.addEventListener('click',() => {
-    if (gesture) return;
+    if (drawingNow()) return;
     flushWriting();
     if (tool !== el.dataset.tool) clearShapeSelection();
     tool = el.dataset.tool;
@@ -669,8 +775,8 @@
       stamp:'Διάλεξε σφραγίδα και μέγεθος. Για τα στολίδια, διάλεξε και χρώμα.',
       line:'Σύρε από την αρχή έως το τέλος της γραμμής.',
       shape:'Σύρε για να φτιάξεις σχήμα. Μετά σύρε το κέντρο ή μια γωνία.',
-      text:'Πάτησε στον καμβά, γράψε και πάτησε Enter ή ✓.',
-      label:'Πάτησε στον καμβά, γράψε την ετικέτα και πάτησε Enter ή ✓.',
+      text:'Πάτησε στον καμβά, γράψε και πάτησε Enter ή ✓. Μετά σύρε το κείμενο όπου θέλεις.',
+      label:'Πάτησε στον καμβά, γράψε την ετικέτα και πάτησε Enter ή ✓. Μετά σύρε την ετικέτα όπου θέλεις.',
       fill:'Διάλεξε χρώμα και πάτησε μέσα σε μια περιοχή.',
       magic:'Διάλεξε εφέ και πάτησε ή σύρε στον καμβά.',
       eraser:'Σύρε τη γόμα πάνω από αυτό που θέλεις να σβήσεις.'
@@ -692,6 +798,15 @@
       return;
     }
     ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+  }
+  function starPath(x,y,outer,inner,points,turn=0) {
+    ctx.beginPath();
+    for (let i=0;i<points*2;i++) {
+      const angle = turn-Math.PI/2+i*Math.PI/points, r = i%2 ? inner : outer;
+      if (i) ctx.lineTo(x+Math.cos(angle)*r,y+Math.sin(angle)*r);
+      else ctx.moveTo(x+Math.cos(angle)*r,y+Math.sin(angle)*r);
+    }
+    ctx.closePath();
   }
   function particles(a,b,draw,spacing) {
     const count = Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/spacing));
@@ -775,6 +890,142 @@
       line({x:a.x,y:a.y+width*.8},{x:b.x,y:b.y+width*.8},ink,Math.max(1,width*.3));
       return;
     }
+    if (effect === 'mirror4') {
+      for (const [mx,my] of [[0,0],[1,0],[0,1],[1,1]]) {
+        const f = q => ({x:mx ? W-q.x : q.x,y:my ? H-q.y : q.y});
+        line(f(a),f(b),ink,width);
+      }
+      return;
+    }
+    if (effect === 'rainbowneon') {
+      const c = 'hsl('+(hue+=7)+' 95% 55%)';
+      ctx.save();
+      ctx.shadowColor = c;
+      ctx.shadowBlur = width;
+      line(a,b,c,width);
+      line(a,b,'#ffffff',Math.max(1,width*.25));
+      ctx.restore();
+      return;
+    }
+    if (effect === 'lightning') {
+      const jag = Math.max(6,width*.8);
+      const mid = {x:(a.x+b.x)/2+(Math.random()-.5)*jag*2,y:(a.y+b.y)/2+(Math.random()-.5)*jag*2};
+      ctx.save();
+      ctx.shadowColor = ink;
+      ctx.shadowBlur = width;
+      for (const [c,t] of [[ink,Math.max(2,width*.45)],['#ffffff',Math.max(1,width*.15)]]) {
+        line(a,mid,c,t);
+        line(mid,b,c,t);
+      }
+      ctx.restore();
+      return;
+    }
+    if (effect === 'watercolor') {
+      ctx.save();
+      ctx.globalAlpha = .07;
+      ctx.fillStyle = ink;
+      particles(a,b,(x,y) => {
+        for (let i=0;i<3;i++) {
+          ctx.beginPath();
+          ctx.arc(x+(Math.random()-.5)*width*.6,y+(Math.random()-.5)*width*.6,width*(.5+Math.random()*.5),0,Math.PI*2);
+          ctx.fill();
+        }
+      },Math.max(3,width/4));
+      ctx.restore();
+      return;
+    }
+    if (effect === 'chalk') {
+      ctx.save();
+      ctx.fillStyle = ink;
+      particles(a,b,(x,y) => {
+        for (let i=0;i<Math.max(6,width*1.5);i++) {
+          ctx.globalAlpha = .3+Math.random()*.5;
+          const angle = Math.random()*Math.PI*2, radius = Math.random()*width/2;
+          ctx.fillRect(x+Math.cos(angle)*radius,y+Math.sin(angle)*radius,1.6,1.6);
+        }
+      },Math.max(2,width/5));
+      ctx.restore();
+      return;
+    }
+    if (effect === 'galaxy') {
+      ctx.save();
+      particles(a,b,(x,y) => {
+        const shade = 230+((hue+=2)%100);
+        const glow = ctx.createRadialGradient(x,y,0,x,y,width);
+        glow.addColorStop(0,'hsla('+shade+',80%,45%,.35)');
+        glow.addColorStop(1,'hsla('+shade+',80%,30%,0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(x-width,y-width,width*2,width*2);
+        if (Math.random() < .6) {
+          const s = 1+Math.random()*2.5;
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(x+(Math.random()-.5)*width*1.6,y+(Math.random()-.5)*width*1.6,s,s);
+        }
+      },Math.max(4,width/3));
+      ctx.restore();
+      return;
+    }
+    if (effect === 'glitter') {
+      particles(a,b,(x,y) => {
+        for (let i=0;i<5;i++) {
+          const s = 2+Math.random()*width*.35;
+          ctx.fillStyle = 'hsl('+(38+Math.random()*25)+' 95% '+(50+Math.random()*35)+'%)';
+          starPath(x+(Math.random()-.5)*width*2,y+(Math.random()-.5)*width*2,s,s*.35,4,Math.random()*Math.PI);
+          ctx.fill();
+        }
+      },Math.max(5,width*.5));
+      return;
+    }
+    if (effect === 'stars') {
+      particles(a,b,(x,y) => {
+        const s = Math.max(7,width*.7);
+        ctx.fillStyle = 'hsl('+((hue+=25)%360)+' 90% 55%)';
+        starPath(x,y,s,s*.45,5,Math.random()*Math.PI);
+        ctx.fill();
+      },Math.max(10,width*1.2));
+      return;
+    }
+    if (effect === 'fireworks') {
+      particles(a,b,(x,y) => {
+        const r = Math.max(14,width*1.5), base = Math.random()*360;
+        for (let i=0;i<12;i++) {
+          const angle = i*Math.PI/6, c = 'hsl('+(base+i*12)+' 95% 55%)';
+          line({x:x+Math.cos(angle)*r*.3,y:y+Math.sin(angle)*r*.3},{x:x+Math.cos(angle)*r*.85,y:y+Math.sin(angle)*r*.85},c,Math.max(2,width*.12));
+          line({x:x+Math.cos(angle)*r,y:y+Math.sin(angle)*r},{x:x+Math.cos(angle)*r,y:y+Math.sin(angle)*r},c,Math.max(3,width*.2));
+        }
+      },Math.max(30,width*2.6));
+      return;
+    }
+    if (effect === 'flowers') {
+      particles(a,b,(x,y) => {
+        const r = Math.max(8,width*.8), turn = Math.random()*Math.PI;
+        ctx.fillStyle = ink;
+        for (let i=0;i<5;i++) {
+          const angle = turn+i*2*Math.PI/5;
+          ctx.beginPath();
+          ctx.ellipse(x+Math.cos(angle)*r*.6,y+Math.sin(angle)*r*.6,r*.45,r*.28,angle,0,Math.PI*2);
+          ctx.fill();
+        }
+        ctx.beginPath();
+        ctx.arc(x,y,r*.28,0,Math.PI*2);
+        ctx.fillStyle = '#ffd640';
+        ctx.fill();
+      },Math.max(14,width*1.6));
+      return;
+    }
+    if (effect === 'butterflies') {
+      particles(a,b,(x,y) => {
+        ctx.save();
+        ctx.translate(x,y);
+        ctx.rotate((Math.random()-.5)*.8);
+        ctx.font = Math.max(16,width*1.6)+'px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('🦋',0,0);
+        ctx.restore();
+      },Math.max(22,width*1.9));
+      return;
+    }
     const marks = {hearts:'♥',grass:'☘',snowfall:'❄'};
     if (effect in marks || ['bubbles','dots'].includes(effect)) {
       particles(a,b,(x,y) => {
@@ -853,11 +1104,20 @@
         x:clamp(corner.x+dx,corner.x<anchor.x?0:anchor.x+12,corner.x<anchor.x?anchor.x-12:W),
         y:clamp(corner.y+dy,corner.y<anchor.y?0:anchor.y+12,corner.y<anchor.y?anchor.y-12:H)
       };
-      activeShape.bounds = boundsBetween(anchor,next);
-    } else activeShape.bounds = {x:clamp(x+dx,0,W-w),y:clamp(y+dy,0,H-h),w,h};
+      if (activeShape.style.kind === 'text') {
+        const th = Math.max(17,Math.abs(next.y-anchor.y));
+        ctx.font = textFont(activeShape.style,th/1.4);
+        const tw = ctx.measureText(activeShape.style.value).width+12;
+        activeShape.bounds = {x:corner.x<anchor.x?anchor.x-tw:anchor.x,y:corner.y<anchor.y?anchor.y-th:anchor.y,w:tw,h:th};
+      } else activeShape.bounds = boundsBetween(anchor,next);
+    } else activeShape.bounds = {x:clamp(x+dx,-w*.5,W-w*.5),y:clamp(y+dy,-h*.5,H-h*.5),w,h};
     restore(activeShape.base);
-    shape(activeShape.bounds,activeShape.style);
+    drawObject(activeShape.bounds,activeShape.style);
     refreshShapeSelection();
+  }
+  function drawObject(bounds,style) {
+    if (style.kind === 'text') drawText(bounds,style);
+    else shape(bounds,style);
   }
   function shape({x,y,w,h},{kind,ink,thickness,solid}) {
     ctx.beginPath();
@@ -907,6 +1167,41 @@
   }
   function filter(effect,image) {
     const data = image.data;
+    if (effect === 'rainbowwash') {
+      restore(image);
+      ctx.save();
+      ctx.globalAlpha = .35;
+      ctx.globalCompositeOperation = 'multiply';
+      const g = ctx.createLinearGradient(0,0,W,H);
+      ['#ff5a6e','#ffa24a','#ffe45c','#5fd17d','#4fa3ff','#a070ff'].forEach((c,i,a) => g.addColorStop(i/(a.length-1),c));
+      ctx.fillStyle = g;
+      ctx.fillRect(0,0,W,H);
+      ctx.restore();
+      return;
+    }
+    if (effect === 'pixel') {
+      const cell = 14;
+      for (let by=0;by<H;by+=cell) for (let bx=0;bx<W;bx+=cell) {
+        const sx = Math.min(W-1,bx+cell/2|0), sy = Math.min(H-1,by+cell/2|0), si = (sy*W+sx)*4;
+        const r = data[si], g = data[si+1], b = data[si+2];
+        for (let y=by;y<Math.min(H,by+cell);y++) for (let x=bx;x<Math.min(W,bx+cell);x++) {
+          const i = (y*W+x)*4;
+          data[i] = r; data[i+1] = g; data[i+2] = b;
+        }
+      }
+      return restore(image);
+    }
+    if (effect === 'sepia' || effect === 'pastel') {
+      for (let i=0;i<data.length;i+=4) {
+        const r = data[i], g = data[i+1], b = data[i+2];
+        if (effect === 'sepia') {
+          data[i] = .393*r+.769*g+.189*b;
+          data[i+1] = .349*r+.686*g+.168*b;
+          data[i+2] = .272*r+.534*g+.131*b;
+        } else for (let j=0;j<3;j++) data[i+j] = data[i+j]*.62+255*.38;
+      }
+      return restore(image);
+    }
     const offsets = {warm:[24,5,-18],cool:[-18,5,24],light:[30,30,30],dark:[-30,-30,-30]}[effect];
     for (let i=0;i<data.length;i+=4) {
       if (effect === 'gray') data[i] = data[i+1] = data[i+2] = .299*data[i]+.587*data[i+1]+.114*data[i+2];
@@ -948,13 +1243,14 @@
     ctx.restore();
   }
   canvas.addEventListener('pointerdown',event => {
-    if (gesture || event.button !== 0 || !newOptions.hidden) return;
+    if (drawingNow() || event.button !== 0 || !newOptions.hidden) return;
     const p = point(event);
     flushWriting();
-    if (tool === 'text' || tool === 'label') return startWriting(p);
+    const hit = ['shape','text','label'].includes(tool) && activeShape ? shapeHit(p) : undefined;
+    if ((tool === 'text' || tool === 'label') && !hit) { clearShapeSelection(); return startWriting(p); }
     const before = snapshot(), effect = get('[data-magic]').value;
     if (tool === 'fill') { if (flood(p,snapshot())) record(before); return; }
-    if (tool === 'magic' && ['gray','invert','warm','cool','light','dark'].includes(effect)) { filter(effect,snapshot()); record(before); return; }
+    if (tool === 'magic' && ['gray','invert','warm','cool','light','dark','sepia','pixel','pastel','rainbowwash'].includes(effect)) { filter(effect,snapshot()); record(before); return; }
     if (tool === 'stamp') {
       const image = stampImages.get(stamp);
       if (image && !image.naturalWidth) {
@@ -963,20 +1259,18 @@
       }
       place(p); record(before); return;
     }
-    canvas.setPointerCapture(event.pointerId);
-    if (tool === 'shape' && activeShape) {
-      const transform = shapeHit(p);
-      if (transform) {
-        gesture = {id:event.pointerId,start:p,before,transform,original:activeShape.bounds};
-        return;
-      }
+    try { canvas.setPointerCapture(event.pointerId); } catch {}
+    if (hit) {
+      gesture = {id:event.pointerId,time:performance.now(),start:p,before,transform:hit,original:activeShape.bounds};
+      return;
     }
     clearShapeSelection();
-    gesture = {id:event.pointerId,start:p,last:p,before,preview:['line','shape'].includes(tool)};
+    gesture = {id:event.pointerId,time:performance.now(),start:p,last:p,before,preview:['line','shape'].includes(tool)};
     if (tool === 'shape') gesture.style = shapeStyle();
     if (!gesture.preview) paint(p,p);
   });
   function move(p) {
+    gesture.time = performance.now();
     if (gesture.transform) return transformShape(p);
     if (gesture.preview) {
       restore(gesture.before);
@@ -988,28 +1282,49 @@
     } else paint(gesture.last,p);
     gesture.last = p;
   }
-  canvas.addEventListener('pointermove',event => { if (gesture?.id === event.pointerId) move(point(event)); });
-  canvas.addEventListener('pointerup',event => {
+  canvas.addEventListener('pointermove',event => {
     if (gesture?.id !== event.pointerId) return;
-    if (gesture.preview || gesture.transform) move(point(event));
+    try { move(point(event)); } catch (error) { cancel(event); throw error; }
+  });
+  function finishGesture(p) {
+    if (!gesture) return;
     let finishedShape;
-    if (gesture.transform) {
-      const {original} = gesture;
-      const changed = Object.keys(original).some(key => original[key] !== activeShape.bounds[key]);
-      if (changed) finishedShape = activeShape;
-      else { gesture = undefined; return; }
-    } else if (gesture.style) {
-      const bounds = boundsBetween(gesture.start,gesture.last);
-      if (bounds.w >= 12 && bounds.h >= 12) {
-        finishedShape = {bounds,style:gesture.style,base:gesture.before};
+    try {
+      if (p && (gesture.preview || gesture.transform)) move(p);
+      if (gesture.transform) {
+        const {original} = gesture;
+        const changed = Object.keys(original).some(key => original[key] !== activeShape.bounds[key]);
+        if (!changed) return;
+        finishedShape = activeShape;
+      } else if (gesture.style) {
+        const bounds = boundsBetween(gesture.start,gesture.last);
+        if (bounds.w >= 12 && bounds.h >= 12) {
+          finishedShape = {bounds,style:gesture.style,base:gesture.before};
+        }
       }
-    }
-    record(gesture.before);
-    gesture = undefined;
+      record(gesture.before);
+    } finally { gesture = undefined; }
     activeShape = finishedShape;
     refreshShapeSelection();
-    if (activeShape) status('Σύρε το σχήμα από μέσα για μετακίνηση ή τράβηξε μια γωνία για μέγεθος.');
+    if (activeShape) status(activeShape.style.kind === 'text' ? 'Μπορείς να το σύρεις ξανά. Πάτησε έξω για νέο κείμενο.' : 'Σύρε το σχήμα από μέσα για μετακίνηση ή τράβηξε μια γωνία για μέγεθος.');
+  }
+  canvas.addEventListener('pointerup',event => {
+    if (gesture?.id === event.pointerId) finishGesture(point(event));
   });
+  // Αν ο περιηγητής «χάσει» το σήκωμα του δαχτύλου, η κίνηση τελειώνει μόνη της.
+  function releaseGesture() { if (gesture) finishGesture(); }
+  function drawingNow() {
+    if (gesture && performance.now()-gesture.time > 1500) releaseGesture();
+    return Boolean(gesture);
+  }
+  window.addEventListener('pointerup',event => {
+    if (gesture?.id === event.pointerId) finishGesture(point(event));
+  },true);
+  window.addEventListener('pointercancel',event => {
+    if (gesture?.id === event.pointerId) cancel(event);
+  },true);
+  for (const name of ['blur','orientationchange','pagehide']) window.addEventListener(name,releaseGesture);
+  document.addEventListener('visibilitychange',releaseGesture);
   function cancel(event) {
     if (gesture?.id !== event.pointerId) return;
     restore(gesture.before);
@@ -1025,7 +1340,7 @@
   button('redo').onclick = () => step(redo,undo);
   button('new').onclick = () => {
     flushWriting();
-    if (gesture) return;
+    if (drawingNow()) return;
     if (!newOptions.hidden) return showTool();
     clearShapeSelection();
     app.querySelectorAll('[data-options]').forEach(panel => { panel.hidden = panel !== newOptions; });
@@ -1056,7 +1371,7 @@
       const image = new Image();
       image.src = url;
       await image.decode();
-      if (gesture) return status('Άφησε τον καμβά και δοκίμασε ξανά.');
+      if (drawingNow()) return status('Άφησε τον καμβά και δοκίμασε ξανά.');
       record(snapshot());
       background = '#ffffff';
       clear();
@@ -1105,7 +1420,7 @@
   }
   button('save').onclick = async () => {
     flushWriting();
-    if (gesture) return;
+    if (drawingNow()) return;
     button('save').disabled = true;
     try {
       const drawing = {image:canvas.toDataURL('image/png'),background};
@@ -1175,7 +1490,7 @@
   }
   async function openGallery(mode) {
     flushWriting();
-    if (gesture || gallery.open) return;
+    if (drawingNow() || gallery.open) return;
     stopPlayback();
     gallerySession++;
     frames.inert = false;
@@ -1406,6 +1721,8 @@
     full.setAttribute('aria-pressed',active);
   }
   function exitExpanded() {
+    releaseGesture();
+    flushWriting();
     app.classList.remove('gp-expanded');
     if (appPosition) {
       appPosition.replaceWith(app);
@@ -1433,11 +1750,20 @@
     }
     previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    releaseGesture();
+    flushWriting();
     app.classList.add('gp-expanded');
     app.scrollTop = 0;
     syncFullscreen();
   };
-  document.addEventListener('fullscreenchange',syncFullscreen);
+  function screenChanged() {
+    releaseGesture();
+    flushWriting();
+    syncFullscreen();
+    requestAnimationFrame(refreshShapeSelection);
+  }
+  document.addEventListener('fullscreenchange',screenChanged);
+  document.addEventListener('webkitfullscreenchange',screenChanged);
   document.addEventListener('keydown',event => {
     if (gallery.open && event.key === 'Escape') {
       event.preventDefault();
