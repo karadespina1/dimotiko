@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BYTE QUEST – Η Μεγάλη Απόδραση</title>
+<meta name="claude:search" content="Εκπαιδευτικό παιχνίδι για παιδιά Δ΄ Δημοτικού για το υλικό του υπολογιστή. Ο παίκτης βοηθά το ρομπότ BYTE σε πέντε πίστες με κουίζ, memory, σύρε-και-άφησε, κυνήγι θησαυρού και escape room, και νικά τον Glitch. Φωτεινό cartoon video game με πόντους, αστέρια, κλειδιά και πιστοποιητικό.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Manrope:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#39c0f0;--sun:#ffd23f;--pop:#ff5d73;--ink:#1d1b3a;--paper:#fff;--soft:#eef9ff;--teal:#2ec4b6;--orange:#ff9f1c;--violet:#6c63ff;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--sky) radial-gradient(rgba(255,255,255,.22) 2px,transparent 2.5px) 0 0/28px 28px;color:var(--ink);font:600 17px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;min-height:100vh;transition:background-color .5s}
+body[data-world="1"]{background-color:var(--orange)}body[data-world="2"]{background-color:var(--teal)}body[data-world="3"]{background-color:var(--pop)}body[data-world="4"]{background-color:var(--violet)}body[data-world="5"]{background-color:#f5b700}body[data-world="6"]{background-color:#3a1546}
+h1,h2,h3{font-family:Comfortaa,Manrope,sans-serif;font-weight:700;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{border:3px solid var(--ink);background:var(--sun);border-radius:18px;padding:10px 22px;font-weight:800;font-size:18px;box-shadow:0 5px 0 var(--ink);min-height:50px;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn.alt{background:#fff}.btn.red{background:var(--pop);color:#fff}.btn.sm{font-size:15px;padding:6px 14px;min-height:44px;border-radius:14px}
+button:focus-visible,[tabindex]:focus-visible{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 7px var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-world="0">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef3f7"/><stop offset="1" stop-color="#d6dee7"/></linearGradient>
+<linearGradient id="gFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cf9361"/><stop offset="1" stop-color="#9a6036"/></linearGradient>
+<linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fcbff"/><stop offset="1" stop-color="#d9f2ff"/></linearGradient>
+<linearGradient id="gWoodTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6ad74"/><stop offset="1" stop-color="#c3804a"/></linearGradient>
+<linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9783f"/><stop offset="1" stop-color="#8b5226"/></linearGradient>
+<linearGradient id="gMet" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9aa2ab"/><stop offset=".3" stop-color="#eef1f4"/><stop offset=".55" stop-color="#c3c9d0"/><stop offset="1" stop-color="#8a929b"/></linearGradient>
+<linearGradient id="gLeg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b737c"/><stop offset=".5" stop-color="#b9c0c8"/><stop offset="1" stop-color="#5a6169"/></linearGradient>
+<linearGradient id="gDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#50565f"/><stop offset="1" stop-color="#1a1d22"/></linearGradient>
+<linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34445a"/><stop offset="1" stop-color="#090d13"/></linearGradient>
+<linearGradient id="gKey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfdfe"/><stop offset="1" stop-color="#c4cad1"/></linearGradient>
+<linearGradient id="gPlast" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfdfe"/><stop offset="1" stop-color="#cfd4da"/></linearGradient>
+<radialGradient id="gCone" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#7a7f86"/><stop offset=".6" stop-color="#2a2c30"/><stop offset="1" stop-color="#121315"/></radialGradient>
+<radialGradient id="gLens" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#8fd0ff"/><stop offset=".4" stop-color="#1b4a8a"/><stop offset="1" stop-color="#03050a"/></radialGradient>
+<linearGradient id="gYel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff27e"/><stop offset="1" stop-color="#eebc1c"/></linearGradient>
+<radialGradient id="gBall" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c3c9cf"/></radialGradient>
+<linearGradient id="gMug" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c93a3a"/><stop offset=".35" stop-color="#ff7777"/><stop offset="1" stop-color="#b72f2f"/></linearGradient>
+<linearGradient id="gShoe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6f83"/><stop offset="1" stop-color="#c22c44"/></linearGradient>
+<linearGradient id="gBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6a064"/><stop offset="1" stop-color="#b07a42"/></linearGradient>
+</defs></svg>
+
+<style>
+.hud{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px clamp(10px,3vw,24px);background:var(--ink);color:#fff}
+.logo{font-family:Comfortaa;font-size:19px;letter-spacing:.5px;white-space:nowrap}.logo b{color:var(--sun)}
+.prog{flex:1 1 140px;display:flex;align-items:center;gap:8px;font-size:13px}
+.bar{flex:1;height:14px;border-radius:9px;background:#3b3866;overflow:hidden;border:2px solid #fff}
+.bar i{display:block;height:100%;width:0;background:var(--sun);transition:width .8s}
+.keys{display:flex;gap:3px}.keys svg{width:26px;height:26px}
+.score{background:var(--sun);color:var(--ink);border-radius:12px;padding:2px 12px;font-weight:800;white-space:nowrap;position:relative}
+.hud .ib{background:#fff;color:var(--ink);border:0;border-radius:12px;min-width:44px;min-height:40px;font-weight:800;font-size:14px;padding:0 10px}
+.plus{position:absolute;right:0;top:0;color:var(--sun);font-weight:800;font-size:20px;animation:up 1s forwards;pointer-events:none;text-shadow:0 2px 0 var(--ink)}
+.hud .sp{flex:1}@media(max-width:640px){.hud{gap:6px 8px;padding:8px 10px}.logo{font-size:14px}.prog{order:9;flex-basis:100%}.prog span{display:none}.keys svg{width:22px;height:22px}.hud .ib{min-height:38px;font-size:13px;padding:0 8px}.score{font-size:14px}}
+@keyframes up{to{transform:translateY(-34px);opacity:0}}
+</style>
+<header class="hud" id="hud">
+  <div class="logo">BYTE <b>QUEST</b></div>
+  <div class="prog"><span>Πρόοδος</span><div class="bar"><i id="pbar"></i></div><div class="keys" id="hkeys" aria-label="Κλειδιά"></div></div>
+  <span class="sp"></span><div class="score" id="hscore">0 πόντοι</div>
+  <button class="ib" id="snd" aria-label="Ήχος">Ήχος: ναι</button>
+  <button class="ib" id="home">Χάρτης</button>
+</header>
+
+<style>
+main{max-width:1100px;margin:0 auto;padding:18px clamp(10px,3vw,24px) 60px}
+.panel{background:#fff;border:4px solid var(--ink);border-radius:28px;box-shadow:0 8px 0 var(--ink);padding:clamp(14px,3vw,28px)}
+/* title */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;min-height:70vh}
+.hero h1{font-size:clamp(40px,8vw,76px);color:#fff;text-shadow:0 5px 0 var(--ink);-webkit-text-stroke:2px var(--ink)}
+.hero h1 b{color:var(--sun)}
+.hero .sub{font-family:Comfortaa;font-size:clamp(18px,2.6vw,24px);color:var(--ink);background:#fff;display:inline-block;padding:6px 14px;border-radius:14px;border:3px solid var(--ink);margin:14px 0}
+.hero .art{position:relative;aspect-ratio:1/1;max-width:440px;width:100%;justify-self:center}
+.hero .art .b{position:absolute;left:4%;bottom:0;width:66%;animation:bob 2.4s ease-in-out infinite}
+.hero .art .g{position:absolute;right:0;top:4%;width:40%;animation:glitch 1.6s steps(2) infinite}
+.planet{position:absolute;inset:18% 6% 0 6%;border-radius:50%;background:var(--sun);border:4px solid var(--ink)}
+.namebox{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 14px}
+.namebox input{flex:1 1 200px;font:inherit;font-size:18px;padding:10px 14px;border:3px solid var(--ink);border-radius:14px;min-height:50px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+@keyframes bob{50%{transform:translateY(-12px) rotate(-2deg)}}
+@keyframes glitch{0%{transform:translate(0)}25%{transform:translate(-4px,2px) skewX(6deg)}50%{transform:translate(3px,-2px)}75%{transform:translate(-2px,0) skewX(-5deg)}}
+@media(max-width:700px){.hero{grid-template-columns:1fr;min-height:0}.hero .art{max-width:300px;order:-1}}
+/* story */
+.story{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center}
+.story .say{font-size:clamp(18px,2.5vw,22px)}
+.story svg.big{width:150px}
+@media(max-width:600px){.story{grid-template-columns:1fr;justify-items:center;text-align:center}}
+</style>
+<main id="app"></main>
+
+<style>
+/* hub */
+.hubtop{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.hubtop h2{font-size:clamp(28px,5vw,44px);color:#fff;text-shadow:0 4px 0 var(--ink);-webkit-text-stroke:1.5px var(--ink)}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;position:relative}
+.portal{position:relative;text-align:start;border:4px solid var(--ink);border-radius:26px;box-shadow:0 7px 0 var(--ink);padding:16px;background:#fff;display:grid;gap:6px;transition:transform .15s}
+.portal:hover:not(:disabled){transform:translateY(-4px) rotate(-1deg)}
+.portal .num{position:absolute;top:-14px;left:14px;background:var(--ink);color:#fff;border-radius:12px;padding:2px 10px;font-size:14px}
+.portal .pic{height:96px;border-radius:18px;display:grid;place-items:center;border:3px solid var(--ink)}
+.portal .pic svg{height:78px;width:78px}
+.portal h3{font-size:19px}.portal p{margin:0;font-size:14px}
+.portal .st{display:flex;gap:2px}.portal .st svg{width:24px;height:24px}
+.portal:disabled{cursor:not-allowed;filter:grayscale(.9);opacity:.75}
+.portal .lock{position:absolute;left:0;right:0;top:-14px;display:flex;justify-content:flex-end;padding-right:14px;font-size:14px;font-weight:800}
+.portal .lock span{background:var(--ink);color:#fff;padding:6px 12px;border-radius:12px}
+.gate{grid-column:1/-1;display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:16px;align-items:center;background:#3a1546;color:#fff}
+.gate svg{width:110px}.gate .btn{color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{position:fixed;z-index:15;width:64px;height:64px;border:0;background:none;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-16px) rotate(12deg)}}
+@media(max-width:820px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.map{grid-template-columns:1fr}.gate{grid-template-columns:70px minmax(0,1fr)}.gate svg{width:70px}.gate .btn{grid-column:1/-1}}
+</style>
+
+<style>
+/* level shell */
+.lvhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:12px}
+.lvhead .t{flex:1}
+.lvhead h2{font-size:clamp(24px,4.5vw,38px);color:#fff;text-shadow:0 4px 0 var(--ink);-webkit-text-stroke:1.5px var(--ink)}
+.kick{margin:0;font-weight:800;color:var(--ink);font-size:14px;background:#fff;display:inline-block;border-radius:10px;padding:0 10px;border:2px solid var(--ink)}
+.dots{display:flex;gap:6px}.dots i{width:34px;height:34px;border-radius:50%;border:3px solid var(--ink);background:#fff;display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:800}
+.dots i.on{background:var(--sun)}.dots i.ok{background:var(--teal);color:#fff}
+.buddy{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:end;margin-bottom:14px}
+.buddy .bot svg{width:96px;display:block}
+.bubble{background:#fff;border:4px solid var(--ink);border-radius:22px 22px 22px 4px;padding:12px 16px;font-size:clamp(16px,2.2vw,19px);min-height:60px;box-shadow:0 5px 0 var(--ink)}
+.bubble.pop{animation:pop .35s}
+@keyframes pop{0%{transform:scale(.92)}70%{transform:scale(1.03)}}
+.task{font-size:clamp(20px,3vw,26px);margin-bottom:10px}
+.q{font-size:clamp(18px,2.6vw,22px);margin:4px 0 14px}
+.tip{font-size:14px;margin:6px 0;opacity:.8}
+.count{font-size:13px;text-align:end;margin:10px 0 0;opacity:.7}
+.after{min-height:8px;margin-top:14px;display:flex;justify-content:center}
+.btn.go{background:var(--teal);color:#fff;animation:pop .4s}
+@media(max-width:520px){.buddy{grid-template-columns:64px minmax(0,1fr)}.buddy .bot svg{width:64px}}
+/* options */
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opts.pics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.opt{border:3px solid var(--ink);background:var(--soft);border-radius:18px;padding:12px;font-weight:800;font-size:17px;min-height:60px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 0 var(--ink);text-align:start}
+.opt .oi svg{width:52px;height:52px;display:block}
+.pics .opt{justify-content:center;flex-direction:column}.pics .opt .oi svg{width:76px;height:76px}
+.opt:hover:not(:disabled){background:#fff6cc}
+.opt.right{background:var(--teal);color:#fff;animation:pop .4s}
+.opt.wrong{background:#ffd5db;animation:shake .4s;opacity:.6}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@media(max-width:600px){.opts{grid-template-columns:1fr}.opts.pics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.why{background:#fff6cc;border:3px dashed var(--ink);border-radius:16px;padding:10px 14px;margin-top:12px}
+</style>
+
+<style>
+/* typing door */
+.door{background:#7a3e12;border:4px solid var(--ink);border-radius:20px 20px 6px 6px;padding:22px 10px;display:grid;place-items:center;position:relative;overflow:hidden;transition:background .5s}
+.door.open{background:var(--sun)}
+.lockline{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.slot{width:44px;height:54px;border:3px solid var(--ink);border-radius:10px;background:#fff;display:grid;place-items:center;font-size:28px;font-weight:800;font-family:Comfortaa}
+.slot.on{background:var(--sun);animation:pop .3s}
+.target{background:var(--ink);color:var(--sun);padding:0 10px;border-radius:8px;letter-spacing:3px}
+.kb{background:#d9dde8;border:4px solid var(--ink);border-radius:18px;padding:10px;display:grid;gap:6px;margin-top:12px}
+.kr{display:flex;gap:6px;justify-content:center}
+.key{flex:0 1 52px;height:52px;border:3px solid var(--ink);border-radius:10px;background:#fff;font-weight:800;font-size:20px;box-shadow:0 4px 0 var(--ink);padding:0}
+.key.hit{transform:translateY(3px);box-shadow:0 1px 0 var(--ink);background:var(--sun)}
+.key.hint{animation:glow 1s infinite}
+@keyframes glow{50%{background:var(--sun);transform:scale(1.12)}}
+@media(max-width:520px){.kb{padding:6px;gap:4px}.kr{gap:3px}.key{height:44px;font-size:16px;border-width:2px}.slot{width:34px;height:44px;font-size:22px}}
+/* pairs */
+.pairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px}
+.pairs .col{display:grid;gap:10px;align-content:start}
+.pl,.pr{border:3px solid var(--ink);background:var(--soft);border-radius:16px;padding:8px 12px;min-height:58px;font-weight:800;display:flex;align-items:center;gap:8px;text-align:start;box-shadow:0 4px 0 var(--ink)}
+.pl .oi svg{width:44px;height:44px;display:block}
+.pl.sel,.pr.sel{background:var(--sun);transform:scale(1.03)}
+.pl.wrong,.pr.wrong{animation:shake .4s}
+.m0{background:#9be7ff!important}.m1{background:#ffc2cc!important}.m2{background:#c9f7c1!important}.m3{background:#ffe08a!important}.m4{background:#d7d2ff!important}.m5{background:#ffd2a6!important}
+.pl[disabled],.pr[disabled]{cursor:default}
+@media(max-width:520px){.pairs{grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:8px}.pl,.pr{font-size:14px;padding:6px 8px}.pl .oi svg{width:32px;height:32px}}
+</style>
+
+<style>
+/* hunt scene */
+.scene{position:relative;aspect-ratio:16/10;border:4px solid var(--ink);border-radius:20px;overflow:hidden;background:#fff1c7}
+.scene::before{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:#c9874a;border-top:4px solid var(--ink)}
+.scene::after{content:"";position:absolute;right:6%;top:8%;width:20%;height:28%;background:#9be7ff;border:4px solid var(--ink);border-radius:8px;box-shadow:inset 0 0 0 6px #fff}
+.scene .shelf{position:absolute;left:58%;top:40%;width:36%;height:3%;background:#8a5a2b;border:3px solid var(--ink);border-radius:4px}
+.hi{position:absolute;z-index:2;border:0;background:none;padding:0;transform:translate(-50%,-50%);border-radius:14px}
+.hi svg{width:100%;height:auto;display:block}
+.hi:hover{filter:drop-shadow(0 0 6px #fff)}
+.hi.found{animation:pop .4s}.hi.found::after{content:"✓";position:absolute;right:-8px;top:-8px;background:var(--teal);color:#fff;border:3px solid var(--ink);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:16px}
+.hi.nope{opacity:.45;filter:grayscale(1)}
+.cnt{background:var(--sun);border:2px solid var(--ink);border-radius:10px;padding:0 8px}
+/* camera app */
+.cam{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:0;border:4px solid var(--ink);border-radius:22px;overflow:hidden;background:#222}
+.vf{position:relative;aspect-ratio:4/3;background:#bff0ff;display:grid;place-items:center;overflow:hidden}
+.vf::before,.vf::after{content:"";position:absolute;inset:10%;border:2px dashed rgba(29,27,58,.35);border-radius:8px}
+.vf::after{inset:auto;width:30px;height:30px;border:0;border-left:3px solid #fff;border-top:3px solid #fff;left:14px;top:14px}
+.apple{width:40%;animation:bob 1.4s ease-in-out infinite}
+.vf.dance .apple{animation:dance .5s ease-in-out infinite}
+@keyframes dance{25%{transform:rotate(-12deg) translateY(-8px)}75%{transform:rotate(12deg) translateY(-8px)}}
+.recdot{position:absolute;top:10px;right:12px;background:var(--pop);color:#fff;font-weight:800;border-radius:10px;padding:2px 10px;font-size:14px}
+.flashfx{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.flashfx.go{animation:flash .45s}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}
+.camctl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:10px;background:var(--ink)}
+.seg{display:grid;gap:6px;width:100%}
+.seg button{border:2px solid #fff;background:transparent;color:#fff;border-radius:12px;min-height:44px;font-size:14px;font-weight:800}
+.seg button.on{background:var(--sun);color:var(--ink)}
+.shutter{width:74px;height:74px;border-radius:50%;border:6px solid #fff;background:#fff;box-shadow:inset 0 0 0 4px var(--ink)}
+.shutter.video{background:var(--pop)}
+.shutter.rec{border-radius:24px;animation:glow 1s infinite;background:var(--pop)}
+.album{margin-top:12px;border:3px solid var(--ink);border-radius:16px;padding:10px 14px;background:var(--soft)}
+.files{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;min-height:30px}
+.file{display:flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:4px 10px;font-weight:800;font-size:15px;animation:pop .4s}
+.file svg{width:30px;height:30px}
+@media(max-width:520px){.cam{grid-template-columns:1fr}.camctl{flex-direction:row}.seg{width:auto;flex:1}}
+</style>
+
+<style>
+/* memory */
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:620px;margin:0 auto}
+.card{aspect-ratio:1/1.1;perspective:600px;border:0;background:none;padding:0}
+.card .in{position:relative;width:100%;height:100%;transition:transform .4s;transform-style:preserve-3d}
+.card.flip .in{transform:rotateY(180deg)}
+.card .fa,.card .ba{position:absolute;inset:0;border:3px solid var(--ink);border-radius:16px;backface-visibility:hidden;display:grid;place-items:center;padding:6px;box-shadow:0 4px 0 var(--ink)}
+.card .ba{background:var(--pop) radial-gradient(#fff 2px,transparent 2.5px) 0 0/16px 16px;font-family:Comfortaa;font-size:30px;color:#fff;-webkit-text-stroke:1.5px var(--ink)}
+.card .fa{background:#fff;transform:rotateY(180deg);font-weight:800;font-size:14px;text-align:center;align-content:center;gap:2px}
+.card .fa svg{width:54px;height:54px}
+.card.done .fa{background:#c9f7c1}
+@media(max-width:520px){.mem{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.card .fa{font-size:12px}.card .fa svg{width:40px;height:40px}}
+/* recorder */
+.rec{border:4px solid var(--ink);border-radius:22px;background:var(--ink);color:#fff;padding:18px;display:grid;justify-items:center;gap:12px}
+.rec .mic svg{width:70px;height:70px}
+.wave{display:flex;align-items:center;gap:4px;height:70px}
+.wave i{width:7px;height:10px;background:var(--sun);border-radius:4px;transition:height .1s}
+.wave.on i{animation:wv .5s ease-in-out infinite alternate}
+.wave.on i:nth-child(3n){animation-delay:.15s}.wave.on i:nth-child(3n+1){animation-delay:.3s}.wave.on i:nth-child(4n){animation-duration:.35s}
+@keyframes wv{from{height:8px}to{height:64px}}
+.clock{font-family:Comfortaa;font-size:34px}
+.recbtn{width:86px;height:86px;border-radius:50%;border:6px solid #fff;background:var(--pop)}
+.recbtn.on{border-radius:26px;animation:glow 1s infinite}
+.small{margin:0;font-size:15px}
+.note{position:fixed;z-index:30;font-size:32px;color:var(--sun);pointer-events:none;animation:note 2s forwards;-webkit-text-stroke:1px var(--ink)}
+@keyframes note{to{transform:translate(40px,-160px) rotate(30deg);opacity:0}}
+.play{border:2px solid var(--ink);background:var(--sun);border-radius:10px;min-height:36px;font-weight:800}
+/* classify */
+.big{display:grid;justify-items:center;gap:6px;margin:6px 0 14px}
+.big .card2{border:4px solid var(--ink);border-radius:22px;background:var(--soft);padding:14px 26px;display:grid;justify-items:center;gap:4px;box-shadow:0 6px 0 var(--ink);animation:pop .4s;font-weight:800;font-size:20px;text-align:center}
+.big svg{width:96px;height:96px}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.cats{grid-template-columns:1fr}}
+</style>
+
+<style>
+/* drag sort */
+.tray{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:12px;border:3px dashed var(--ink);border-radius:18px;background:var(--soft);min-height:84px}
+.it{touch-action:none;user-select:none;-webkit-user-select:none;border:3px solid var(--ink);background:#fff;border-radius:16px;padding:6px 12px;display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;box-shadow:0 4px 0 var(--ink);cursor:grab}
+.it svg{width:44px;height:44px}
+.it.sel{background:var(--sun);transform:scale(1.05)}.it.lift{opacity:.3}
+.it.placed{box-shadow:none;cursor:default;background:#c9f7c1;font-size:13px;padding:3px 8px}.it.placed svg{width:30px;height:30px}
+.it.wrong{animation:shake .4s}
+.ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-60%) rotate(-4deg) scale(1.08);margin:0}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.bin{border:4px solid var(--ink);border-radius:20px;background:#fff;min-height:150px;padding:10px;transition:transform .15s,background .15s;cursor:pointer}
+.bin.hov{background:#fff6cc;transform:scale(1.03)}
+.bh{display:flex;align-items:center;gap:8px;font-size:16px;border-bottom:3px solid var(--ink);padding-bottom:6px;margin-bottom:8px}
+.bh svg{width:38px;height:38px}
+.bz{display:flex;flex-wrap:wrap;gap:6px}
+/* true false */
+.tf{border:4px solid var(--ink);border-radius:22px;background:var(--soft);padding:18px;font-size:clamp(19px,2.8vw,24px);font-weight:800;text-align:center;animation:pop .4s}
+.tfb{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.tfb .btn{font-size:22px;min-height:64px}
+.tfb .y{background:var(--teal);color:#fff}.tfb .n{background:var(--pop);color:#fff}
+/* chest */
+.chest{width:120px;margin:0 auto 4px}.chest .lid{transform-origin:20px 44px;transition:transform .6s}
+.chest.open .lid{transform:rotate(-35deg)}.chest .gold{opacity:0;transition:opacity .4s .3s}.chest.open .gold{opacity:1}
+</style>
+
+<style>
+/* boss */
+.arena{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:end;margin-bottom:14px}
+.fighter{display:grid;justify-items:center;gap:6px;color:#fff;font-weight:800}
+.fighter svg{width:min(170px,38vw)}
+.hp{width:100%;max-width:240px;height:20px;border:3px solid #fff;border-radius:10px;background:#5b2a6b;overflow:hidden}
+.hp i{display:block;height:100%;background:var(--pop);transition:width .6s}
+.gl.hurt{animation:hurt .5s}
+@keyframes hurt{20%{transform:translateX(14px) rotate(8deg);filter:brightness(3)}60%{transform:translateX(-10px)}}
+.gl.gone{animation:vanish 2.2s forwards}
+@keyframes vanish{30%{transform:scale(1.2) skewX(20deg);filter:hue-rotate(180deg)}100%{transform:scale(0) rotate(360deg);opacity:0;filter:blur(8px)}}
+.zap{position:fixed;z-index:40;height:10px;background:var(--sun);border:2px solid var(--ink);border-radius:6px;pointer-events:none;transform-origin:left center;animation:zap .45s forwards}
+@keyframes zap{from{transform:scaleX(0)}60%{transform:scaleX(1);opacity:1}to{opacity:0}}
+.cheer svg{animation:jump .6s ease-in-out infinite}
+@keyframes jump{50%{transform:translateY(-20px) rotate(4deg)}}
+/* certificate */
+.cert{background:#fffdf3;border:6px double var(--ink);outline:6px solid var(--sun);outline-offset:-20px;border-radius:24px;padding:clamp(26px,5vw,50px);text-align:center;display:grid;gap:10px;justify-items:center;box-shadow:0 10px 0 var(--ink)}
+.cert h2{font-size:clamp(26px,5vw,42px);color:var(--pop)}
+.cert .nm{font-family:Comfortaa;font-size:clamp(28px,6vw,48px);border-bottom:3px solid var(--ink);padding:0 20px}
+.cert .meta{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:center;font-size:15px}
+.cert svg.sig{width:90px}
+/* modal + confetti */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(29,27,58,.65);display:grid;place-items:center;padding:16px}
+.modal .panel{max-width:520px;width:100%;text-align:center;display:grid;gap:12px;justify-items:center;animation:pop .4s;max-height:92vh;overflow:auto}
+.modal h2{font-size:clamp(24px,4vw,34px)}
+.bigkey{width:110px;animation:spin 1.2s ease-out}
+@keyframes spin{from{transform:scale(0) rotate(-540deg)}}
+.stars3{display:flex;gap:6px}.stars3 svg{width:48px;height:48px}.stars3 svg:nth-child(2){transform:translateY(-10px)}
+.stars3 .on{animation:pop .5s both}.stars3 .on:nth-child(2){animation-delay:.2s}.stars3 .on:nth-child(3){animation-delay:.4s}
+.hats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
+.hat{border:3px solid var(--ink);border-radius:16px;background:var(--soft);padding:6px;font-size:13px;font-weight:800;display:grid;justify-items:center}
+.hat svg{width:70px}.hat.on{background:var(--sun)}.hat:disabled{opacity:.45;cursor:not-allowed}
+canvas#cf{position:fixed;inset:0;z-index:70;pointer-events:none;width:100%;height:100%}
+</style>
+<style>
+main{position:relative;z-index:1}
+.buddy .bot svg{animation:bob 2.6s ease-in-out infinite}
+.combo{display:none;align-items:center;gap:2px;background:var(--ink);color:var(--sun);border-radius:14px;padding:2px 12px 2px 4px;font-family:Comfortaa;font-size:20px;border:3px solid #fff}
+.combo.on{display:flex;animation:pop .35s}.combo svg{width:30px;height:30px}
+.spark{position:fixed;z-index:65;width:22px;height:22px;pointer-events:none;animation:spark .7s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) rotate(200deg) scale(.2);opacity:0}}
+.banner{position:fixed;left:50%;top:38%;z-index:66;transform:translate(-50%,-50%);font-family:Comfortaa;font-size:clamp(34px,8vw,72px);color:var(--sun);-webkit-text-stroke:2.5px var(--ink);text-shadow:0 6px 0 var(--ink);pointer-events:none;animation:ban 1.1s forwards;white-space:nowrap}
+@keyframes ban{0%{transform:translate(-50%,-50%) scale(.3) rotate(-10deg);opacity:0}25%{transform:translate(-50%,-50%) scale(1.15) rotate(3deg);opacity:1}75%{opacity:1}100%{transform:translate(-50%,-90%);opacity:0}}
+.shake{animation:scr .4s}
+@keyframes scr{20%{transform:translate(-8px,4px)}40%{transform:translate(7px,-5px)}60%{transform:translate(-5px,2px)}80%{transform:translate(4px,0)}}
+.peek{position:fixed;right:-6px;bottom:18%;z-index:55;display:flex;align-items:center;gap:6px;animation:peek 3.4s forwards;border:0;background:none;padding:0}
+.peek svg{width:100px}.peek span{background:#3a1546;color:#fff;border:3px solid var(--ink);border-radius:16px;padding:8px 12px;font-weight:800;max-width:210px;font-size:15px;text-align:start}
+@keyframes peek{0%{transform:translateX(110%)}12%,82%{transform:translateX(0)}100%{transform:translateX(110%)}}
+.peek.hit svg{animation:vanish .8s forwards}
+.cd{position:fixed;inset:0;z-index:64;display:grid;place-items:center;background:rgba(29,27,58,.4);pointer-events:none}
+.cd b{font-family:Comfortaa;font-size:clamp(70px,18vw,160px);color:#fff;-webkit-text-stroke:3px var(--ink);text-shadow:0 8px 0 var(--ink);animation:pop .5s}
+.rain{position:relative;height:min(420px,56vh);border:4px solid var(--ink);border-radius:20px;overflow:hidden;background:#bff0ff;display:grid;place-items:center}
+.rain::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:var(--teal);border-top:3px solid var(--ink)}
+.drop{position:absolute;top:-84px;width:74px;height:74px;border:3px solid var(--ink);border-radius:18px;background:#fff;padding:5px;box-shadow:0 4px 0 var(--ink);animation:fall var(--t) linear forwards;touch-action:manipulation}
+.drop svg{width:100%;height:100%;pointer-events:none}
+@keyframes fall{to{transform:translateY(var(--h)) rotate(var(--r))}}
+.drop.got{animation:gotit .35s forwards;background:var(--sun)}.drop.bad{animation:vanish .5s forwards;background:#ffd5db}
+@keyframes gotit{to{transform:scale(1.8);opacity:0}}
+.rainhud{display:flex;justify-content:space-between;font-family:Comfortaa;font-size:22px;margin-bottom:8px}
+.tbar{height:14px;border:3px solid var(--ink);border-radius:8px;overflow:hidden;margin-bottom:10px;background:#fff}.tbar i{display:block;height:100%;background:var(--pop);width:100%;transition:width .25s linear}
+.here{position:absolute;top:-30px;right:12px;z-index:3;background:var(--pop);color:#fff;border:3px solid var(--ink);border-radius:12px;padding:0 10px;font-weight:800;animation:bob 1s ease-in-out infinite}
+.portal.next{animation:glowp 1.6s ease-in-out infinite}
+@keyframes glowp{50%{box-shadow:0 7px 0 var(--ink),0 0 0 9px rgba(255,255,255,.85)}}
+.cloud{position:fixed;z-index:0;width:150px;height:46px;background:#fff;border-radius:40px;opacity:.55;pointer-events:none;animation:drift linear infinite}
+.cloud::before{content:"";position:absolute;left:28px;top:-26px;width:66px;height:56px;background:#fff;border-radius:50%}
+@keyframes drift{from{transform:translateX(-220px)}to{transform:translateX(110vw)}}
+.orb{position:absolute;width:17%;z-index:2;animation:float 3.2s ease-in-out infinite;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:4px;box-shadow:0 4px 0 var(--ink)}
+.toast{position:fixed;left:50%;bottom:20px;z-index:68;display:flex;gap:10px;align-items:center;background:var(--ink);color:#fff;border:3px solid var(--sun);border-radius:18px;padding:8px 16px;font-weight:800;animation:toast 3.4s forwards;transform:translateX(-50%)}
+.toast svg{width:42px;height:42px}
+@keyframes toast{0%{transform:translate(-50%,140px)}10%,85%{transform:translate(-50%,0)}100%{transform:translate(-50%,140px)}}
+.badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
+.bdg{border:3px solid var(--ink);border-radius:16px;padding:8px;display:grid;grid-template-columns:46px minmax(0,1fr);gap:8px;align-items:center;text-align:start;font-size:13px;background:#fff6cc}
+.bdg b{font-size:15px;display:block}.bdg.off{opacity:.45;filter:grayscale(1);background:var(--soft)}.bdg svg{width:46px;height:46px}
+.gl.rage svg{filter:hue-rotate(-50deg) saturate(1.6)}
+@media(max-width:480px){.badges{grid-template-columns:1fr}.drop{width:62px;height:62px}}
+</style>
+<style>
+body[data-world="7"]{background-color:#127a8a}
+.mobnote{display:none;font-size:14px;margin:0 0 8px}@media(max-width:660px){.mobnote{display:block}}
+.labbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.labwrap{max-width:calc((100vh - 96px)*1.4286);margin:0 auto;scroll-margin-top:64px;overflow-x:auto;border:4px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 var(--ink);background:#d6dee7}
+.lab{position:relative;aspect-ratio:1000/700;min-width:620px;user-select:none;-webkit-user-select:none;overflow:hidden}
+.lab>svg.room{position:absolute;inset:0;width:100%;height:100%}
+.lslot{position:absolute;z-index:1;border:3px dashed rgba(255,255,255,.95);border-radius:10px;background:rgba(57,192,240,.22);box-shadow:0 0 0 2px rgba(29,27,58,.3);cursor:pointer;transition:background .2s,transform .2s}
+.lslot span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--ink);color:#fff;font-size:11px;padding:1px 6px;border-radius:8px;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none;z-index:10}
+.lab.hint .lslot span{opacity:1}
+.lslot.hov{background:rgba(255,210,63,.6);transform:scale(1.08)}.lslot.glow{animation:sg .7s 4}@keyframes sg{50%{background:rgba(255,210,63,.85);transform:scale(1.12)}}
+.lslot.done{opacity:0;pointer-events:none}
+.lslot.box{border-color:transparent;background:none;box-shadow:none}.lslot.box.hov,.lslot.box.glow{background:rgba(255,210,63,.35)}
+.lslot[hidden]{display:none}
+.lit{position:absolute;z-index:3;touch-action:none;cursor:grab;filter:drop-shadow(0 5px 4px rgba(0,0,0,.35))}
+.lit::after{content:"";position:absolute;inset:-10px}
+.lit svg{width:100%;height:100%;display:block;overflow:visible}
+.lit.drag{z-index:9;cursor:grabbing;filter:drop-shadow(0 14px 10px rgba(0,0,0,.4))}
+.lit.sel{z-index:8;filter:drop-shadow(0 0 5px #ffd23f) drop-shadow(0 0 4px #ffd23f) drop-shadow(0 0 3px #ffd23f)}
+.lit.snap{transition:left .4s,top .4s,width .4s,height .4s,transform .4s}
+.lit.back{transition:left .5s cubic-bezier(.3,1.5,.5,1),top .5s cubic-bezier(.3,1.5,.5,1),transform .5s}
+.lit.placed{z-index:2;cursor:default;pointer-events:none;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}
+.lit.inbox{pointer-events:none;z-index:4}
+.lit.thrown{animation:thrown .9s ease-out}
+@keyframes thrown{from{transform:translate(420%,-500%) rotate(720deg) scale(.3)}}
+.lit:focus-visible{outline:3px solid #fff}
+.dim{position:absolute;inset:0;z-index:6;background:#0b1530;opacity:.3;pointer-events:none;transition:opacity 1.4s}
+.lab.on .dim{opacity:0}
+.scr{opacity:0;transition:opacity 1s .3s}.lab.on .scr{opacity:1}
+.lab.on .cone{animation:cone .28s ease-in-out infinite alternate;transform-origin:center;transform-box:fill-box}
+@keyframes cone{to{transform:scale(1.13)}}
+.lab.on .cled{fill:#ff3b3b}.lab.on .pwr{fill:#39c0f0}
+.pout{transform:scaleY(0);transform-origin:top;transform-box:fill-box;transition:transform 2s 1s}.lab.on .pout{transform:scaleY(1)}
+.steam{animation:steam 1.6s ease-in-out infinite}@keyframes steam{50%{transform:translateY(-3px);opacity:.3}}
+.pwrbtn{position:absolute;z-index:8;border-radius:50%;border:3px solid #fff;background:rgba(57,192,240,.55);animation:glow 1s infinite;padding:0}
+.pwrbtn::after{content:"";position:absolute;inset:-16px;border-radius:50%}
+.gzap{position:absolute;z-index:7;width:13%;right:3%;top:3%;animation:peek2 2.8s forwards;pointer-events:none}
+@keyframes peek2{0%{transform:translateY(-140%)}15%,80%{transform:translateY(0) rotate(-8deg)}100%{transform:translateY(-140%)}}
+.labcard{grid-column:1/-1;display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:16px;align-items:center;background:#e6fbff}
+.labcard .art{width:150px;height:110px;display:grid;place-items:center;background:#d6dee7;border:3px solid var(--ink);border-radius:16px;padding:8px}
+.labcard .art svg{width:100%;height:100%}
+@media(max-width:520px){.labcard{grid-template-columns:80px minmax(0,1fr)}.labcard .btn{grid-column:1/-1}.labcard .art{width:80px;height:70px}}
+</style>
+<style>
+:root{--in:#1f5fe0;--out:#ff7a1a}
+.labgrid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:14px;align-items:start}
+.labgrid .labwrap{max-width:none;margin:0}
+.lab.on .sbar{animation:scan 1.2s ease-in-out infinite alternate}@keyframes scan{to{transform:translateX(96px)}}
+.tag{position:absolute;z-index:7;transform:translate(-50%,-100%);background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:8px;padding:0 7px;font-size:12px;font-weight:800;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .3s}
+.tag::before{content:"";position:absolute;left:50%;bottom:-6px;width:8px;height:8px;background:inherit;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateX(-50%) rotate(45deg)}
+.lab.tags .tag.got,.tag.flash{opacity:1}
+.tag.in{background:var(--in);color:#fff}.tag.out{background:var(--out);color:#fff}.tag.cpu{background:var(--ink);color:#fff}
+.clip{position:relative;background:#fff;border:4px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 var(--ink);padding:28px 12px 12px}
+.clip::before{content:"";position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:100px;height:26px;border-radius:10px;background:#c3c9d0;border:3px solid var(--ink)}
+.clip h3{font-size:19px}.clip .sub{font-size:12px;opacity:.7;margin:0 0 8px}
+.meter{height:12px;border-radius:7px;border:2px solid var(--ink);background:#eef2f7;overflow:hidden;margin-bottom:10px}.meter i{display:block;height:100%;width:0;background:var(--pop);transition:width .5s}
+.rows{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.rows li{display:grid;grid-template-columns:36px minmax(0,1fr) 20px;gap:8px;align-items:center;padding:4px 6px;border-radius:10px;border-bottom:1px dashed #d9e0ea}
+.rows li .ic{height:30px;display:grid;place-items:center}.rows li .ic svg{max-width:36px;max-height:30px;filter:brightness(0);opacity:.25;transition:filter .4s,opacity .4s}
+.rows li.placed .ic svg{filter:none;opacity:1}
+.rows li .nm{font-family:Comfortaa;font-weight:700;letter-spacing:2px;font-size:13px;color:#9aa3b2}
+.rows li.named .nm{letter-spacing:0;color:var(--ink);font-size:14px}
+.rows li .ck{width:20px;height:20px;border-radius:6px;border:2px solid #c9d1dc}
+.rows li.named{background:#eafbf1}.rows li.named .ck{background:var(--teal);border-color:var(--ink)}
+.iochip{font-style:normal;font-size:10px;font-weight:800;border-radius:999px;padding:1px 7px;margin-left:5px;vertical-align:middle;color:#fff;letter-spacing:0;font-family:Manrope,sans-serif;white-space:nowrap}
+.iochip.in{background:var(--in)}.iochip.out{background:var(--out)}.iochip.cpu{background:var(--ink)}.iochip.sto{background:#0c7a52}
+.iosum{display:flex;gap:6px;margin-top:8px}.iosum .iochip{font-size:12px;padding:3px 10px;margin:0}
+.junkrow{margin-top:8px;display:flex;justify-content:space-between;font-weight:800;font-size:13px;background:#fff6cc;border:2px solid var(--ink);border-radius:10px;padding:6px 10px}
+.cliptools{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.cliptools .btn{font-size:13px;min-height:40px;padding:4px 10px}.cliptools .btn.on{background:var(--teal);color:#fff}
+@media(max-width:900px){.labgrid{grid-template-columns:1fr}}
+/* naming card */
+.modal .panel.wide{max-width:660px}
+.nmhd{display:grid;grid-template-columns:100px minmax(0,1fr);gap:14px;align-items:center;text-align:start;width:100%}
+.nmhd .art{background:#d6dee7;border:3px solid var(--ink);border-radius:14px;height:90px;display:grid;place-items:center;padding:6px}.nmhd .art svg{max-width:100%;max-height:76px}
+.nmhd h2{font-size:clamp(20px,3.6vw,26px)}.nmhd p{margin:4px 0 0;font-size:15px}
+.word{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;align-items:center}
+.word .art2{font-family:Comfortaa;font-weight:700;font-size:22px;margin-right:6px;color:#5b6475}
+.ls{width:38px;height:46px;border-radius:10px;border:3px solid var(--ink);display:grid;place-items:center;font-family:Comfortaa;font-weight:700;font-size:22px;background:#f3f6fb}
+.ls.f{background:#fff6cc}.ls.g{background:#9ff0c0}.ls.x{background:#ffd5db}.ls.gap{border:0;background:none;width:12px}
+#nf{display:flex;gap:8px;width:100%}
+#ni{flex:1;min-width:0;font:inherit;font-size:22px;font-weight:800;padding:8px 14px;border:3px solid var(--ink);border-radius:14px;min-height:54px;text-transform:uppercase;letter-spacing:2px}
+#ni.bad{animation:shake .4s}
+.gkb{display:grid;gap:5px;width:100%}.gkb .kr{gap:4px}
+.gk{flex:0 1 42px;height:42px;border:2px solid var(--ink);border-radius:9px;background:#fff;font-weight:800;font-size:17px;box-shadow:0 3px 0 var(--ink);padding:0}
+.gk:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}.gk.w{flex-basis:110px;font-size:14px}
+.nmsg{min-height:24px;font-weight:800;margin:0}.nmsg.no{color:#c0263b}.nmsg.ok{color:#0c7a52}
+.ioq{border-top:3px dashed var(--ink);padding-top:12px;width:100%}
+.ioh{font-family:Comfortaa;font-weight:700;font-size:20px;margin:0 0 10px}
+.iob{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.io{border:3px solid var(--ink);border-radius:16px;padding:10px 12px;min-height:84px;display:grid;justify-items:center;align-content:center;gap:2px;background:var(--soft);font-size:13px;box-shadow:0 4px 0 var(--ink)}
+.io b{font-family:Comfortaa;font-size:20px}.io svg{width:52px;height:30px}
+.io.in{background:var(--in);color:#fff}.io.out{background:var(--out);color:#fff}
+.io.ok{outline:4px solid var(--teal);outline-offset:3px;animation:pop .3s}.io.bad{opacity:.35;animation:shake .4s}
+@media(max-width:520px){.nmhd{grid-template-columns:70px minmax(0,1fr)}.nmhd .art{height:62px}.ls{width:27px;height:36px;font-size:17px;border-width:2px}.gk{height:38px;font-size:15px}}
+/* results */
+.lres .hero2{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:16px;align-items:center}
+.kpis{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.kpi{background:var(--soft);border:3px solid var(--ink);border-radius:16px;padding:6px 14px;font-size:14px}.kpi b{display:block;font-family:Comfortaa;font-size:26px}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr) 40px minmax(0,1fr);gap:8px;align-items:stretch}
+.flow .col{background:#fff;border:4px solid var(--ink);border-radius:18px;padding:12px;display:grid;gap:8px;align-content:start}
+.flow .col.in{border-top:14px solid var(--in)}.flow .col.cpu{border-top:14px solid var(--ink)}.flow .col.out{border-top:14px solid var(--out)}
+.flow h3{font-size:18px}.flow .col>p{margin:0;font-size:13px}
+.dc{background:var(--soft);border-radius:12px;padding:6px;display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;align-items:center}
+.dc .ic{height:42px;display:grid;place-items:center;background:#fff;border-radius:10px;padding:3px}.dc .ic svg{max-width:42px;max-height:36px}
+.dc b{font-size:14px;display:block}.dc span{font-size:12px}
+.arr{display:grid;place-items:center}.arr svg{width:38px;height:38px}
+@media(max-width:860px){.flow{grid-template-columns:1fr}.arr{transform:rotate(90deg);height:34px}.lres .hero2{grid-template-columns:80px minmax(0,1fr)}}
+</style>
+<canvas id="cf"></canvas>
+<div id="modal"></div>
+
+<script>
+{
+const KEY='bytequest_v1';
+const K='#1d1b3a';
+const app=document.getElementById('app');
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- save ---------- */
+const fresh=()=>({v:1,name:'',score:0,lv:[null,null,null,null,null],hat:'none',won:false,sound:true,seen:false,badges:[],lab:null});
+let S=fresh();
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.v===1)S=Object.assign(fresh(),d)}catch(e){}
+const clean=v=>String(v||'').replace(/[<>&"'`]/g,'').slice(0,24);
+S.name=clean(S.name);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const keysN=()=>S.lv.filter(Boolean).length;
+const starsN=()=>S.lv.reduce((a,l)=>a+(l?l.stars:0),0);
+
+/* ---------- sound ---------- */
+let AC=null;
+const ac=()=>{try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){AC=null}return AC};
+function tone(f,d=.12,type='square',when=0,vol=.07){if(!S.sound)return;const a=ac();if(!a)return;try{const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;const t=a.currentTime+when;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.03)}catch(e){}}
+const SONG=[[523,.3],[659,.3],[784,.3],[1047,.45],[784,.3],[880,.3],[1047,.6],[988,.3],[880,.3],[784,.6]];
+const SONG_LEN=SONG.reduce((a,n)=>a+n[1],0);
+const sfx={
+ ok(){tone(660,.1);tone(990,.16,'square',.09)},
+ no(){tone(300,.16,'sawtooth',0,.04);tone(220,.22,'sawtooth',.13,.04)},
+ click(){tone(540,.05,'triangle',0,.06)},
+ snap(){tone(1400,.05,'square',0,.05);tone(700,.08,'triangle',.04,.05)},
+ win(){[523,659,784,1047,1319].forEach((f,i)=>tone(f,.22,'square',i*.12))},
+ zap(){for(let i=0;i<6;i++)tone(1200-i*150,.06,'sawtooth',i*.04,.05)},
+ song(){let t=0;SONG.forEach(([f,d])=>{tone(f,d*.9,'triangle',t,.09);tone(f/2,d*.9,'square',t,.025);t+=d})}
+};
+
+/* ---------- art ---------- */
+const svg=(inner,vb='0 0 64 64')=>`<svg viewBox="${vb}" fill="none" stroke="${K}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${inner}</svg>`;
+const keyRow=(y,n,x0,w)=>Array.from({length:n},(_,i)=>`<rect x="${x0+i*(w+2)}" y="${y}" width="${w}" height="5" rx="1" fill="#39c0f0" stroke-width="1.4"/>`).join('');
+const ICONS={
+ keyboard:`<rect x="3" y="19" width="58" height="28" rx="5" fill="#fff"/>${keyRow(23,7,7,5.6)}${keyRow(30,7,9,5.6)}<rect x="17" y="38" width="30" height="5" rx="1" fill="#ffd23f" stroke-width="1.4"/>`,
+ mouse:`<rect x="18" y="8" width="28" height="48" rx="14" fill="#fff"/><path d="M32 8v16M18 24h28"/><rect x="29" y="13" width="6" height="8" rx="3" fill="#ff5d73"/>`,
+ monitor:`<rect x="5" y="8" width="54" height="34" rx="4" fill="#9be7ff"/><path d="M12 15l8 0M12 20h14" stroke="#fff"/><path d="M26 42l-3 10h18l-3-10"/><path d="M17 54h30"/>`,
+ webcam:`<circle cx="32" cy="26" r="17" fill="#fff"/><circle cx="32" cy="26" r="9" fill="${K}"/><circle cx="35" cy="23" r="3" fill="#39c0f0" stroke="none"/><path d="M32 43v8M20 55h24"/><circle cx="45" cy="14" r="2.5" fill="#ff5d73"/>`,
+ photo:`<rect x="5" y="18" width="54" height="36" rx="6" fill="#ffd23f"/><path d="M21 18l4-7h14l4 7" fill="#fff"/><circle cx="32" cy="36" r="12" fill="#fff"/><circle cx="32" cy="36" r="6.5" fill="${K}"/><circle cx="50" cy="26" r="2.5" fill="#ff5d73"/>`,
+ mic:`<rect x="23" y="5" width="18" height="31" rx="9" fill="#ff5d73"/><path d="M23 16h7M23 22h7M23 28h7" stroke="#fff"/><path d="M15 28a17 17 0 0 0 34 0"/><path d="M32 45v9M21 57h22"/>`,
+ speakers:`<rect x="5" y="13" width="21" height="40" rx="4" fill="#fff"/><rect x="38" y="13" width="21" height="40" rx="4" fill="#fff"/><circle cx="15.5" cy="39" r="7.5" fill="#39c0f0"/><circle cx="48.5" cy="39" r="7.5" fill="#39c0f0"/><circle cx="15.5" cy="22" r="3.5" fill="${K}"/><circle cx="48.5" cy="22" r="3.5" fill="${K}"/>`,
+ printer:`<rect x="16" y="7" width="32" height="16" fill="#fff"/><rect x="5" y="21" width="54" height="23" rx="5" fill="#c9b8ff"/><rect x="16" y="37" width="32" height="20" fill="#fff"/><path d="M22 44h20M22 50h14"/><circle cx="51" cy="28" r="2" fill="#ff5d73"/>`,
+ desktop:`<rect x="3" y="9" width="42" height="30" rx="3" fill="#9be7ff"/><path d="M20 39l-2 8h12l-2-8M13 49h22"/><rect x="48" y="11" width="13" height="40" rx="2" fill="#fff"/><circle cx="54.5" cy="18" r="2" fill="#ff5d73"/><path d="M51 25h7M51 29h7"/>`,
+ laptop:`<rect x="11" y="10" width="42" height="30" rx="3" fill="#fff"/><rect x="15" y="15" width="34" height="22" rx="1" fill="#9be7ff"/><circle cx="32" cy="12.5" r="1.2" fill="${K}"/><path d="M4 46h56l-4 7H8z" fill="#ddd"/><path d="M11 40h42l7 6H4z" fill="#fff"/><path d="M27 49.5h10"/>`,
+ tablet:`<rect x="11" y="5" width="42" height="54" rx="6" fill="#fff"/><rect x="16" y="11" width="32" height="40" rx="2" fill="#9be7ff"/><circle cx="32" cy="55" r="1.8" fill="${K}"/><circle cx="32" cy="8" r="1" fill="${K}"/>`,
+ phone:`<rect x="19" y="3" width="26" height="58" rx="6" fill="#fff"/><rect x="22" y="10" width="20" height="42" rx="2" fill="#9be7ff"/><path d="M29 6.5h6"/><circle cx="32" cy="56" r="1.8" fill="${K}"/>`,
+ watch:`<path d="M25 3h14l2 15H23zM23 46h18l-2 15H25z" fill="#ff5d73"/><rect x="17" y="16" width="30" height="32" rx="9" fill="#fff"/><rect x="21" y="20" width="22" height="24" rx="6" fill="#9be7ff"/><path d="M32 26v7l4 3"/>`,
+ band:`<ellipse cx="32" cy="34" rx="25" ry="16" stroke="#2ec4b6" stroke-width="8"/><ellipse cx="32" cy="34" rx="29" ry="20" stroke-width="2"/><ellipse cx="32" cy="34" rx="21" ry="12" stroke-width="2"/><rect x="22" y="12" width="20" height="11" rx="4" fill="#9be7ff"/>`,
+ glasses:`<circle cx="17" cy="35" r="12" fill="#9be7ff"/><circle cx="47" cy="35" r="12" fill="#9be7ff"/><path d="M29 33q3-4 6 0M5 33L2 24M59 33l3-9"/><circle cx="52" cy="27" r="2" fill="#ff5d73"/>`,
+ flash:`<rect x="22" y="3" width="20" height="16" fill="#ddd"/><rect x="26" y="8" width="4" height="4" fill="${K}" stroke="none"/><rect x="34" y="8" width="4" height="4" fill="${K}" stroke="none"/><rect x="18" y="19" width="28" height="42" rx="6" fill="#ff9f1c"/><circle cx="32" cy="46" r="4" fill="#fff"/>`,
+ card:`<path d="M15 5h25l10 10v44H15z" fill="#2ec4b6"/><path d="M21 5v9M27 5v9M33 5v9" stroke="#fff"/><rect x="21" y="30" width="23" height="15" rx="2" fill="#fff"/><path d="M25 38h15"/>`,
+ disk:`<rect x="9" y="9" width="46" height="46" rx="8" fill="#6c63ff"/><circle cx="32" cy="32" r="13" fill="#fff"/><circle cx="32" cy="32" r="3.5" fill="${K}"/><path d="M32 32l9-7"/><circle cx="47" cy="47" r="2.5" fill="#7cf29c"/>`,
+ cloud:`<path d="M17 47a10 10 0 0 1-1-20 15 15 0 0 1 29-4 11 11 0 0 1 3 24z" fill="#fff"/><path d="M32 42V29M26 34l6-6 6 6"/>`,
+ bin:`<path d="M14 18h36l-4 40H18z" fill="#9be7ff"/><path d="M10 18h44M26 18v-6h12v6M26 26v24M38 26v24"/>`,
+ apple:`<path d="M32 18c-6-5-22-4-22 14 0 14 10 26 22 22 12 4 22-8 22-22 0-18-16-19-22-14z" fill="#ff5d73"/><path d="M32 18c0-6 2-10 6-12"/><path d="M34 12c6-4 12-2 14 2-6 4-11 2-14-2z" fill="#2ec4b6"/><path d="M18 30q0-6 6-8" stroke="#fff" stroke-width="3"/>`,
+ text:`<rect x="12" y="6" width="40" height="52" rx="4" fill="#fff"/><path d="M19 17h26M19 24h26M19 31h20M19 38h26M19 45h14"/>`,
+ image:`<rect x="6" y="10" width="52" height="44" rx="5" fill="#9be7ff"/><circle cx="20" cy="23" r="5" fill="#ffd23f"/><path d="M6 46l15-14 11 10 9-8 17 14v1a5 5 0 0 1-5 5H11a5 5 0 0 1-5-5z" fill="#2ec4b6"/>`,
+ sound:`<path d="M8 24h10l14-12v40L18 40H8z" fill="#ffd23f"/><path d="M40 22q6 10 0 20M47 16q11 16 0 32"/>`,
+ flame:`<path d="M32 4c4 12 17 17 17 33a17 17 0 0 1-34 0c0-9 4-13 9-17 0 6 2 9 5 10-2-10 0-18 3-26z" fill="#ff9f1c"/><path d="M32 31c3 5 8 8 8 14a8 8 0 0 1-16 0c0-6 5-8 8-14z" fill="#ffd23f"/>`,
+ chip:`<rect x="12" y="12" width="40" height="40" rx="6" fill="#ffd23f"/><rect x="22" y="22" width="20" height="20" rx="3" fill="#fff"/><path d="M20 6v6M32 6v6M44 6v6M20 52v6M32 52v6M44 52v6M6 20h6M6 32h6M6 44h6M52 20h6M52 32h6M52 44h6"/>`,
+ trophy:`<path d="M20 8h24v14a12 12 0 0 1-24 0z" fill="#ffd23f"/><path d="M20 12H10q0 12 12 14M44 12h10q0 12-12 14M32 34v10M24 44h16l2 8H22z"/><rect x="18" y="52" width="28" height="7" rx="2" fill="#ff5d73"/>`,
+ star:`<path d="M32 4l8.5 17.5 19 2.5-14 13.5 3.5 19L32 47.5 15 56.5l3.5-19L4.5 24l19-2.5z" fill="#ffd23f"/>`,
+ star0:`<path d="M32 4l8.5 17.5 19 2.5-14 13.5 3.5 19L32 47.5 15 56.5l3.5-19L4.5 24l19-2.5z" fill="#ffffff55" stroke="#ffffffaa"/>`,
+ key:`<circle cx="20" cy="32" r="13" fill="#ffd23f"/><circle cx="20" cy="32" r="5" fill="#fff"/><path d="M33 32h26v9M51 32v7" stroke-width="5" stroke="#ffd23f"/><path d="M33 29.5h28M33 34.5h16"/>`,
+ key0:`<circle cx="20" cy="32" r="13" stroke="#ffffff66" stroke-width="3" stroke-dasharray="4 4"/><path d="M33 32h26v9" stroke="#ffffff66" stroke-width="3" stroke-dasharray="4 4"/>`
+};
+const ic=n=>svg(ICONS[n]||'');
+const FCOL={jpg:'#39c0f0',png:'#2ec4b6',gif:'#9bdc3f',mp4:'#6c63ff',mp3:'#ff9f1c',wav:'#ff5d73',odt:'#1d8cf0'};
+const fileIco=ext=>svg(`<path d="M12 4h28l12 12v44H12z" fill="#fff"/><path d="M40 4v12h12"/><rect x="6" y="32" width="40" height="16" rx="4" fill="${FCOL[ext]||'#999'}"/><text x="26" y="44" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="11" fill="#fff" stroke="none">${ext.toUpperCase()}</text>`);
+
+const HATS=[
+ {id:'none',n:'Χωρίς καπέλο',lv:-1,s:''},
+ {id:'cap',n:'Καπελάκι',lv:0,s:`<path d="M24 34Q60-4 96 34Z" fill="#ff5d73" stroke="${K}" stroke-width="4"/><path d="M92 33l26 3" stroke="${K}" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="13" r="4" fill="#ffd23f" stroke="${K}" stroke-width="3"/>`},
+ {id:'phones',n:'Ακουστικά',lv:1,s:`<path d="M12 64Q12 12 60 12Q108 12 108 64" stroke="${K}" stroke-width="8" fill="none"/><rect x="2" y="52" width="16" height="28" rx="7" fill="#2ec4b6" stroke="${K}" stroke-width="4"/><rect x="102" y="52" width="16" height="28" rx="7" fill="#2ec4b6" stroke="${K}" stroke-width="4"/>`},
+ {id:'crown',n:'Κορώνα',lv:2,s:`<path d="M32 36V10l14 13 14-19 14 19 14-13v26Z" fill="#ffd23f" stroke="${K}" stroke-width="4" stroke-linejoin="round"/><circle cx="60" cy="26" r="5" fill="#ff5d73" stroke="${K}" stroke-width="3"/>`},
+ {id:'wizard',n:'Καπέλο μάγου',lv:3,s:`<path d="M22 36L66-18 96 36Z" fill="#6c63ff" stroke="${K}" stroke-width="4" stroke-linejoin="round"/><path d="M58 8l3 6 6 1-5 4 1 6-5-3-6 3 1-6-4-4 6-1z" fill="#ffd23f"/><path d="M14 36h92" stroke="${K}" stroke-width="7" stroke-linecap="round"/>`},
+ {id:'party',n:'Καπέλο πάρτι',lv:4,s:`<path d="M40 34L60-6 80 34Z" fill="#2ec4b6" stroke="${K}" stroke-width="4" stroke-linejoin="round"/><path d="M48 18l22 8M53 6l13 6" stroke="#fff" stroke-width="4"/><circle cx="60" cy="-9" r="7" fill="#ff5d73" stroke="${K}" stroke-width="3"/>`}
+];
+function byte(m='happy',hat=S.hat){
+ const eyes={happy:`<circle cx="46" cy="60" r="7" fill="#5ff0ff"/><circle cx="74" cy="60" r="7" fill="#5ff0ff"/><circle cx="48" cy="58" r="2" fill="#fff"/><circle cx="76" cy="58" r="2" fill="#fff"/>`,
+  oops:`<path d="M40 54l10 6-10 6M80 54l-10 6 10 6" stroke="#5ff0ff" stroke-width="4" stroke-linecap="round" fill="none"/>`,
+  cheer:`<path d="M38 63q8-12 16 0M66 63q8-12 16 0" stroke="#5ff0ff" stroke-width="5" stroke-linecap="round" fill="none"/>`};
+ const mouth={happy:`<path d="M50 73q10 7 20 0" stroke="#5ff0ff" stroke-width="4" stroke-linecap="round" fill="none"/>`,
+  oops:`<ellipse cx="60" cy="75" rx="5" ry="4" fill="#5ff0ff"/>`,
+  cheer:`<path d="M47 71h26q-2 11-13 11t-13-11z" fill="#5ff0ff"/>`};
+ const arms=m==='cheer'?`<path d="M34 112L14 90M86 112l20-22" stroke="${K}" stroke-width="6" stroke-linecap="round"/><circle cx="12" cy="88" r="7" fill="#ffd23f" stroke="${K}" stroke-width="4"/><circle cx="108" cy="88" r="7" fill="#ffd23f" stroke="${K}" stroke-width="4"/>`
+  :`<path d="M34 110l-16 14M86 110l16 14" stroke="${K}" stroke-width="6" stroke-linecap="round"/><circle cx="16" cy="126" r="7" fill="#ffd23f" stroke="${K}" stroke-width="4"/><circle cx="104" cy="126" r="7" fill="#ffd23f" stroke="${K}" stroke-width="4"/>`;
+ const h=(HATS.find(x=>x.id===hat)||HATS[0]).s;
+ return `<svg viewBox="0 -22 120 170" aria-label="BYTE"><path d="M60 28V12" stroke="${K}" stroke-width="5"/><circle cx="60" cy="9" r="7" fill="#ff5d73" stroke="${K}" stroke-width="4"><animate attributeName="fill" values="#ff5d73;#ffd23f;#ff5d73" dur="1.4s" repeatCount="indefinite"/></circle>
+ ${arms}<rect x="34" y="98" width="52" height="36" rx="12" fill="#ffd23f" stroke="${K}" stroke-width="4"/><circle cx="60" cy="114" r="7" fill="#fff" stroke="${K}" stroke-width="3"/><path d="M44 134v10M76 134v10" stroke="${K}" stroke-width="6" stroke-linecap="round"/>
+ <rect x="14" y="28" width="92" height="72" rx="24" fill="#e8f6ff" stroke="${K}" stroke-width="4"/><rect x="26" y="40" width="68" height="48" rx="14" fill="${K}"/>${eyes[m]||eyes.happy}${mouth[m]||mouth.happy}<circle cx="22" cy="80" r="4" fill="#ffb3c0"/><circle cx="98" cy="80" r="4" fill="#ffb3c0"/>${h}</svg>`;
+}
+const GLITCH=`<svg viewBox="0 0 120 120" aria-label="Glitch"><path d="M20 30l14-14 10 8 16-16 14 12 14-8 12 18-6 12 12 14-10 12 8 16-16 10-6 14-16-8-14 10-12-12-16 4-2-16-12-10 10-12-10-14z" fill="#b5179e" stroke="${K}" stroke-width="4" stroke-linejoin="round"/><rect x="30" y="38" width="22" height="16" fill="#ffd23f" stroke="${K}" stroke-width="3"/><rect x="66" y="40" width="24" height="12" fill="#ffd23f" stroke="${K}" stroke-width="3"/><rect x="38" y="43" width="7" height="7" fill="${K}"/><rect x="76" y="43" width="7" height="7" fill="${K}"/><path d="M28 34l26 4M64 38l28-6" stroke="${K}" stroke-width="4"/><path d="M36 78l8-8 8 8 8-8 8 8 8-8 8 8" stroke="#fff" stroke-width="4" fill="none"/><rect x="4" y="60" width="16" height="6" fill="#39c0f0"/><rect x="98" y="26" width="14" height="5" fill="#2ec4b6"/><rect x="92" y="90" width="18" height="5" fill="#ff5d73"/></svg>`;
+const CHEST=`<svg viewBox="0 0 120 90"><g class="gold"><circle cx="45" cy="38" r="8" fill="#ffd23f" stroke="${K}" stroke-width="3"/><circle cx="62" cy="32" r="8" fill="#ffd23f" stroke="${K}" stroke-width="3"/><circle cx="78" cy="38" r="8" fill="#ffd23f" stroke="${K}" stroke-width="3"/></g><rect x="20" y="44" width="80" height="40" rx="6" fill="#b5651d" stroke="${K}" stroke-width="4"/><g class="lid"><path d="M20 44v-14q40-26 80 0v14z" fill="#d2853a" stroke="${K}" stroke-width="4"/></g><rect x="52" y="44" width="16" height="16" rx="3" fill="#ffd23f" stroke="${K}" stroke-width="3"/></svg>`;
+
+/* ---------- HUD ---------- */
+function hud(){
+ $('#hscore').textContent=S.score+' πόντοι';
+ $('#hkeys').innerHTML=S.lv.map(l=>svg(ICONS[l?'key':'key0'])).join('');
+ $('#pbar').style.width=((keysN()+(S.won?1:0))/6*100)+'%';
+ $('#snd').textContent='♪ '+(S.sound?'Ναι':'Όχι');$('#snd').setAttribute('aria-label','Ήχος '+(S.sound?'ενεργός':'κλειστός'));
+}
+function addScore(p){S.score+=p;save();hud();const s=document.createElement('span');s.className='plus';s.textContent='+'+p;$('#hscore').appendChild(s);setTimeout(()=>s.remove(),1000)}
+$('#snd').onclick=()=>{S.sound=!S.sound;save();hud();sfx.click()};
+let leave=null;
+$('#home').onclick=()=>{sfx.click();if(leave){ask('Θέλεις να γυρίσεις στον χάρτη; Αυτή η πίστα θα ξεκινήσει από την αρχή την επόμενη φορά.','Ναι, στον χάρτη',()=>{leave();hub()})}else if(S.name||S.seen)hub();else title()};
+
+/* ---------- modal & confetti ---------- */
+function modal(html){const m=$('#modal');m.innerHTML=`<div class="modal"><div class="panel">${html}</div></div>`;return m.firstChild}
+function closeModal(){$('#modal').innerHTML=''}
+function ask(text,yes,fn){const m=modal(`<div style="width:110px">${byte('oops')}</div><p class="q">${text}</p><div class="row" style="justify-content:center"><button class="btn red" id="my">${yes}</button><button class="btn alt" id="mn">Όχι</button></div>`);$('#my',m).onclick=()=>{closeModal();fn()};$('#mn',m).onclick=closeModal}
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function confetti(n=160){if(reduce)return;const c=$('#cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#ffd23f','#ff5d73','#39c0f0','#2ec4b6','#6c63ff','#fff'];
+ const P=Array.from({length:n},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,vx:Math.random()*4-2,vy:2+Math.random()*4,r:Math.random()*6.28,s:6+Math.random()*8,c:pick(cols)}));let f=0;
+ (function loop(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++f<200)requestAnimationFrame(loop);else x.clearRect(0,0,c.width,c.height)})()}
+
+/* ---------- fun helpers ---------- */
+let lastXY=[innerWidth/2,innerHeight/2],streak=0;
+document.addEventListener('pointerdown',e=>{lastXY=[e.clientX,e.clientY]},true);
+function burst(x=lastXY[0],y=lastXY[1],n=10){if(reduce)return;for(let i=0;i<n;i++){const s=document.createElement('span');s.className='spark';const a=Math.random()*6.28,d=60+Math.random()*80;s.style.left=(x-11)+'px';s.style.top=(y-11)+'px';s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+'px');s.innerHTML=svg(ICONS.star);document.body.appendChild(s);setTimeout(()=>s.remove(),750)}}
+function banner(t){const b=document.createElement('div');b.className='banner';b.textContent=t;document.body.appendChild(b);setTimeout(()=>b.remove(),1150)}
+function shake(el=app){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+function blip(){for(let i=0;i<3;i++)tone(520+Math.random()*420,.04,'square',i*.07,.025)}
+function comboUI(){const c=$('#combo');if(!c)return;c.classList.toggle('on',streak>=2);c.innerHTML=ic('flame')+'×'+streak;if(streak>=2){c.classList.remove('on');void c.offsetWidth;c.classList.add('on')}}
+// returns bonus points for the current streak
+function streakUp(){streak++;comboUI();const B={3:'ΣΕΡΙ ×3!',5:'ΑΣΤΑΜΑΤΗΤΟΣ!',8:'ΦΩΤΙΑ!',10:'ΘΡΥΛΟΣ!',15:'ΥΠΕΡ-BYTE!'};if(B[streak]){banner(B[streak]);tone(1319,.12,'square',.25,.05);tone(1568,.18,'square',.37,.05)}if(streak===5)award('s5');if(streak===10)award('s10');return streak>=3?Math.min(streak,8):0}
+function streakEnd(){streak=0;comboUI()}
+function countdown(){if(reduce)return;const c=document.createElement('div');c.className='cd';document.body.appendChild(c);const seq=['3','2','1','ΠΑΜΕ!'];let k=0;const step=()=>{if(k<seq.length){c.innerHTML=`<b>${seq[k]}</b>`;tone(k<3?440:880,.15,'square',0,.06);k++;setTimeout(step,650)}else c.remove()};step()}
+const TAUNTS=['Χε-χε! Δεν θα βρεις ποτέ το κλειδί!','Μπέρδεψα κι άλλα καλώδια! Μουαχαχα!','Έκρυψα τις συσκευές σου! Χε-χε!','Πάτα με, αν τολμάς!','Μπζζζτ! Εδώ είμαι!'];
+function peek(){const p=document.createElement('button');p.className='peek';p.setAttribute('aria-label','Glitch κρυφοκοιτάζει');p.innerHTML=`<span>${pick(TAUNTS)}</span>${GLITCH}`;document.body.appendChild(p);tone(180,.25,'sawtooth',0,.03);
+ p.onclick=()=>{if(p.dataset.h)return;p.dataset.h=1;p.classList.add('hit');$('span',p).textContent='Άουτς! Τα pixel μου! +5';sfx.zap();burst();addScore(5);award('poke')};setTimeout(()=>p.remove(),3500)}
+const BADGES=[
+ {id:'key1',n:'Πρώτο κλειδί',d:'Κέρδισε το πρώτο σου κλειδί',i:'key'},
+ {id:'s5',n:'Σερί 5',d:'5 σωστές απαντήσεις στη σειρά',i:'flame'},
+ {id:'s10',n:'Θρύλος',d:'10 σωστές απαντήσεις στη σειρά',i:'flame'},
+ {id:'star3',n:'Τέλεια πίστα',d:'3 αστέρια σε μια πίστα',i:'star'},
+ {id:'rain',n:'Γρήγορα χέρια',d:'Πιάσε 10 συσκευές στη Βροχή',i:'photo'},
+ {id:'poke',n:'Τσίμπημα!',d:'Πάτα τον Glitch όταν κρυφοκοιτάζει',i:'glitch'},
+ {id:'chip',n:'Κυνηγός τσιπ',d:'Βρες το χρυσό τσιπάκι στον χάρτη',i:'chip'},
+ {id:'all15',n:'Αστέρι των bytes',d:'Μάζεψε και τα 15 αστέρια',i:'star'},
+ {id:'win',n:'Ήρωας',d:'Νίκησε τον Glitch',i:'trophy'},
+ {id:'lab',n:'Τεχνικός εργαστηρίου',d:'Τακτοποίησε το εργαστήριο',i:'desktop'}];
+const bicon=b=>b.i==='glitch'?GLITCH:ic(b.i);
+function award(id){if(!Array.isArray(S.badges))S.badges=[];if(S.badges.includes(id))return;S.badges.push(id);save();const b=BADGES.find(x=>x.id===id);if(!b)return;
+ setTimeout(()=>{const t=document.createElement('div');t.className='toast';t.style.bottom=(20+$$('.toast').length*72)+'px';t.innerHTML=`${bicon(b)}<div>Νέο τρόπαιο!<br><span style="color:var(--sun)">${b.n}</span></div>`;document.body.appendChild(t);tone(1047,.1,'square',0,.05);tone(1319,.18,'square',.1,.05);setTimeout(()=>t.remove(),3500)},500)}
+function trophies(){sfx.click();const n=(S.badges||[]).length;const m=modal(`<div style="width:80px">${ic('trophy')}</div><h2>Τα τρόπαιά μου</h2><p>Έχεις <b>${n}</b> από <b>${BADGES.length}</b>!</p><div class="badges">${BADGES.map(b=>`<div class="bdg ${(S.badges||[]).includes(b.id)?'':'off'}">${bicon(b)}<div><b>${b.n}</b>${b.d}</div></div>`).join('')}</div><button class="btn" id="ok">Τέλεια!</button>`);$('#ok',m).onclick=closeModal}
+
+// arcade bonus: catch only the right things
+const rain=cfg=>(el,ctx)=>{let caught=0,tl=20,timers=[],on=false;
+ el.innerHTML=`<p class="q">${cfg.q}</p><div class="rainhud"><span>Έπιασες: <b class="rc">0</b></span><span><b class="rt">20</b> δ.</span></div><div class="tbar"><i></i></div><div class="rain"><button class="btn" id="rgo">Ξεκίνα τη βροχή! ▶</button></div><p class="tip">Μπόνους γύρος: κάθε σωστή συσκευή δίνει +3 πόντους. Τα λάθη δεν μετράνε!</p><div class="after"></div>`;
+ const box=$('.rain',el);
+ const stop=()=>{on=false;timers.forEach(t=>{clearInterval(t);clearTimeout(t)});timers=[]};
+ const spawn=()=>{if(!on)return;const good=Math.random()<.55,icn=pick(good?cfg.t:cfg.d),b=document.createElement('button');b.className='drop';b.setAttribute('aria-label',good?'σωστό':'λάθος');
+  b.style.left=(3+Math.random()*80)+'%';b.style.setProperty('--t',(3+Math.random()*1.8)+'s');b.style.setProperty('--r',(Math.random()*70-35)+'deg');b.style.setProperty('--h',(box.clientHeight+100)+'px');
+  b.innerHTML=icn.startsWith('.')?fileIco(icn.slice(1)):ic(icn);box.appendChild(b);
+  b.addEventListener('pointerdown',e=>{e.preventDefault();if(b.dataset.x||!on)return;b.dataset.x=1;
+   if(good){caught++;$('.rc',el).textContent=caught;addScore(3);burst(e.clientX,e.clientY,6);tone(700+caught*30,.08,'square',0,.05);b.classList.add('got');if(caught%5===0)ctx.say(pick(['Ουάου, τι αντανακλαστικά!','Είσαι πιο γρήγορος κι από επεξεργαστή!','Μπιπ-μπιπ! Συνέχισε!']),'cheer')}
+   else{b.classList.add('bad');tone(160,.15,'sawtooth',0,.04);ctx.say(pick(cfg.no),'oops')}
+   setTimeout(()=>b.remove(),500)});
+  b.addEventListener('animationend',e=>{if(e.animationName==='fall')b.remove()});setTimeout(()=>b.remove(),7000)};
+ $('#rgo',el).onclick=()=>{sfx.click();$('#rgo',el).remove();on=true;ctx.say('Πάμεεε! Πάτα γρήγορα μόνο τα σωστά!','cheer');spawn();
+  timers.push(setInterval(spawn,620));
+  timers.push(setInterval(()=>{tl-=.25;$('.rt',el).textContent=Math.ceil(Math.max(tl,0));$('.tbar i',el).style.width=Math.max(tl,0)/20*100+'%';
+   if(tl<=0){stop();$$('.drop',box).forEach(d=>d.remove());box.innerHTML=`<div style="text-align:center;font-family:Comfortaa;font-size:30px">Έπιασες<br><b style="font-size:64px;color:var(--pop)">${caught}</b></div>`;sfx.win();if(caught>=10){award('rain');confetti(80)}
+    ctx.say(caught>=10?`Απίστευτο! ${caught} συσκευές! Τα χέρια σου είναι κεραυνός!`:`Μπράβο! Έπιασες ${caught}. Την επόμενη φορά ακόμα περισσότερες!`,'cheer');nextBtn($('.after',el),'Συνέχεια ▶',ctx.done)}},250))};
+ ctx.onLeave(stop)};
+
+/* ---------- feedback lines ---------- */
+const RIGHT=['Μπράβο! Τα κυκλώματά μου χορεύουν!','Τέλεια! Είσαι ιδιοφυΐα των bytes!','Σωστό! Μπιπ-μπιπ-ΟΥΑΟΥ!','Ναι! Ο Glitch μόλις έχασε ένα pixel!','Φανταστικά! Οι λαμπίτσες μου αναβοσβήνουν από χαρά!'];
+const WRONG=['Ωχ! Ο Glitch μάς μπέρδεψε τα καλώδια! Δοκίμασε ξανά!','Κοντά ήταν! Τα κυκλώματά μου λένε: ξαναπροσπάθησε!','Μπιπ-μπουπ! Λάθος καλώδιο! Πάμε πάλι!','Χαχα, ούτε εγώ το βρήκα την πρώτη φορά! Ξανά!'];
+
+/* ---------- components ---------- */
+function nextBtn(box,label,fn){box.innerHTML=`<button class="btn go">${label}</button>`;const b=box.firstChild;b.onclick=()=>{sfx.click();fn()};setTimeout(()=>{try{b.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})}catch(e){}},50)}
+
+// quiz: [{q, o:[[text,icon,wrongMsg]], a, why}]
+const quiz=(qs,opt={})=>(el,ctx)=>{let k=0;
+ const show=()=>{const q=qs[k];let first=true;const ord=shuffle(q.o.map((_,j)=>j));const pics=q.o.every(o=>!o[0]);
+  el.innerHTML=`${opt.chest?`<div class="chest">${CHEST}</div>`:''}<p class="q">${q.q}</p><div class="opts ${pics?'pics':''}">${ord.map(j=>{const[t,i]=q.o[j];return `<button class="opt" data-j="${j}" ${!t?`aria-label="${q.o[j][3]||'επιλογή'}"`:''}>${i?`<span class="oi">${i.startsWith('.')?fileIco(i.slice(1)):ic(i)}</span>`:''}${t?`<span>${t}</span>`:''}</button>`}).join('')}</div><div class="whybox"></div><div class="after"></div><p class="count">Ερώτηση ${k+1} από ${qs.length}</p>`;
+  $$('.opt',el).forEach(b=>b.onclick=()=>{const j=+b.dataset.j;
+   if(j===q.a){b.classList.add('right');$$('.opt',el).forEach(x=>x.disabled=true);ctx.hit(first);if(opt.chest)$('.chest',el).classList.add('open');
+    if(q.why)$('.whybox',el).innerHTML=`<div class="why">${q.why}</div>`;
+    nextBtn($('.after',el),k<qs.length-1?'Επόμενη ερώτηση ▶':'Συνέχεια ▶',()=>{k++;k<qs.length?show():ctx.done()})}
+   else{first=false;b.classList.add('wrong');b.disabled=true;ctx.miss(q.o[j][2])}})};
+ show()};
+
+// typing door
+const typing=words=>(el,ctx)=>{
+ const rows=['ΕΡΤΥΘΙΟΠ','ΑΣΔΦΓΗΞΚΛ','ΖΧΨΩΒΝΜ'],all=rows.join('');
+ const lat={e:'Ε',r:'Ρ',t:'Τ',y:'Υ',u:'Θ',i:'Ι',o:'Ο',p:'Π',a:'Α',s:'Σ',d:'Δ',f:'Φ',g:'Γ',h:'Η',j:'Ξ',k:'Κ',l:'Λ',z:'Ζ',x:'Χ',c:'Ψ',v:'Ω',b:'Β',n:'Ν',m:'Μ'};
+ let w=0,pos=0,first=true,word='';
+ const draw=()=>{word=words[w][0];pos=0;first=true;
+  el.innerHTML=`<div class="door"><div class="lockline">${[...word].map(()=>`<span class="slot"></span>`).join('')}</div></div><p class="q" style="margin-top:12px">${words[w][1]} <b class="target">${word}</b></p><div class="kb">${rows.map(r=>`<div class="kr">${[...r].map(c=>`<button class="key" data-c="${c}">${c}</button>`).join('')}</div>`).join('')}</div><p class="tip">Μπορείς να πατάς και τα πλήκτρα του δικού σου πληκτρολογίου!</p><div class="after"></div><p class="count">Πόρτα ${w+1} από ${words.length}</p>`;
+  $$('.key',el).forEach(b=>b.onclick=()=>press(b.dataset.c))};
+ const press=c=>{if(pos>=word.length)return;const kb=$(`.key[data-c="${c}"]`,el);if(kb){kb.classList.add('hit');setTimeout(()=>kb.classList.remove('hit'),130)}
+  if(c===word[pos]){const s=$$('.slot',el)[pos];s.textContent=c;s.classList.add('on');sfx.click();pos++;$$('.key.hint',el).forEach(x=>x.classList.remove('hint'));
+   if(pos===word.length){$('.door',el).classList.add('open');ctx.hit(first,'Κλικ-κλακ! Η πόρτα άνοιξε! Τα δάχτυλά σου είναι μαγικά!');nextBtn($('.after',el),w<words.length-1?'Επόμενη πόρτα ▶':'Συνέχεια ▶',()=>{w++;w<words.length?draw():ctx.done()})}}
+  else{first=false;ctx.miss(`Ωπ! Πάτησες το «${c}». Ψάχνουμε το «${word[pos]}» — το έκανα να λάμπει για σένα!`);$(`.key[data-c="${word[pos]}"]`,el)?.classList.add('hint')}};
+ const kd=e=>{if(e.ctrlKey||e.metaKey||e.altKey||!e.key||e.key.length!==1)return;let c=e.key.normalize('NFD').replace(/[̀-ͯ]/g,'');c=lat[c.toLowerCase()]||c.toUpperCase();if(all.includes(c)){e.preventDefault();press(c)}};
+ document.addEventListener('keydown',kd);ctx.onLeave(()=>document.removeEventListener('keydown',kd));
+ draw()};
+
+// pairs: [[label,icon,text]]
+const pairs=(list,q)=>(el,ctx)=>{const R=shuffle(list.map((_,i)=>i));let sl=null,sr=null,left=list.length,m=0;const tried=new Set();
+ el.innerHTML=`<p class="q">${q}</p><p class="tip">Πάτα μια κάρτα αριστερά και μετά το ταίρι της δεξιά.</p><div class="pairs"><div class="col">${list.map((x,i)=>`<button class="pl" data-i="${i}"><span class="oi">${ic(x[1])}</span>${x[0]}</button>`).join('')}</div><div class="col">${R.map(i=>`<button class="pr" data-i="${i}">${list[i][2]}</button>`).join('')}</div></div><div class="after"></div>`;
+ const check=()=>{if(sl==null||sr==null)return;const L=$(`.pl[data-i="${sl}"]`,el),Rb=$(`.pr[data-i="${sr}"]`,el);
+  if(sl===sr){const c='m'+(m++%6);[L,Rb].forEach(b=>{b.classList.remove('sel');b.classList.add(c);b.disabled=true});ctx.hit(!tried.has(sl),`Ταίριαξε! ${list[sl][0]}: ${list[sl][2].toLowerCase()}.`);left--;
+   if(!left)nextBtn($('.after',el),'Συνέχεια ▶',ctx.done)}
+  else{tried.add(sl);[L,Rb].forEach(b=>{b.classList.remove('sel');b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),400)});ctx.miss(list[sl][3]||null)}
+  sl=sr=null};
+ $$('.pl',el).forEach(b=>b.onclick=()=>{sfx.click();$$('.pl',el).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sl=+b.dataset.i;check()});
+ $$('.pr',el).forEach(b=>b.onclick=()=>{sfx.click();$$('.pr',el).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sr=+b.dataset.i;check()})};
+
+// hunt
+const hunt=cfg=>(el,ctx)=>{const need=cfg.items.filter(x=>x.t).length;let found=0;
+ el.innerHTML=`<p class="q">${cfg.q} <b class="cnt">0 / ${need}</b></p><div class="scene"><div class="shelf"></div>${cfg.items.map((x,i)=>`<button class="hi" data-i="${i}" style="left:${x.x}%;top:${x.y}%;width:${x.w}%" aria-label="${x.n}">${ic(x.ic)}</button>`).join('')}</div><div class="after"></div>`;
+ $$('.hi',el).forEach(b=>b.onclick=()=>{const x=cfg.items[+b.dataset.i];if(b.classList.contains('found')||b.classList.contains('nope'))return;
+  if(x.t){b.classList.add('found');found++;$('.cnt',el).textContent=`${found} / ${need}`;ctx.hit(true,x.m);if(found===need)nextBtn($('.after',el),'Συνέχεια ▶',ctx.done)}
+  else{b.classList.add('nope');ctx.miss(x.m)}})};
+
+// camera app
+const camApp=(el,ctx)=>{let mode='photo',rec=false,t0=0,tm=null,task=0,first=true;
+ const T=['Βήμα 1: Βγάλε μια <b>φωτογραφία</b> του μήλου.','Βήμα 2: Τώρα γράψε ένα <b>βίντεο</b> με το μήλο που χορεύει, για τουλάχιστον 3 δευτερόλεπτα.'];
+ el.innerHTML=`<p class="q" id="ct">${T[0]}</p><div class="cam"><div class="vf"><div class="apple">${ic('apple')}</div><div class="recdot" hidden>● REC <span class="tm">0</span> δ.</div><div class="flashfx"></div></div><div class="camctl"><div class="seg"><button data-m="photo" class="on">Φωτογραφία</button><button data-m="video">Βίντεο</button></div><button class="shutter" aria-label="Κουμπί λήψης"></button></div></div><div class="album"><b>Άλμπουμ κάμερας</b><div class="files"><span class="tip">Άδειο ακόμα…</span></div></div><div class="after"></div>`;
+ const vf=$('.vf',el),sh=$('.shutter',el),files=$('.files',el);
+ const addFile=(n,ext)=>{if($('.tip',files))files.innerHTML='';files.insertAdjacentHTML('beforeend',`<span class="file">${fileIco(ext)}${n}.${ext}</span>`)};
+ $$('.seg button',el).forEach(b=>b.onclick=()=>{if(rec){ctx.say('Σταμάτα πρώτα τη βιντεοσκόπηση με το ίδιο κουμπί!','oops');return}sfx.click();mode=b.dataset.m;$$('.seg button',el).forEach(x=>x.classList.toggle('on',x===b));sh.classList.toggle('video',mode==='video');ctx.say(mode==='video'?'Διάλεξες «Βίντεο». Το κουμπί έγινε κόκκινο!':'Διάλεξες «Φωτογραφία».')});
+ sh.onclick=()=>{
+  if(task>1)return;
+  if(mode==='photo'){
+   if(task===1){first=false;ctx.miss('Κλικ! Αλλά αυτό ήταν φωτογραφία! Για βίντεο, διάλεξε πρώτα «Βίντεο».');return}
+   const f=$('.flashfx',vf);f.classList.remove('go');void f.offsetWidth;f.classList.add('go');sfx.snap();addFile('μήλο','jpg');
+   ctx.hit(first,'Κλικ! Η φωτογραφία αποθηκεύτηκε στο Άλμπουμ κάμερας ως <b>μήλο.jpg</b>. Οι φωτογραφίες είναι συνήθως αρχεία μορφής jpg!');task=1;first=true;$('#ct',el).innerHTML=T[1];return}
+  if(task===0){first=false;ctx.miss('Ωπ! Είμαστε στο «Βίντεο». Για φωτογραφία διάλεξε «Φωτογραφία».');return}
+  if(!rec){rec=true;t0=Date.now();sh.classList.add('rec');vf.classList.add('dance');$('.recdot',vf).hidden=false;tone(880,.1);
+   tm=setInterval(()=>{$('.tm',vf).textContent=Math.floor((Date.now()-t0)/1000)},250);ctx.say('Γράφουμε! Το μήλο χορεύει! Πάτα <b>ξανά το ίδιο κουμπί</b> για να σταματήσεις.','cheer');return}
+  if(Date.now()-t0<3000){ctx.say('Λίγο ακόμα! Θέλουμε τουλάχιστον 3 δευτερόλεπτα.');return}
+  clearInterval(tm);rec=false;sh.classList.remove('rec');vf.classList.remove('dance');$('.recdot',vf).hidden=true;tone(660,.1);addFile('μήλο_χορεύει','mp4');task=2;
+  ctx.hit(first,'Τέλεια! Το βίντεο αποθηκεύτηκε ως <b>μήλο_χορεύει.mp4</b>. Τα βίντεο είναι συνήθως αρχεία mp4!');
+  nextBtn($('.after',el),'Συνέχεια ▶',ctx.done)};
+ ctx.onLeave(()=>clearInterval(tm))};
+
+// memory: [[label,icon,func]]
+const memory=list=>(el,ctx)=>{const cards=shuffle(list.flatMap((x,i)=>[{i,f:`${ic(x[1])}<span>${x[0]}</span>`},{i,f:`<span>${x[2]}</span>`}]));let open=[],lock=false,left=list.length,moves=0;
+ el.innerHTML=`<p class="q">Βρες τα ζευγάρια: κάθε συσκευή με αυτό που κάνει!</p><div class="mem">${cards.map((c,k)=>`<button class="card" data-k="${k}" aria-label="Κάρτα ${k+1}"><div class="in"><div class="ba">?</div><div class="fa">${c.f}</div></div></button>`).join('')}</div><p class="count">Κινήσεις: <b class="mv">0</b></p><div class="after"></div>`;
+ $$('.card',el).forEach(b=>b.onclick=()=>{if(lock||b.classList.contains('flip'))return;sfx.click();b.classList.add('flip');open.push(b);
+  if(open.length===2){moves++;$('.mv',el).textContent=moves;const[a,c]=open,ia=cards[+a.dataset.k].i,ic2=cards[+c.dataset.k].i;
+   if(ia===ic2){open.forEach(x=>{x.classList.add('done');x.disabled=true});open=[];left--;ctx.hit(true,`Ζευγάρι! <b>${list[ia][0]}</b>: ${list[ia][2].toLowerCase()}.`);if(!left)nextBtn($('.after',el),'Συνέχεια ▶',ctx.done)}
+   else{lock=true;tone(260,.12,'triangle');ctx.say(pick(['Χμμ, αυτά δεν ταιριάζουν. Θυμήσου πού ήταν!','Όχι ακόμα! Η μνήμη σου δουλεύει σαν δίσκος αποθήκευσης!','Σχεδόν! Δοκίμασε άλλο ζευγάρι.']),'oops');setTimeout(()=>{open.forEach(x=>x.classList.remove('flip'));open=[];lock=false},950)}}})};
+
+// recorder
+const recorder=(el,ctx)=>{let st='idle',t0=0,tm=null,first=true,tmo=null;
+ el.innerHTML=`<p class="q">Πάτα το κόκκινο κουμπί εγγραφής. Ο BYTE θα τραγουδήσει. Όταν τελειώσει το τραγούδι, πάτα <b>ξανά το ίδιο κουμπί</b> για να σταματήσεις.</p><div class="rec"><div class="mic">${ic('mic')}</div><div class="wave">${'<i></i>'.repeat(22)}</div><div class="clock">00:00</div><button class="recbtn" aria-label="Κουμπί εγγραφής"></button><p class="small">Έτοιμο για ηχογράφηση</p></div><p class="tip">Εδώ κάνουμε προσομοίωση. Στην τάξη, με το μικρόφωνο και μια εφαρμογή ηχογράφησης, γράφεις αληθινά τη φωνή σου!</p><div class="album"><b>Οι ηχογραφήσεις μου</b><div class="files"><span class="tip">Καμία ακόμα…</span></div></div><div class="after"></div>`;
+ const btn=$('.recbtn',el),wave=$('.wave',el),clk=$('.clock',el),stx=$('.small',el);
+ const notes=()=>{const r=btn.getBoundingClientRect();for(let i=0;i<3;i++)setTimeout(()=>{if(st!=='rec')return;const n=document.createElement('span');n.className='note';n.textContent=pick(['♪','♫','♬']);n.style.left=(r.left+Math.random()*r.width)+'px';n.style.top=r.top+'px';document.body.appendChild(n);setTimeout(()=>n.remove(),2000)},i*500)};
+ const stop=()=>{clearInterval(tm);clearTimeout(tmo);btn.classList.remove('on');wave.classList.remove('on')};
+ btn.onclick=()=>{
+  if(st==='done')return;
+  if(st==='idle'){st='rec';t0=Date.now();btn.classList.add('on');wave.classList.add('on');stx.textContent='Ηχογράφηση…';sfx.song();ctx.say('♪ Λα-λα-μπιπ! Μπιπ-μπουπ, νικάμε τον Glitch! ♪','cheer');
+   tm=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);clk.textContent='00:'+String(s).padStart(2,'0');if(Date.now()-t0<SONG_LEN*1000)notes()},1000);
+   tmo=setTimeout(()=>{if(st==='rec'){wave.classList.remove('on');stx.textContent='Ο BYTE τελείωσε! Πάτα ξανά το κουμπί για να σταματήσεις.';ctx.say('Τέλος τραγουδιού! Τώρα πάτα ξανά το κόκκινο κουμπί.')}},SONG_LEN*1000+300);return}
+  if(Date.now()-t0<SONG_LEN*1000){stop();st='idle';first=false;clk.textContent='00:00';stx.textContent='Έτοιμο για ηχογράφηση';ctx.miss('Ωχ! Κόψαμε το τραγούδι στη μέση! Πάτα ξανά εγγραφή και περίμενε να τελειώσω.');return}
+  stop();st='done';stx.textContent='Η ηχογράφηση σταμάτησε και αποθηκεύτηκε!';const files=$('.files',el);files.innerHTML=`<span class="file">${fileIco('mp3')}τραγούδι_νίκης.mp3 <button class="play" aria-label="Άκουσε">▶ Άκου</button></span>`;
+  $('.play',files).onclick=()=>sfx.song();
+  ctx.hit(first,'Υπέροχα! Το τραγούδι αποθηκεύτηκε ως αρχείο ήχου <b>τραγούδι_νίκης.mp3</b>. Πάτα «Άκου»!');nextBtn($('.after',el),'Συνέχεια ▶',ctx.done)};
+ ctx.onLeave(stop)};
+
+// classify one by one: items [{n,i,a,why}], cats [[label,icon]]
+const classify=(items,cats,q)=>(el,ctx)=>{let k=0;const L=shuffle(items);
+ const show=()=>{const it=L[k];let first=true;
+  el.innerHTML=`<p class="q">${q}</p><div class="big"><div class="card2">${it.i.startsWith('.')?fileIco(it.i.slice(1)):ic(it.i)}<span>${it.n}</span></div></div><div class="cats">${cats.map((c,j)=>`<button class="opt" data-j="${j}"><span class="oi">${ic(c[1])}</span><span>${c[0]}</span></button>`).join('')}</div><p class="count">${k+1} από ${L.length}</p><div class="after"></div>`;
+  $$('.opt',el).forEach(b=>b.onclick=()=>{const j=+b.dataset.j;if(j===it.a){b.classList.add('right');$$('.opt',el).forEach(x=>x.disabled=true);ctx.hit(first,it.why);setTimeout(()=>{k++;k<L.length?show():nextBtn($('.after',el),'Συνέχεια ▶',ctx.done)},1300)}
+   else{first=false;b.classList.add('wrong');b.disabled=true;ctx.miss(it.w)}})};
+ show()};
+
+// drag sort: bins [[name,icon]], items [{n,i,b,w,ok}]
+function dragify(el,onDrop,onTap){
+ el.addEventListener('pointerdown',e=>{if(el.classList.contains('placed')||e.button>0)return;const sx=e.clientX,sy=e.clientY;let g=null,hov=null;try{el.setPointerCapture(e.pointerId)}catch(_){}
+  const mv=ev=>{if(!g&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>8){g=el.cloneNode(true);g.classList.add('ghost');g.classList.remove('sel');document.body.appendChild(g);el.classList.add('lift')}
+   if(g){g.style.left=ev.clientX+'px';g.style.top=ev.clientY+'px';const t=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('[data-bin]');if(t!==hov){hov?.classList.remove('hov');t?.classList.add('hov');hov=t}}};
+  const up=ev=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);
+   if(g){g.remove();el.classList.remove('lift');hov?.classList.remove('hov');const t=ev.type==='pointerup'?document.elementFromPoint(ev.clientX,ev.clientY)?.closest('[data-bin]'):null;if(t)onDrop(+t.dataset.bin)}else if(ev.type==='pointerup')onTap()};
+  el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)});
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onTap()}})}
+const dragSort=(bins,items,q)=>(el,ctx)=>{const L=shuffle(items);let left=L.length,sel=null;const tried=new Set();
+ el.innerHTML=`<p class="q">${q}</p><p class="tip">Σύρε κάθε κάρτα στο σωστό κουτί — ή πάτα την κάρτα και μετά το κουτί.</p><div class="tray">${L.map((x,k)=>`<div class="it" tabindex="0" role="button" data-k="${k}">${x.i.startsWith('.')?fileIco(x.i.slice(1)):ic(x.i)}<span>${x.n}</span></div>`).join('')}</div><div class="bins">${bins.map((b,j)=>`<div class="bin" data-bin="${j}" tabindex="0" role="button"><div class="bh">${b[1]?ic(b[1]):''}<b>${b[0]}</b></div><div class="bz"></div></div>`).join('')}</div><div class="after"></div>`;
+ const drop=(k,j)=>{const x=L[k],node=$(`.it[data-k="${k}"]`,el);if(!node||node.classList.contains('placed'))return;node.classList.remove('sel');sel=null;
+  if(x.b===j){node.classList.add('placed');node.removeAttribute('tabindex');$(`.bin[data-bin="${j}"] .bz`,el).appendChild(node);ctx.hit(!tried.has(k),x.ok);left--;if(!left){$('.tray',el).style.display='none';nextBtn($('.after',el),'Συνέχεια ▶',ctx.done)}}
+  else{tried.add(k);node.classList.add('wrong');setTimeout(()=>node.classList.remove('wrong'),400);ctx.miss(x.w)}};
+ $$('.it',el).forEach(n=>{const k=+n.dataset.k;dragify(n,j=>drop(k,j),()=>{sfx.click();$$('.it',el).forEach(x=>x.classList.remove('sel'));n.classList.add('sel');sel=k;ctx.say(`Διάλεξες: <b>${L[k].n}</b>. Τώρα πάτα το σωστό κουτί!`)})});
+ $$('.bin',el).forEach(b=>{const go=()=>{if(sel==null){ctx.say('Πάτα πρώτα μια κάρτα, ή σύρε την εδώ!');return}drop(sel,+b.dataset.bin)};b.onclick=go;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}})};
+
+// true / false: [{t,a,why,h}]
+const trueFalse=list=>(el,ctx)=>{let k=0;
+ const show=()=>{const s=list[k];let first=true;
+  el.innerHTML=`<p class="q">Σωστό ή λάθος;</p><div class="tf">«${s.t}»</div><div class="tfb"><button class="btn y" data-v="1">✓ Σωστό</button><button class="btn n" data-v="0">✗ Λάθος</button></div><div class="whybox"></div><div class="after"></div><p class="count">${k+1} από ${list.length}</p>`;
+  $$('.tfb .btn',el).forEach(b=>b.onclick=()=>{const v=b.dataset.v==='1';
+   if(v===s.a){$$('.tfb .btn',el).forEach(x=>{x.disabled=true;if(x!==b)x.style.opacity=.35});ctx.hit(first);$('.whybox',el).innerHTML=`<div class="why">${s.a?'Σωστό!':'Πράγματι, είναι λάθος!'} ${s.why}</div>`;
+    nextBtn($('.after',el),k<list.length-1?'Επόμενη πρόταση ▶':'Συνέχεια ▶',()=>{k++;k<list.length?show():ctx.done()})}
+   else{first=false;b.classList.add('wrong');b.disabled=true;ctx.miss(s.h?`Ξανασκέψου το! ${s.h}`:null)}})};
+ show()};
+
+/* ---------- LEVELS (content from the textbook) ---------- */
+const LEVELS=[
+{title:'Η Πύλη των Λέξεων',sub:'Πληκτρολόγιο',ic:'keyboard',col:'#ffd2a6',
+ intro:'Ο Glitch κλείδωσε την Πύλη των Λέξεων με τέσσερις κλειδαριές! Μόνο όποιος ξέρει το πληκτρολόγιο μπορεί να τις ανοίξει.',
+ stages:[
+ {name:'Κλειδαριά 1: Βρες το πληκτρολόγιο',intro:'Ο Glitch ανακάτεψε τις συσκευές! Ποια είναι το πληκτρολόγιο;',run:quiz([
+  {q:'Ποια από αυτές τις συσκευές είναι το <b>πληκτρολόγιο</b>;',a:0,o:[['','keyboard','',''+'πληκτρολόγιο'],['','mouse','Ωχ! Μπερδέψαμε το ποντίκι με το πληκτρολόγιο! Δοκίμασε ξανά!','ποντίκι'],['','monitor','Αυτή είναι η οθόνη! Δείχνει εικόνα, δεν έχει πλήκτρα.','οθόνη'],['','mic','Αυτό είναι μικρόφωνο: ακούει, δεν γράφει!','μικρόφωνο']],why:'Το πληκτρολόγιο έχει πολλά πλήκτρα με γράμματα, αριθμούς και σύμβολα.'},
+  {q:'Με ποια συσκευή δημιουργούμε κυρίως <b>κείμενο</b> στον υπολογιστή;',a:1,o:[['Με την κάμερα','webcam','Η κάμερα φτιάχνει εικόνες και βίντεο, όχι κείμενο.'],['Με το πληκτρολόγιο','keyboard'],['Με τα ηχεία','speakers','Τα ηχεία βγάζουν ήχο! Δεν γράφουν.'],['Με το μικρόφωνο','mic','Το μικρόφωνο ηχογραφεί ήχο. Για κείμενο ψάξε πλήκτρα!']],why:'Κείμενο δημιουργούμε με το πληκτρολόγιο, εικόνα ή βίντεο με την κάμερα και ήχο με το μικρόφωνο.'}])},
+ {name:'Κλειδαριά 2: Οι μαγικές λέξεις',intro:'Οι πόρτες ανοίγουν μόνο με τις σωστές λέξεις. Πληκτρολόγησέ τες γράμμα-γράμμα!',run:typing([['ΠΛΗΚΤΡΟ','Πληκτρολόγησε τη μαγική λέξη:'],['ΚΕΙΜΕΝΟ','Τώρα πληκτρολόγησε τη λέξη:']])},
+ {name:'Κλειδαριά 3: Ποιος κάνει τι;',intro:'Βοήθησέ με να ταιριάξω κάθε συσκευή με τη δουλειά της!',run:pairs([
+  ['Πληκτρολόγιο','keyboard','Γράφω κείμενο','Το πληκτρολόγιο είναι για τα γράμματα!'],
+  ['Κάμερα','webcam','Βγάζω φωτογραφίες και βίντεο','Η κάμερα «βλέπει»! Τι μπορεί να φτιάξει;'],
+  ['Μικρόφωνο','mic','Ηχογραφώ τη φωνή μου','Το μικρόφωνο «ακούει»! Ψάξε κάτι με ήχο.'],
+  ['Ηχεία','speakers','Ακούω μουσική και ήχους','Τα ηχεία βγάζουν ήχο προς τα έξω!']],'Ταίριαξε κάθε συσκευή με αυτό που κάνει.')},
+ {name:'Κλειδαριά 4: Ο γρίφος του Glitch',intro:'Τελευταία κλειδαριά! Δύο γρίφοι ακόμα.',run:quiz([
+  {q:'Η ταμπλέτα δεν έχει κουμπιά με γράμματα. Πώς γράφουμε σε αυτήν;',a:2,o:[['Με το μικρόφωνο μόνο','mic','Με το μικρόφωνο ηχογραφούμε. Για γράμματα υπάρχει κάτι στην οθόνη!'],['Δεν μπορούμε να γράψουμε','','Μπορούμε! Κοίτα την οθόνη της ταμπλέτας...'],['Με εικονικό πληκτρολόγιο στην οθόνη αφής','tablet'],['Με την κάμερα','webcam','Η κάμερα βγάζει φωτογραφίες, δεν γράφει γράμματα.']],why:'Η ταμπλέτα και το κινητό έχουν οθόνη αφής με εικονικό πληκτρολόγιο: εμφανίζουν την εικόνα ενός πληκτρολογίου και πατάμε τα πλήκτρα με τα δάχτυλα.'},
+  {q:'Ποιο πλήκτρο πατάμε για να διαγράψουμε ένα αρχείο που έχουμε επιλέξει;',a:0,o:[['Το πλήκτρο «Delete»'],['Το πλήκτρο «Ε»','','Το «Ε» γράφει το γράμμα Ε! Ψάξε άλλο πλήκτρο.'],['Το διάστημα (κενό)','','Το διάστημα αφήνει κενό ανάμεσα στις λέξεις.']],why:'Επιλέγουμε το αρχείο και πατάμε το πλήκτρο «Delete» στο πληκτρολόγιο. Το αρχείο πηγαίνει στον κάδο ανακύκλωσης.'}])}
+ ]},
+{title:'Το Χαμένο Στιγμιότυπο',sub:'Κάμερα',ic:'photo',col:'#bff5ef',
+ intro:'Ο Glitch έκρυψε τις κάμερες! Χωρίς κάμερα δεν μπορώ να φωτογραφίσω το αγαπημένο μου φρούτο.',
+ stages:[
+ {name:'Κυνήγι θησαυρού: Πού είναι οι κάμερες;',intro:'Ψάξε στο δωμάτιο! Μια κάμερα κρύβεται μέσα σε άλλη συσκευή…',run:hunt({q:'Βρες τις 3 συσκευές που μπορούν να βγάλουν φωτογραφία!',items:[
+  {n:'οθόνη',ic:'monitor',x:20,y:52,w:24,m:'Η οθόνη δείχνει την εικόνα. Κοίτα όμως τι κάθεται από πάνω της…'},
+  {n:'κάμερα',ic:'webcam',x:20,y:25,w:9,t:1,m:'Βρήκες την κάμερα του υπολογιστή γραφείου! Αυτή συνδέεται στον υπολογιστή.'},
+  {n:'πληκτρολόγιο',ic:'keyboard',x:24,y:84,w:22,m:'Ωχ! Μπερδέψαμε το πληκτρολόγιο με την κάμερα! Το πληκτρολόγιο γράφει κείμενο.'},
+  {n:'ποντίκι',ic:'mouse',x:41,y:84,w:6,m:'Αυτό είναι το ποντίκι! Κάνει κλικ, αλλά φωτογραφίες… καμία!'},
+  {n:'φορητός υπολογιστής',ic:'laptop',x:62,y:73,w:20,t:1,m:'Μπράβο! Ο φορητός υπολογιστής έχει <b>ενσωματωμένη</b> κάμερα: είναι η μικρή τελεία πάνω από την οθόνη!'},
+  {n:'φωτογραφική μηχανή',ic:'photo',x:66,y:31,w:11,t:1,m:'Η φωτογραφική μηχανή! Βγάζει φωτογραφίες και βίντεο.'},
+  {n:'ηχεία',ic:'speakers',x:86,y:74,w:12,m:'Τα ηχεία βγάζουν ήχο, δεν βγάζουν φωτογραφίες!'},
+  {n:'μικρόφωνο',ic:'mic',x:4.5,y:72,w:7,m:'Αυτό είναι μικρόφωνο: ακούει ήχους, δεν βλέπει!'},
+  {n:'εκτυπωτής',ic:'printer',x:84,y:31,w:11,m:'Ο εκτυπωτής τυπώνει στο χαρτί. Κάμερα δεν έχει!'}]})},
+ {name:'Η εφαρμογή κάμερας',intro:'Για να φωτογραφίσουμε με την κάμερα, χρειαζόμαστε και την <b>εφαρμογή κάμερας</b>. Το υλικό και το λογισμικό συνεργάζονται!',run:camApp},
+ {name:'Η σωστή συσκευή για κάθε δουλειά',intro:'Ποια συσκευή χρειαζόμαστε κάθε φορά; Σκέψου καλά!',run:quiz([
+  {q:'Η Υπατία θέλει να <b>φωτογραφίσει</b> το αγαπημένο της φρούτο. Τι θα χρησιμοποιήσει;',a:0,o:[['Την κάμερα','webcam'],['Το πληκτρολόγιο','keyboard','Με το πληκτρολόγιο γράφουμε, δεν φωτογραφίζουμε!'],['Τα ηχεία','speakers','Τα ηχεία βγάζουν ήχο. Για εικόνα ψάξε κάτι με φακό!']],why:'Εικόνα ή βίντεο δημιουργούμε με την κάμερα.'},
+  {q:'Ο Ήρωνας θέλει να <b>γράψει</b> μια συνταγή με το φρούτο. Τι θα χρησιμοποιήσει;',a:1,o:[['Την κάμερα','webcam','Η κάμερα φωτογραφίζει. Για γράμματα χρειάζεσαι πλήκτρα!'],['Το πληκτρολόγιο','keyboard'],['Το μικρόφωνο','mic','Το μικρόφωνο ηχογραφεί, δεν γράφει γράμματα.']],why:'Κείμενο δημιουργούμε με το πληκτρολόγιο.'},
+  {q:'Για να φωτογραφίσουμε με την κάμερα του υπολογιστή, ποια εφαρμογή ανοίγουμε;',a:2,o:[['Την εφαρμογή ηχογράφησης','sound','Η εφαρμογή ηχογράφησης δουλεύει με το μικρόφωνο.'],['Τον εξερευνητή αρχείων','text','Ο εξερευνητής αρχείων δείχνει τα αρχεία μας, δεν φωτογραφίζει.'],['Την εφαρμογή κάμερας','photo']],why:'Για κάθε εργασία το υλικό συνεργάζεται με το λογισμικό: η κάμερα με την εφαρμογή κάμερας.'},
+  {q:'Γράφεις βίντεο. Πώς <b>σταματάς</b> τη βιντεοσκόπηση;',a:0,o:[['Κάνω ξανά κλικ στο ίδιο κουμπί'],['Κλείνω τον υπολογιστή','','Ωχ, όχι! Έτσι μπορεί να χαθεί το βίντεο. Υπάρχει κουμπί γι’ αυτό!'],['Πατάω το πλήκτρο Delete','','Το Delete διαγράφει! Δεν θέλουμε να σβήσουμε το βίντεο.']],why:'Με νέο κλικ στο ίδιο κουμπί σταματάει η βιντεοσκόπηση. Το βίντεο αποθηκεύεται συνήθως ως αρχείο mp4.'}])}
+ ]},
+{title:'Η Φωνή του Ρομπότ',sub:'Μικρόφωνο και ήχος',ic:'mic',col:'#ffd0da',
+ intro:'Θέλω να ηχογραφήσω το τραγούδι της νίκης, αλλά ο Glitch ανακάτεψε τις κάρτες των συσκευών!',
+ stages:[
+ {name:'Memory: Συσκευές και δουλειές',intro:'Γύρνα τις κάρτες δύο-δύο και βρες ποια συσκευή κάνει τι!',run:memory([
+  ['Μικρόφωνο','mic','Ηχογραφώ ήχο'],['Κάμερα','webcam','Φωτογραφίζω'],['Πληκτρολόγιο','keyboard','Γράφω κείμενο'],
+  ['Ηχεία','speakers','Ακούω ήχο'],['Οθόνη','monitor','Βλέπω την εικόνα'],['Εκτυπωτής','printer','Τυπώνω σε χαρτί']])},
+ {name:'Το στούντιο ηχογράφησης',intro:'Έτοιμος; Θα χρησιμοποιήσουμε το <b>μικρόφωνο</b> και μια <b>εφαρμογή ηχογράφησης</b>.',run:recorder},
+ {name:'Ήχος, εικόνα ή κείμενο;',intro:'Ο Glitch ανακάτεψε τα αρχεία μου! Τι είδους περιεχόμενο είναι το καθένα;',run:classify([
+  {n:'τραγούδι.mp3',i:'.mp3',a:0,why:'Ήχος! Τον ηχογραφούμε με το μικρόφωνο.',w:'Τα mp3 είναι αρχεία που ακούμε!'},
+  {n:'παροιμία.wav',i:'.wav',a:0,why:'Ήχος! Η μορφή wav είναι για αρχεία ήχου.',w:'Τα wav είναι αρχεία ήχου. Με τα αυτιά, όχι με τα μάτια!'},
+  {n:'φρούτο.jpg',i:'.jpg',a:1,why:'Εικόνα! Τη φτιάχνουμε με την κάμερα.',w:'Το jpg είναι φωτογραφία! Τη βλέπουμε.'},
+  {n:'σκίτσο.png',i:'.png',a:1,why:'Εικόνα! Το png ταιριάζει για ζωγραφιές.',w:'Το png είναι μορφή εικόνας!'},
+  {n:'συνταγή.odt',i:'.odt',a:2,why:'Κείμενο! Το γράφουμε με το πληκτρολόγιο.',w:'Το odt είναι αρχείο κειμένου. Θυμήσου τα πλήκτρα!'},
+  {n:'έκθεση.odt',i:'.odt',a:2,why:'Κείμενο! Πολλά γράμματα, πληκτρολόγιο!',w:'Μια έκθεση έχει λέξεις… άρα;'}],[['Ήχος','sound'],['Εικόνα','image'],['Κείμενο','text']],'Τι είδους περιεχόμενο έχει αυτό το αρχείο;')},
+ {name:'Το μυστικό της φωνής',intro:'Τελευταίες ερωτήσεις για να ξεκλειδώσεις το κλειδί του ήχου!',run:quiz([
+  {q:'Τι χρειάζεται ο υπολογιστής για να ηχογραφήσει τη φωνή μου;',a:1,o:[['Ηχεία και εφαρμογή κάμερας','speakers','Τα ηχεία βγάζουν ήχο, δεν τον «ακούνε»!'],['Μικρόφωνο και εφαρμογή ηχογράφησης','mic'],['Πληκτρολόγιο και ποντίκι','keyboard','Αυτά δεν ακούνε φωνές! Ψάξε κάτι που «ακούει».']],why:'Για να ηχογραφήσουμε με το μικρόφωνο, χρησιμοποιούμε μια εφαρμογή ηχογράφησης.'},
+  {q:'Ποια μορφή αρχείου είναι αρχείο <b>ήχου</b>;',a:2,o:[['jpg','.jpg','Το jpg είναι εικόνα!'],['odt','.odt','Το odt είναι κείμενο!'],['mp3','.mp3'],['mp4','.mp4','Το mp4 είναι βίντεο (εικόνα που κινείται και ήχος).']],why:'Τα mp3 και wav είναι πολύ συνηθισμένες μορφές αρχείων ήχου. Το mp3 είναι μικρότερο από το wav.'}])}
+ ]},
+{title:'Το Μυστήριο των Συσκευών',sub:'Ενσωματωμένες και συνδεδεμένες συσκευές',ic:'laptop',col:'#d7d2ff',
+ intro:'Υπολογιστής γραφείου, φορητός, ταμπλέτα, κινητό… Ο Glitch τα έβαλε όλα σε λάθος ράφια! Ας λύσουμε το μυστήριο.',
+ stages:[
+ {name:'Ταξινόμηση: Κινητές ή φορετές;',intro:'Σύρε κάθε συσκευή στο σωστό ράφι!',run:dragSort([['Κινητές συσκευές','phone'],['Φορετές συσκευές','watch']],[
+  {n:'Ταμπλέτα',i:'tablet',b:0,ok:'Η ταμπλέτα είναι κινητή συσκευή: μικρή, ελαφριή, την παίρνουμε μαζί μας!',w:'Την ταμπλέτα την κρατάμε, δεν τη φοράμε!'},
+  {n:'Έξυπνο κινητό',i:'phone',b:0,ok:'Το έξυπνο κινητό είναι κινητή συσκευή!',w:'Το κινητό το κρατάμε στο χέρι ή στην τσέπη, δεν το φοράμε.'},
+  {n:'Έξυπνο ρολόι',i:'watch',b:1,ok:'Το έξυπνο ρολόι το φοράμε στον καρπό: είναι φορετή συσκευή!',w:'Το ρολόι το… φοράμε! Πού πάει;'},
+  {n:'Έξυπνο βραχιόλι',i:'band',b:1,ok:'Φορετή συσκευή! Το φοράμε σαν βραχιόλι.',w:'Το βραχιόλι το φοράμε στο χέρι!'},
+  {n:'Έξυπνα γυαλιά',i:'glasses',b:1,ok:'Τα έξυπνα γυαλιά είναι φορετή συσκευή!',w:'Τα γυαλιά τα φοράμε στο πρόσωπο!'}],'Ποιες είναι κινητές και ποιες φορετές συσκευές;')},
+ {name:'Ενσωματωμένη ή συνδεδεμένη;',intro:'Κάποιοι υπολογιστές έχουν την κάμερα και το μικρόφωνο <b>πάνω τους</b>. Σε άλλους τα <b>συνδέουμε</b>.',run:dragSort([['Έχει ενσωματωμένη κάμερα και μικρόφωνο','laptop'],['Συνδέουμε κάμερα και μικρόφωνο','desktop']],[
+  {n:'Φορητός υπολογιστής',i:'laptop',b:0,ok:'Ο φορητός έχει ενσωματωμένη κάμερα και μικρόφωνο!',w:'Κοίτα πάνω από την οθόνη του φορητού: υπάρχει μια μικρή κάμερα!'},
+  {n:'Ταμπλέτα',i:'tablet',b:0,ok:'Η ταμπλέτα έχει ενσωματωμένη κάμερα, μικρόφωνο και ηχεία!',w:'Η ταμπλέτα τα έχει όλα πάνω της!'},
+  {n:'Έξυπνο κινητό',i:'phone',b:0,ok:'Το κινητό έχει ενσωματωμένη κάμερα, μικρόφωνο και ηχεία!',w:'Με το κινητό βγάζουμε φωτογραφίες χωρίς τίποτα άλλο. Άρα;'},
+  {n:'Υπολογιστής γραφείου',i:'desktop',b:1,ok:'Σωστά! Στον υπολογιστή γραφείου συνδέουμε την κάμερα και το μικρόφωνο.',w:'Στον υπολογιστή γραφείου συνήθως συνδέουμε ξεχωριστή κάμερα!'}],'Πού έχει την κάμερα και το μικρόφωνο κάθε υπολογιστής;')},
+ {name:'Σωστό ή λάθος;',intro:'Ο Glitch λέει ψέματα! Βοήθησέ με να βρω ποιες προτάσεις είναι σωστές.',run:trueFalse([
+  {t:'Η ταμπλέτα και το έξυπνο κινητό έχουν ενσωματωμένη κάμερα, μικρόφωνο και ηχεία.',a:true,why:'Γι’ αυτό βγάζουμε φωτογραφίες και ακούμε μουσική χωρίς να συνδέσουμε τίποτα.',h:'Πώς βγάζεις φωτογραφία με το κινητό;'},
+  {t:'Το έξυπνο κινητό είναι πολύ βολικό για να γράφουμε μεγάλο κείμενο.',a:false,why:'Επειδή έχει μικρή οθόνη, δεν είναι πολύ βολικό για μεγάλο κείμενο.',h:'Σκέψου πόσο μικρή είναι η οθόνη του!'},
+  {t:'Οι κινητές συσκευές συνδέονται ασύρματα στο διαδίκτυο με τη λειτουργία Wi-Fi.',a:true,why:'Με το Wi-Fi συνδέονται χωρίς καλώδιο.',h:'Βλέπεις καλώδιο στο κινητό όταν μπαίνει στο διαδίκτυο;'},
+  {t:'Ο υπολογιστής γραφείου είναι μικρός και ελαφρύς και τον βάζουμε στην τσέπη.',a:false,why:'Ο υπολογιστής γραφείου έχει μεγάλη οθόνη και μένει πάνω στο γραφείο.',h:'Χωράει μια μεγάλη οθόνη στην τσέπη σου;'},
+  {t:'Το έξυπνο ρολόι είναι φορετή συσκευή.',a:true,why:'Το φοράμε στον καρπό, όπως το έξυπνο βραχιόλι και τα έξυπνα γυαλιά.',h:'Πού βάζουμε το ρολόι;'}])},
+ {name:'Ποιος είναι ποιος;',intro:'Τελευταίο μυστήριο: ταίριαξε κάθε υπολογιστή με τα χαρακτηριστικά του.',run:pairs([
+  ['Υπολογιστής γραφείου','desktop','Μεγάλη οθόνη: βλέπω πολλές λεπτομέρειες όταν ζωγραφίζω','Ποιος έχει την πιο μεγάλη οθόνη;'],
+  ['Έξυπνο κινητό','phone','Πολύ μικρό και ελαφρύ, χωράει στην τσέπη','Ποιος είναι ο πιο μικρός;'],
+  ['Φορητός υπολογιστής','laptop','Έχει πάνω του πληκτρολόγιο, κάμερα και μικρόφωνο και κλείνει σαν βιβλίο','Ποιος ανοιγοκλείνει;'],
+  ['Ταμπλέτα','tablet','Κινητή συσκευή με οθόνη αφής, μεγαλύτερη από του κινητού','Ποια έχει οθόνη αφής αλλά δεν χωράει στην τσέπη;']],'Ταίριαξε κάθε υπολογιστή με τα χαρακτηριστικά του.')}
+ ]},
+{title:'Ο Θησαυρός των Αρχείων',sub:'Αποθήκευση και μεταφορά αρχείων',ic:'flash',col:'#ffe9a8',
+ intro:'Τα αρχεία μου είναι ο πιο πολύτιμος θησαυρός! Βοήθησέ με να τα αποθηκεύσω και να τα μεταφέρω με ασφάλεια.',
+ stages:[
+ {name:'Γνώρισε τα μέσα αποθήκευσης',intro:'Πού κρύβονται τα αρχεία; Στα μέσα αποθήκευσης!',run:quiz([
+  {q:'Ποια από αυτά είναι η <b>μνήμη φλας</b>;',a:0,o:[['','flash','','μνήμη φλας'],['','card','Αυτή είναι η κάρτα μνήμης! Η μνήμη φλας έχει βύσμα στην άκρη.','κάρτα μνήμης'],['','disk','Αυτός είναι εξωτερικός δίσκος αποθήκευσης. Η μνήμη φλας είναι πιο μικρή!','δίσκος'],['','mouse','Αυτό είναι ποντίκι! Δεν αποθηκεύει αρχεία.','ποντίκι']],why:'Η μνήμη φλας είναι μικρή, ελαφριά και φτηνή. Είναι πολύ εύκολος τρόπος για να μεταφέρουμε αρχεία.'},
+  {q:'Ποιο μέσο αποθήκευσης χρησιμοποιούμε κυρίως σε φωτογραφικές μηχανές και κινητά τηλέφωνα;',a:1,o:[['Τη μνήμη φλας','flash','Η μνήμη φλας μπαίνει συνήθως στον υπολογιστή.'],['Την κάρτα μνήμης','card'],['Τον εκτυπωτή','printer','Ο εκτυπωτής τυπώνει, δεν αποθηκεύει!']],why:'Οι κάρτες μνήμης μπαίνουν σε κάμερες, φωτογραφικές μηχανές και κινητά. Αν ο υπολογιστής έχει την κατάλληλη υποδοχή, μπαίνουν και εκεί.'}])},
+ {name:'Το σεντούκι της μεταφοράς',intro:'Κάθε σωστή απάντηση ανοίγει ένα σεντούκι με θησαυρό!',run:quiz([
+  {q:'Θέλεις να πας εύκολα τις φωτογραφίες σου από τον υπολογιστή του σπιτιού στον υπολογιστή του σχολείου. Τι θα χρησιμοποιήσεις;',a:0,o:[['Μνήμη φλας','flash'],['Ηχεία','speakers','Τα ηχεία δεν κρατάνε αρχεία!'],['Πληκτρολόγιο','keyboard','Το πληκτρολόγιο γράφει, δεν μεταφέρει αρχεία.']],why:'Με τη μνήμη φλας μεταφέρουμε εύκολα αρχεία σε άλλον υπολογιστή.'},
+  {q:'Θέλεις να ανοίγεις τα αρχεία σου από <b>οποιονδήποτε υπολογιστή</b>, με το όνομα χρήστη και τον κωδικό σου. Πού θα τα αποθηκεύσεις;',a:1,o:[['Στον κάδο ανακύκλωσης','bin','Στον κάδο πάνε τα αρχεία που διαγράφουμε!'],['Στο νέφος (cloud)','cloud'],['Στην κάρτα μνήμης της φωτογραφικής μηχανής','card','Η κάρτα μένει μέσα στη μηχανή. Ψάξε κάτι μέσω διαδικτύου!']],why:'Το νέφος είναι υπηρεσία του διαδικτύου. Με λογαριασμό χρήστη συνδέεσαι από οποιονδήποτε υπολογιστή ή τοποθεσία. Το ΠΣΔ δίνει στους μαθητές την υπηρεσία +γραφίς.'},
+  {q:'Ο υπολογιστής σου γέμισε και θέλεις περισσότερο χώρο ή ένα αντίγραφο όλων των αρχείων για ασφάλεια. Τι θα συνδέσεις;',a:2,o:[['Μια κάμερα','webcam','Η κάμερα φτιάχνει νέα αρχεία, δεν δίνει χώρο!'],['Ένα μικρόφωνο','mic','Το μικρόφωνο ηχογραφεί, δεν αποθηκεύει.'],['Έναν εξωτερικό δίσκο αποθήκευσης','disk']],why:'Ο εξωτερικός δίσκος αποθήκευσης δίνει περισσότερο χώρο και μας βοηθά να μεταφέρουμε ή να κρατάμε αντίγραφα των αρχείων μας.'},
+  {q:'Διέγραψες κατά λάθος τη φωτογραφία σου. Πού θα την αναζητήσεις;',a:0,o:[['Στον κάδο ανακύκλωσης','bin'],['Πουθενά, χάθηκε για πάντα','','Μην ανησυχείς! Τα διαγραμμένα αρχεία δεν χάνονται αμέσως.'],['Στον εκτυπωτή','printer','Ο εκτυπωτής δεν κρατάει αρχεία!']],why:'Όταν διαγράφεις ένα αρχείο, μετακινείται στον κάδο ανακύκλωσης. Από εκεί μπορείς να το επαναφέρεις!'}],{chest:true})},
+ {name:'Βάλε τα αρχεία στους φακέλους',intro:'Τα αρχεία είναι σκόρπια! Σύρε το καθένα στον σωστό φάκελο.',run:dragSort([['Εικόνες','image'],['Βίντεο','photo'],['Ήχοι','sound'],['Έγγραφα','text']],[
+  {n:'φρούτο.jpg',i:'.jpg',b:0,ok:'Το jpg είναι φωτογραφία: στις Εικόνες!',w:'Το jpg είναι μορφή εικόνας!'},
+  {n:'ζωγραφιά.png',i:'.png',b:0,ok:'Το png είναι εικόνα!',w:'Το png είναι μορφή εικόνας, ιδανική για ζωγραφιές!'},
+  {n:'κινούμενο.gif',i:'.gif',b:0,ok:'Το gif δείχνει κινούμενη εικόνα από σκίτσα: στις Εικόνες!',w:'Το gif είναι κινούμενη εικόνα, όχι βίντεο!'},
+  {n:'εκδρομή.mp4',i:'.mp4',b:1,ok:'Το mp4 είναι βίντεο!',w:'Το mp4 είναι η πιο συνηθισμένη μορφή βίντεο.'},
+  {n:'τραγούδι.mp3',i:'.mp3',b:2,ok:'Το mp3 είναι ήχος!',w:'Το mp3 το ακούμε: είναι ήχος!'},
+  {n:'παροιμία.wav',i:'.wav',b:2,ok:'Το wav είναι ήχος!',w:'Το wav είναι μορφή αρχείου ήχου.'},
+  {n:'έκθεση.odt',i:'.odt',b:3,ok:'Το odt είναι κείμενο: στα Έγγραφα!',w:'Το odt είναι αρχείο κειμένου!'}],'Σε ποιον φάκελο ανήκει κάθε αρχείο;')},
+ {name:'Η τελική πρόκληση των αρχείων',intro:'Τελευταίο βήμα πριν από το πέμπτο κλειδί!',run:trueFalse([
+  {t:'Ο δίσκος αποθήκευσης έχει συνήθως χωρητικότητα πολλών GB ή και μεγαλύτερη.',a:true,why:'Ο δίσκος αποθήκευσης χωράει πάρα πολλά αρχεία.',h:'Ο δίσκος είναι το μεγαλύτερο «ντουλάπι» του υπολογιστή.'},
+  {t:'Ο δίσκος αποθήκευσης βρίσκεται πάντα μέσα στον υπολογιστή.',a:false,why:'Υπάρχει και εξωτερικός δίσκος αποθήκευσης, που τον συνδέουμε στον υπολογιστή.',h:'Θυμήσου τον εξωτερικό δίσκο!'},
+  {t:'Η μνήμη φλας έχει μεγαλύτερη χωρητικότητα από τον δίσκο αποθήκευσης.',a:false,why:'Η μνήμη φλας έχει συνήθως μερικά GB, μικρότερη χωρητικότητα από τον δίσκο αποθήκευσης.',h:'Η μνήμη φλας είναι μικρούλα…'},
+  {t:'Όλα τα μέσα αποθήκευσης μπορεί να χαλάσουν, γι’ αυτό κρατάμε αντίγραφα των αρχείων μας.',a:true,why:'Αν χαλάσει ένα μέσο αποθήκευσης, βρίσκουμε τα αντίγραφα που κρατήσαμε.',h:'Μπορεί ένα εξάρτημα να χαλάσει;'},
+  {t:'Ένα βίντεο ενός λεπτού είναι συνήθως μεγαλύτερο από μία φωτογραφία.',a:true,why:'Ένα βίντεο αποτελείται από πολλές εικόνες και ήχους, γι’ αυτό έχει πολύ μεγαλύτερο μέγεθος.',h:'Από τι αποτελείται ένα βίντεο;'}])}
+ ]}
+];
+
+const RAIN=[
+ {q:'Πάτα γρήγορα μόνο τα <b>πληκτρολόγια</b>!',t:['keyboard'],d:['mouse','monitor','speakers','mic','printer'],no:['Αυτό δεν έχει πλήκτρα!','Μπουπ! Λάθος συσκευή!','Ωχ! Μπερδέψαμε τη συσκευή με το πληκτρολόγιο!']},
+ {q:'Πάτα μόνο ό,τι <b>βγάζει φωτογραφίες</b>!',t:['webcam','photo'],d:['keyboard','mouse','speakers','printer','flash'],no:['Αυτό δεν έχει φακό!','Μπουπ! Δεν φωτογραφίζει αυτό!']},
+ {q:'Πάτα μόνο ό,τι έχει σχέση με <b>ήχο</b>: μικρόφωνα, ηχεία και αρχεία ήχου!',t:['mic','speakers','.mp3','.wav'],d:['keyboard','webcam','.jpg','.odt','printer'],no:['Σσσ… αυτό δεν κάνει ήχο!','Μπουπ! Αυτό δεν είναι ήχος!']},
+ {q:'Πάτα μόνο τις <b>κινητές συσκευές</b>: ταμπλέτες και έξυπνα κινητά!',t:['tablet','phone'],d:['desktop','printer','monitor','keyboard'],no:['Αυτό δεν χωράει στην τσάντα σου!','Μπουπ! Αυτό μένει στο γραφείο!']},
+ {q:'Πάτα μόνο τα <b>μέσα αποθήκευσης</b>!',t:['flash','card','disk'],d:['mic','webcam','mouse','speakers','keyboard'],no:['Αυτό δεν αποθηκεύει αρχεία!','Μπουπ! Εκεί δεν χωράνε αρχεία!']}];
+LEVELS.forEach((L,i)=>L.stages.push({name:'Μπόνους: Βροχή συσκευών',intro:'Ο Glitch ρίχνει συσκευές από τον ουρανό! Πιάσε όσες περισσότερες σωστές μπορείς σε 20 δευτερόλεπτα!',run:rain(RAIN[i])}));
+
+const BOSS=[
+ {q:'Η Υπατία ζωγραφίζει και θέλει να βλέπει πολλές λεπτομέρειες σε μεγάλη οθόνη. Ποιον υπολογιστή να διαλέξει;',a:0,o:[['Υπολογιστή γραφείου','desktop'],['Έξυπνο ρολόι','watch','Η οθόνη του ρολογιού είναι μικροσκοπική!'],['Έξυπνο κινητό','phone','Το κινητό έχει μικρή οθόνη.']]},
+ {q:'Ποια τριάδα δημιουργεί <b>κείμενο</b>, <b>εικόνα</b> και <b>ήχο</b>, με αυτή τη σειρά;',a:1,o:[['Ηχεία, οθόνη, ποντίκι'],['Πληκτρολόγιο, κάμερα, μικρόφωνο'],['Μικρόφωνο, πληκτρολόγιο, κάμερα','','Σωστές συσκευές, λάθος σειρά!']]},
+ {q:'Σε ποιον υπολογιστή <b>συνδέουμε</b> συνήθως ξεχωριστή κάμερα;',a:2,o:[['Στην ταμπλέτα','tablet','Η ταμπλέτα έχει ενσωματωμένη κάμερα!'],['Στο έξυπνο κινητό','phone','Το κινητό έχει ενσωματωμένη κάμερα!'],['Στον υπολογιστή γραφείου','desktop']]},
+ {q:'Ποιο αρχείο είναι συνήθως το <b>μεγαλύτερο</b>;',a:0,o:[['Βίντεο ενός λεπτού (mp4)','.mp4'],['Μία σελίδα κειμένου (odt)','.odt','Το κείμενο έχει μόνο μερικά KB!'],['Ήχος ενός λεπτού (mp3)','.mp3','Το mp3 είναι αρκετά μικρό.']]},
+ {q:'Ποιο μέσο είναι μικρό, ελαφρύ, φτηνό και ιδανικό για να μεταφέρουμε αρχεία;',a:1,o:[['Ο εκτυπωτής','printer'],['Η μνήμη φλας','flash'],['Τα ηχεία','speakers']]},
+ {q:'Θέλεις τα αρχεία σου να είναι διαθέσιμα από οποιονδήποτε υπολογιστή, μέσω διαδικτύου. Πού τα αποθηκεύεις;',a:2,o:[['Στον κάδο ανακύκλωσης','bin'],['Σε μια κάρτα μνήμης','card','Την κάρτα πρέπει να την έχεις μαζί σου!'],['Στο νέφος','cloud']]},
+ {q:'Η Υπατία βγάζει φωτογραφία με την εφαρμογή κάμερας. Τι μορφή έχει συνήθως το αρχείο;',a:0,o:[['jpg','.jpg'],['mp3','.mp3','Το mp3 είναι ήχος!'],['odt','.odt','Το odt είναι κείμενο!']]},
+ {q:'Πώς αποθηκεύει ο υπολογιστής όλα τα δεδομένα: εικόνα, βίντεο, ήχο, κείμενο, αριθμούς;',a:1,o:[['Με χρώματα'],['Με δυαδικά ψηφία, 0 και 1'],['Με γράμματα του αλφαβήτου']]},
+ {q:'Διέγραψες κατά λάθος ένα αρχείο. Από πού μπορείς να το επαναφέρεις;',a:2,o:[['Από το πληκτρολόγιο','keyboard'],['Από την κάμερα','webcam'],['Από τον κάδο ανακύκλωσης','bin']]}
+];
+
+/* ---------- LAB: Το χάος στο εργαστήριο ---------- */
+const kbKeys=()=>{let o='';[4,10,16].forEach(y=>{const x0=9-y*.27,W=202+y*.54,n=14,g=1.6,w=(W-g*(n-1))/n;for(let i=0;i<n;i++)o+=`<rect x="${(x0+i*(w+g)).toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="4.6" rx="1" fill="url(#gKey)"/>`});
+ const y=22,x0=9-y*.27,W=202+y*.54;o+=`<rect x="${x0.toFixed(1)}" y="${y}" width="${(W*.2).toFixed(1)}" height="5" rx="1" fill="url(#gKey)"/><rect x="${(x0+W*.24).toFixed(1)}" y="${y}" width="${(W*.5).toFixed(1)}" height="5" rx="1" fill="url(#gKey)"/><rect x="${(x0+W*.78).toFixed(1)}" y="${y}" width="${(W*.22).toFixed(1)}" height="5" rx="1" fill="url(#gKey)"/>`;return o};
+const vents=()=>Array.from({length:8},(_,i)=>`<path d="M16 ${92+i*6}h48" stroke="#121417" stroke-width="2.2"/>`).join('');
+const mesh=()=>Array.from({length:7},(_,i)=>`<path d="M11 ${12+i*4}h28" stroke="#7d858e" stroke-width=".9"/>`).join('');
+const ART={
+ monitor:['0 0 200 185',`<path d="M88 122h24l7 46H81z" fill="url(#gMet)"/><ellipse cx="100" cy="173" rx="56" ry="10" fill="url(#gMet)"/><ellipse cx="100" cy="171" rx="50" ry="6" fill="#f2f5f8" opacity=".5"/><rect x="3" y="3" width="194" height="122" rx="9" fill="url(#gDark)"/><rect x="11" y="11" width="178" height="104" rx="3" fill="url(#gGlass)"/>
+  <g class="scr"><rect x="11" y="11" width="178" height="104" rx="3" fill="#39c0f0"/><rect x="72" y="22" width="56" height="48" rx="14" fill="#e8f6ff" stroke="#1d1b3a" stroke-width="3"/><rect x="80" y="30" width="40" height="30" rx="8" fill="#1d1b3a"/><circle cx="92" cy="44" r="4.5" fill="#5ff0ff"/><circle cx="108" cy="44" r="4.5" fill="#5ff0ff"/><path d="M93 52q7 5 14 0" stroke="#5ff0ff" stroke-width="2.5" fill="none" stroke-linecap="round"/><text x="100" y="98" text-anchor="middle" font-family="Comfortaa,sans-serif" font-weight="700" font-size="17" fill="#fff">Ευχαριστώ!</text></g>
+  <path d="M11 11h86L52 115H11z" fill="#fff" opacity=".07"/><circle cx="183" cy="120" r="1.8" fill="#7cf29c"/>`],
+ webcam:['0 0 50 42',`<path d="M15 32h20l5 10H10z" fill="url(#gDark)"/><ellipse cx="25" cy="18" rx="23" ry="16" fill="url(#gDark)"/><ellipse cx="25" cy="12" rx="18" ry="7" fill="#fff" opacity=".08"/><circle cx="25" cy="18" r="10.5" fill="url(#gMet)"/><circle cx="25" cy="18" r="7.5" fill="url(#gLens)"/><circle cx="22.5" cy="15.5" r="2" fill="#fff" opacity=".85"/><circle class="cled" cx="41" cy="12" r="2.2" fill="#444"/>`],
+ keyboard:['0 0 220 32',`<path d="M8 1h204l8 28H0z" fill="url(#gDark)"/><path d="M0 29h220v3H0z" fill="#121417"/>${kbKeys()}`],
+ mouse:['0 0 28 42',`<path d="M14 1C5 1 2 10 2 20s4 21 12 21 12-11 12-21S23 1 14 1z" fill="url(#gPlast)" stroke="#9aa1a9"/><path d="M14 1v15M3 16h22" stroke="#9aa1a9" stroke-width=".9"/><rect x="12" y="5" width="4" height="8" rx="2" fill="#3a3f47"/><path d="M6 8q2-5 6-6" stroke="#fff" stroke-width="2" fill="none" opacity=".9"/>`],
+ speaker:['0 0 50 100',`<rect x="2" y="2" width="46" height="96" rx="6" fill="url(#gDark)"/><rect x="2" y="2" width="6" height="96" rx="3" fill="#fff" opacity=".08"/><circle cx="25" cy="22" r="8.5" fill="url(#gCone)" stroke="#8b939c" stroke-width="1.2"/><g class="cone"><circle cx="25" cy="62" r="18" fill="url(#gCone)" stroke="#8b939c" stroke-width="2"/><circle cx="25" cy="62" r="6" fill="#1a1b1e" stroke="#555"/></g><circle cx="21" cy="57" r="3" fill="#fff" opacity=".15"/>`],
+ mic:['0 0 50 110',`<ellipse cx="25" cy="104" rx="22" ry="5.5" fill="url(#gDark)"/><rect x="22" y="40" width="6" height="64" fill="url(#gMet)"/><rect x="9" y="2" width="32" height="44" rx="16" fill="url(#gMet)" stroke="#7d858e"/>${mesh()}<rect x="9" y="34" width="32" height="6" fill="#2c3036"/><path d="M14 10q3-6 8-7" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/>`],
+ printer:['0 0 130 100',`<path d="M32 2h66l-4 24H36z" fill="#fff" stroke="#c9ced4"/><rect x="4" y="22" width="122" height="64" rx="9" fill="url(#gPlast)" stroke="#a9b0b8" stroke-width="1.5"/><rect x="4" y="22" width="122" height="12" rx="6" fill="#fff" opacity=".7"/><rect x="22" y="58" width="86" height="7" rx="2" fill="#2b2f35"/><rect x="96" y="38" width="22" height="10" rx="2" fill="#3a3f47"/><circle cx="100" cy="43" r="1.6" fill="#7cf29c"/><circle cx="106" cy="43" r="1.6" fill="#ffd23f"/><circle cx="112" cy="43" r="1.6" fill="#ff5d73"/><rect x="10" y="86" width="12" height="5" rx="1" fill="#5a6169"/><rect x="108" y="86" width="12" height="5" rx="1" fill="#5a6169"/>
+  <g class="pout"><rect x="34" y="62" width="62" height="36" fill="#fff" stroke="#c9ced4"/><text x="65" y="84" text-anchor="middle" font-family="Comfortaa,sans-serif" font-weight="700" font-size="11" fill="#ff5d73">ΜΠΡΑΒΟ!</text></g>`],
+ tower:['0 0 80 150',`<rect x="2" y="2" width="76" height="146" rx="6" fill="url(#gDark)"/><rect x="8" y="8" width="64" height="134" rx="4" fill="#2a2e35"/><rect x="14" y="13" width="52" height="7" rx="2" fill="#14161a"/><circle class="pwr" cx="40" cy="31" r="7.5" fill="#3a3f47" stroke="#9aa2ab" stroke-width="1.5"/><path d="M40 27v4M36.6 28.3a4.8 4.8 0 1 0 6.8 0" stroke="#dfe4ea" stroke-width="1.3" fill="none" stroke-linecap="round"/><rect x="33" y="44" width="14" height="5" rx="1" fill="#08090b" stroke="#666"/><rect x="33" y="53" width="14" height="5" rx="1" fill="#08090b" stroke="#666"/><circle cx="57" cy="31" r="1.8" fill="#7cf29c"/>${vents()}<rect x="2" y="2" width="7" height="146" rx="3" fill="#fff" opacity=".07"/>`],
+ flash:['0 0 14 34',`<rect x="3" y="0" width="8" height="10" fill="url(#gMet)" stroke="#8b939c" stroke-width=".8"/><rect x="4.6" y="3" width="1.8" height="2.2" fill="#555"/><rect x="7.6" y="3" width="1.8" height="2.2" fill="#555"/><rect x=".5" y="9" width="13" height="25" rx="3" fill="#1e88e5"/><rect x="2.2" y="12" width="3" height="18" rx="1.5" fill="#fff" opacity=".35"/>`],
+ banana:['0 0 70 35',`<path d="M4 9c10 23 47 27 62 8 2-3-1-6-4-4-16 10-39 8-52-8-2-3-8 0-6 4z" fill="url(#gYel)" stroke="#b18a17" stroke-width="1.5"/><path d="M3 9l-3-5 6 1z M64 13l5-3-1 6z" fill="#6b4a1a"/><path d="M12 13q20 16 46 6" stroke="#d9a915" fill="none" stroke-width="1.5"/>`],
+ ball:['0 0 60 60',`<circle cx="30" cy="30" r="28" fill="url(#gBall)" stroke="#555" stroke-width="1.5"/><path d="M30 19l10 7-4 12H24l-4-12z" fill="#222"/><path d="M30 2v17M50 13l-10 13M51 47l-15-9M9 47l15-9M10 13l10 13" stroke="#555" stroke-width="1.2"/><path d="M22 3q8-3 16 0l-4 6h-8zM55 20q4 8 2 16l-7-2 1-9zM5 20q-4 8-2 16l7-2-1-9zM42 54q-12 6-24 0l5-6h14z" fill="#222"/><ellipse cx="20" cy="15" rx="7" ry="4" fill="#fff" opacity=".8"/>`],
+ mug:['0 0 45 50',`<path class="steam" d="M14 8q-5-4 0-9M24 8q-5-4 0-9" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".9"/><path d="M34 18h4a7 7 0 0 1 0 15h-4" stroke="#b72f2f" stroke-width="4.5" fill="none"/><path d="M4 12h30v30a7 7 0 0 1-7 7H11a7 7 0 0 1-7-7z" fill="url(#gMug)"/><ellipse cx="19" cy="12" rx="15" ry="3.5" fill="#5a2d0c"/><path d="M9 18v22" stroke="#fff" stroke-width="2.5" opacity=".35" stroke-linecap="round"/>`],
+ shoe:['0 0 80 45',`<path d="M4 30q0-14 10-19l14-6q6 9 18 9l22 6q10 4 10 14v4H4z" fill="url(#gShoe)" stroke="#8a1c2e" stroke-width="1.5"/><path d="M2 33h76v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#f4f4f4" stroke="#b9b9b9"/><path d="M28 12l6 6M34 10l6 6M40 11l5 5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M10 20q4-8 12-11" stroke="#fff" stroke-width="2" opacity=".4" fill="none"/>`],
+ sock:['0 0 40 60',`<path d="M10 2h18v30q0 9 7 14 6 7-4 12-12 4-24-6Q2 46 6 38l4-8z" fill="#fff" stroke="#999" stroke-width="1.5"/><path d="M10 8h18M10 15h18" stroke="#ff5d73" stroke-width="4"/><path d="M34 22q4-4 0-8M38 28q5-5 0-10" stroke="#9bdc3f" stroke-width="2" fill="none" stroke-linecap="round"/>`]
+};
+const art=(k,fit)=>`<svg viewBox="${ART[k][0]}" ${fit?'':'preserveAspectRatio="none"'}>${ART[k][1]}</svg>`;
+const ROOM=`<svg class="room" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
+<rect width="1000" height="480" fill="url(#gWall)"/><rect y="468" width="1000" height="14" fill="#c4ccd5"/><rect y="480" width="1000" height="220" fill="url(#gFloor)"/>
+${[520,570,630].map(y=>`<path d="M0 ${y}h1000" stroke="#7a4a26" stroke-width="2" opacity=".25"/>`).join('')}${[[120,480,520],[420,520,570],[760,480,520],[260,570,630],[640,570,630],[900,520,570],[90,630,700],[520,630,700]].map(([x,a,b])=>`<path d="M${x} ${a}V${b}" stroke="#7a4a26" stroke-width="2" opacity=".2"/>`).join('')}
+<rect x="636" y="36" width="268" height="198" rx="6" fill="#f6f8fa" stroke="#c3cad2" stroke-width="3"/><rect x="650" y="50" width="240" height="170" fill="url(#gSky)"/><circle cx="840" cy="90" r="22" fill="#ffe27a"/><path d="M680 170q20-22 44-8 18-16 40 0 22 0 22 18H676q-8-6 4-10z" fill="#fff" opacity=".9"/><path d="M650 165l70-70 40 50 50-40 80 70v45H650z" fill="#8ac7a6" opacity=".5"/><path d="M770 50v170M650 135h240" stroke="#f6f8fa" stroke-width="8"/><rect x="626" y="232" width="288" height="12" rx="3" fill="#e2e7ec"/>
+<rect x="88" y="56" width="226" height="126" rx="6" fill="#fff" stroke="#c3cad2" stroke-width="3"/><rect x="100" y="68" width="202" height="30" rx="4" fill="#39c0f0"/><text x="201" y="89" text-anchor="middle" font-family="Comfortaa,sans-serif" font-weight="700" font-size="17" fill="#fff">ΕΡΓΑΣΤΗΡΙΟ</text><text x="201" y="124" text-anchor="middle" font-family="Comfortaa,sans-serif" font-weight="700" font-size="17" fill="#1d1b3a">ΠΛΗΡΟΦΟΡΙΚΗΣ</text><path d="M120 150h162M140 164h122" stroke="#c9ced4" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="62" r="4" fill="#ff5d73"/><circle cx="302" cy="62" r="4" fill="#ff5d73"/>
+<circle cx="400" cy="90" r="34" fill="#fff" stroke="#9aa2ab" stroke-width="5"/><path d="M400 90V68M400 90l14 8" stroke="#1d1b3a" stroke-width="4" stroke-linecap="round"/><circle cx="400" cy="90" r="3" fill="#ff5d73"/>
+<rect x="690" y="412" width="36" height="36" rx="6" fill="#f6f8fa" stroke="#b9c0c8" stroke-width="2"/><circle cx="702" cy="430" r="3" fill="#5a6169"/><circle cx="714" cy="430" r="3" fill="#5a6169"/>
+<path d="M930 690c-6-40 6-70 26-92M960 690c0-50 16-80 34-96M945 690c-14-34-30-50-50-58" stroke="#2e8b57" stroke-width="10" fill="none" stroke-linecap="round"/><ellipse cx="956" cy="600" rx="16" ry="30" fill="#3aa86b" transform="rotate(30 956 600)"/><ellipse cx="900" cy="636" rx="14" ry="26" fill="#3aa86b" transform="rotate(-50 900 636)"/>
+<ellipse cx="530" cy="568" rx="380" ry="22" fill="#000" opacity=".12"/>
+<rect x="208" y="388" width="14" height="160" fill="#5a6169"/><rect x="836" y="388" width="14" height="160" fill="#5a6169"/>
+<path d="M190 318H870L890 372H170Z" fill="url(#gWoodTop)"/><path d="M190 318H870L873 326H187Z" fill="#fff" opacity=".18"/><rect x="170" y="372" width="720" height="22" fill="url(#gWood)"/><rect x="184" y="394" width="20" height="172" fill="url(#gLeg)"/><rect x="856" y="394" width="20" height="172" fill="url(#gLeg)"/>
+<rect x="18" y="404" width="150" height="160" rx="4" fill="url(#gWood)"/><rect x="12" y="396" width="162" height="10" rx="3" fill="#d39a62"/><rect x="30" y="420" width="126" height="60" rx="4" fill="none" stroke="#7a4520" stroke-width="2.5"/><rect x="30" y="490" width="126" height="60" rx="4" fill="none" stroke="#7a4520" stroke-width="2.5"/><rect x="80" y="446" width="26" height="6" rx="3" fill="#d6dee7"/><rect x="80" y="516" width="26" height="6" rx="3" fill="#d6dee7"/>
+<path d="M24 604l-16-28h84l16 28z" fill="#e0b27c"/><path d="M174 604l16-28h-84l-16 28z" fill="#a8743c"/><rect x="24" y="604" width="150" height="92" fill="url(#gBox)"/><path d="M24 604h150" stroke="#8f5c2a" stroke-width="2"/><rect x="40" y="630" width="118" height="40" rx="4" fill="#f6e6cc"/><text x="99" y="647" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="12" fill="#6b4318">ΔΕΝ ΑΝΗΚΟΥΝ</text><text x="99" y="663" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="12" fill="#6b4318">ΣΤΟ ΕΡΓΑΣΤΗΡΙΟ</text><rect x="722" y="244" width="16" height="8" rx="2" fill="#b9c0c8"/><path d="M730 252v10q0 6 6 6" stroke="#8a929b" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg>`;
+ART.scanner=['0 0 130 32',`<path d="M8 2h114l8 20H0z" fill="url(#gPlast)" stroke="#a9b0b8" stroke-width="1.5"/><path d="M16 5h98l5 12H11z" fill="#dfe4ea"/><rect class="sbar" x="12" y="6" width="5" height="11" rx="2" fill="#5ff0ff" opacity=".9"/><rect x="0" y="22" width="130" height="9" rx="2" fill="#9aa2ab"/><circle cx="118" cy="26.5" r="2" fill="#7cf29c"/><rect x="96" y="25" width="14" height="3" rx="1.5" fill="#5a6169"/>`];
+ART.phones=['0 0 60 60',`<path d="M11 36Q11 6 30 6t19 30" stroke="#2a2e35" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M14 30Q15 12 30 12" stroke="#fff" stroke-width="1.5" fill="none" opacity=".25"/><ellipse cx="11" cy="42" rx="8" ry="13" fill="url(#gDark)"/><ellipse cx="49" cy="42" rx="8" ry="13" fill="url(#gDark)"/><ellipse cx="13" cy="42" rx="4" ry="9" fill="#5a6169"/><ellipse cx="47" cy="42" rx="4" ry="9" fill="#5a6169"/><path d="M9 55q-2 4 4 5" stroke="#2a2e35" stroke-width="2" fill="none"/>`];
+const ARIN=`<svg viewBox="0 0 52 30"><path d="M2 15h24M18 7l8 8-8 8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="31" y="3" width="19" height="24" rx="3" fill="#fff"/></svg>`;
+const AROUT=`<svg viewBox="0 0 52 30"><rect x="2" y="3" width="19" height="24" rx="3" fill="#fff"/><path d="M26 15h24M42 7l8 8-8 8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ARR=`<svg viewBox="0 0 40 40"><path d="M4 20h28M22 9l11 11-11 11" stroke="#1d1b3a" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const DEV={
+ keyboard:{a:'το',n:'πληκτρολόγιο',w:'ΠΛΗΚΤΡΟΛΟΓΙΟ',io:'in',f:'Πατάω τα πλήκτρα και γράφω κείμενο: γράμματα, σύμβολα και αριθμούς.',c:'Έχω πολλά πλήκτρα με γράμματα, αριθμούς και σύμβολα.'},
+ mouse:{a:'το',n:'ποντίκι',w:'ΠΟΝΤΙΚΙ',io:'in',f:'Κινεί τον δείκτη στην οθόνη. Με τα πλήκτρα του δίνω οδηγίες στον υπολογιστή.',c:'Με κουνάς πάνω στο γραφείο και κινείται ένας δείκτης στην οθόνη.'},
+ mic:{a:'το',n:'μικρόφωνο',w:'ΜΙΚΡΟΦΩΝΟ',io:'in',f:'Περνάει μέσα στον υπολογιστή ήχους: φωνή, μουσική κ.ά.',c:'«Ακούω» τη φωνή σου και την περνάω μέσα στον υπολογιστή.'},
+ webcam:{a:'η',n:'κάμερα',w:'ΚΑΜΕΡΑ',io:'in',f:'Περνάει μέσα στον υπολογιστή εικόνες ή βίντεο.',c:'Έχω φακό και «βλέπω» ό,τι συμβαίνει μπροστά μου.'},
+ scanner:{a:'ο',n:'σαρωτής',w:'ΣΑΡΩΤΗΣ',io:'in',f:'Περνάει μέσα στον υπολογιστή εικόνες τυπωμένες σε χαρτί.',c:'Βάζεις πάνω μου μια ζωγραφιά σε χαρτί και την περνάω μέσα στον υπολογιστή.'},
+ monitor:{a:'η',n:'οθόνη',w:'ΟΘΟΝΗ',io:'out',f:'Εμφανίζει κείμενο και εικόνες για να τα βλέπω.',c:'Απέναντι από τα μάτια σου δείχνω κείμενα και εικόνες.'},
+ printer:{a:'ο',n:'εκτυπωτής',w:'ΕΚΤΥΠΩΤΗΣ',io:'out',f:'Γράφει στο χαρτί κείμενο και εικόνες.',c:'Βάζεις χαρτί μέσα μου και βγάζω τις εργασίες σου τυπωμένες.'},
+ speaker:{a:'το',n:'ηχείο',w:'ΗΧΕΙΟ',alt:['ΗΧΕΙΑ'],pl:'ηχεία',io:'out',f:'Αναπαράγουν ήχους από τον υπολογιστή για να τους ακούσω.',c:'Από μέσα μου βγαίνει η μουσική και κάθε ήχος του υπολογιστή.'},
+ phones:{a:'τα',n:'ακουστικά',w:'ΑΚΟΥΣΤΙΚΑ',plural:1,io:'out',f:'Αναπαράγουν ήχους από τον υπολογιστή, μόνο για τα δικά μου αυτιά.',c:'Με φοράς στα αυτιά σου και ακούς χωρίς να ενοχλείς τους άλλους.'},
+ tower:{a:'η',n:'κεντρική μονάδα',w:'ΚΕΝΤΡΙΚΗ ΜΟΝΑΔΑ',io:'cpu',f:'Η βασική συσκευή του υπολογιστή γραφείου. Εκεί επεξεργάζεται και αποθηκεύει τα δεδομένα.',c:'Είμαι η βασική συσκευή του υπολογιστή γραφείου. Όλες οι άλλες συσκευές συνδέονται σε μένα.'},
+ flash:{a:'η',n:'μνήμη φλας',w:'ΜΝΗΜΗ ΦΛΑΣ',io:'sto',f:'Αποθηκεύει δεδομένα για να τα μεταφέρω εύκολα σε άλλον υπολογιστή.',c:'Είμαι μικρή και ελαφριά. Μπαίνω στη θύρα USB και κρατάω αρχεία.'}};
+const IOL={in:'Είσοδος',out:'Έξοδος',cpu:'Βασική συσκευή',sto:'Αποθήκευση'};
+const Cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+function IOQ(t){const d=DEV[t],nm=`${Cap(d.a)} ${d.n}`;
+ if(t==='tower')return{q:'Τι γίνεται μέσα στην κεντρική μονάδα;',a:0,o:[{t:'Επεξεργασία και αποθήκευση',s:'των δεδομένων'},{t:'Τυπώνει στο χαρτί',s:'κείμενο και εικόνες'},{t:'Περνάει ήχους',s:'μέσα στον υπολογιστή'}],why:'Σωστά! Η κεντρική μονάδα επεξεργάζεται και αποθηκεύει τα δεδομένα. Σε αυτήν συνδέονται οι συσκευές για είσοδο και για έξοδο.',no:'Αυτό το κάνει μια περιφερειακή συσκευή. Τι γίνεται όμως ΜΕΣΑ στο κουτί; Ξαναδοκίμασε!'};
+ if(t==='flash')return{q:'Σε τι μας χρησιμεύει η μνήμη φλας;',a:2,o:[{t:'Είσοδος',s:'γράφει γράμματα'},{t:'Έξοδος',s:'δείχνει εικόνες'},{t:'Αποθήκευση',s:'κρατάει αρχεία για να τα μεταφέρω'}],why:'Σωστά! Η μνήμη φλας αποθηκεύει δεδομένα για να τα μεταφέρουμε εύκολα σε άλλον υπολογιστή.',no:'Η μνήμη φλας δεν έχει πλήκτρα ούτε οθόνη! Σκέψου τι κρατάει μέσα της.'};
+ const isIn=d.io==='in',v=d.plural;
+ return{q:`${nm} ${v?'είναι συσκευές':'είναι συσκευή'} για είσοδο ή για έξοδο;`,a:isIn?0:1,o:[{t:'Είσοδος',s:'δίνω στον υπολογιστή κείμενο, εικόνα ή ήχο',c:'in',ic:ARIN},{t:'Έξοδος',s:'ο υπολογιστής μού δείχνει ή μου κάνει να ακούσω',c:'out',ic:AROUT}],
+  why:`${isIn?'Σωστά, είσοδος!':'Σωστά, έξοδος!'} ${nm}: ${d.f.charAt(0).toLowerCase()+d.f.slice(1)}`,
+  no:isIn?`Όχι ακόμα! ${nm} ${v?'περνάνε':'περνάει'} κάτι ΜΕΣΑ στον υπολογιστή. Ξανασκέψου!`:`Όχι ακόμα! ${nm} ${v?'μας δίνουν':'μας δίνει'} κάτι ΑΠΟ τον υπολογιστή, για να το δούμε ή να το ακούσουμε.`}}
+const ORDER=['keyboard','mouse','mic','webcam','scanner','monitor','printer','speaker','phones','tower','flash'];
+const LAB_ITEMS=[
+ {id:'monitor',type:'monitor',x:236,y:432,w:200,h:185,r:-10},{id:'webcam',type:'webcam',x:905,y:372,w:50,h:42,r:-20},
+ {id:'keyboard',type:'keyboard',x:600,y:645,w:220,h:32,r:7},{id:'mouse',type:'mouse',x:860,y:595,w:28,h:42,r:40},
+ {id:'spk1',type:'speaker',x:470,y:452,w:50,h:100,r:15},{id:'spk2',type:'speaker',x:928,y:250,w:50,h:100,r:-8},
+ {id:'mic',type:'mic',x:520,y:560,w:50,h:110,r:70},{id:'printer',type:'printer',x:675,y:540,w:130,h:100,r:-6},
+ {id:'tower',type:'tower',x:870,y:440,w:80,h:150,r:12},{id:'flash',type:'flash',x:420,y:640,w:14,h:34,r:60},
+ {id:'scanner',type:'scanner',x:850,y:660,w:130,h:32,r:-4},{id:'phones',type:'phones',x:396,y:400,w:60,h:60,r:20},
+ {id:'banana',type:'junk',x:330,y:632,w:70,h:35,r:-15},{id:'ball',type:'junk',x:190,y:612,w:60,h:60,r:0},
+ {id:'mug',type:'junk',x:640,y:425,w:45,h:50,r:0},{id:'shoe',type:'junk',x:560,y:478,w:80,h:45,r:10}];
+const LAB_SLOTS=[
+ {id:'monitor',acc:'monitor',x:400,y:150,w:200,h:185,tx:575,ty:168},{id:'webcam',acc:'webcam',x:475,y:110,w:50,h:42,tx:500,ty:104},
+ {id:'keyboard',acc:'keyboard',x:390,y:340,w:220,h:32,tx:470,ty:400},{id:'mouse',acc:'mouse',x:632,y:333,w:28,h:42,tx:646,ty:404},
+ {id:'spkL',acc:'speaker',x:328,y:238,w:50,h:100,tx:353,ty:232},{id:'spkR',acc:'speaker',x:622,y:238,w:50,h:100,tx:647,ty:232},
+ {id:'mic',acc:'mic',x:236,y:226,w:50,h:110,tx:261,ty:220},{id:'printer',acc:'printer',x:28,y:300,w:130,h:100,tx:93,ty:296},
+ {id:'scanner',acc:'scanner',x:700,y:340,w:130,h:32,tx:765,ty:404},{id:'phones',acc:'phones',x:700,y:252,w:60,h:60,tx:730,ty:246},
+ {id:'tower',acc:'tower',x:740,y:405,w:80,h:150,tx:780,ty:400},{id:'flash',acc:'flash',x:773,y:446,w:14,h:34,tx:830,ty:478,need:'tower'},
+ {id:'box',acc:'junk',x:14,y:572,w:170,h:126,box:true}];
+const PLACE={monitor:'Η οθόνη μπαίνει στη μέση, απέναντι από τα μάτια σου.',webcam:'Η κάμερα κάθεται πάνω από την οθόνη, για να βλέπει το πρόσωπό σου.',keyboard:'Το πληκτρολόγιο μπαίνει μπροστά σου, για να γράφεις άνετα.',mouse:'Το ποντίκι μπαίνει δίπλα στο πληκτρολόγιο.',speaker:'Ένα ηχείο σε κάθε πλευρά της οθόνης: ακούς κι από τα δύο αυτιά!',mic:'Το μικρόφωνο μπαίνει πάνω στο γραφείο, κοντά σου.',printer:'Ο εκτυπωτής μπαίνει στο ντουλαπάκι δίπλα στο γραφείο.',tower:'Η κεντρική μονάδα μπαίνει κάτω από το γραφείο.',scanner:'Ο σαρωτής μπαίνει πάνω στο γραφείο, δίπλα στο ποντίκι.',phones:'Τα ακουστικά κρεμιούνται στο γαντζάκι, έτοιμα να τα φορέσεις.',flash:'Η μνήμη φλας μπαίνει στη θύρα USB της κεντρικής μονάδας.'};
+const JUNK={banana:'Τα φαγητά μακριά από τους υπολογιστές! Η μπανάνα πάει στην κούτα.',ball:'Η μπάλα είναι για την αυλή, όχι για το εργαστήριο!',mug:'Σωστά! Τα υγρά μακριά από τον υπολογιστή: αν χυθούν, μπορεί να τον χαλάσουν.',shoe:'Ένα παπούτσι στο εργαστήριο; Ο Glitch έχει περίεργο χιούμορ!',sock:'Πφφ! Η βρόμικη κάλτσα του Glitch πάει στην κούτα!'};
+const P=o=>`left:${o.x/10}%;top:${o.y/7}%;width:${o.w/10}%;height:${o.h/7}%`;
+const LAT={e:'ε',r:'ρ',t:'τ',y:'υ',u:'θ',i:'ι',o:'ο',p:'π',a:'α',s:'σ',d:'δ',f:'φ',g:'γ',h:'η',j:'ξ',k:'κ',l:'λ',z:'ζ',x:'χ',c:'ψ',v:'ω',b:'β',n:'ν',m:'μ',w:'ς'};
+const toGr=v=>[...v].map(c=>{const l=c.toLowerCase();return LAT[l]?(c===l?LAT[l]:LAT[l].toUpperCase()):c}).join('');
+const normW=v=>toGr(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/^\s*(Ο|Η|ΤΟ|ΤΑ|ΟΙ)\s+/,'').replace(/[^Α-Ω]/g,'');
+const dcard=t=>`<div class="dc"><div class="ic">${art(t,1)}</div><div><b>${Cap(DEV[t].pl||DEV[t].n)}</b><span>${DEV[t].f}</span></div></div>`;
+
+function lab(){$$('.peek,.chip').forEach(p=>p.remove());closeModal();document.body.dataset.world=7;streak=0;
+ const items=LAB_ITEMS.map(x=>({...x,cx:x.x,cy:x.y,sc:1}));let miss=0,nmiss=0,ioMiss=0,hints=0,pts=0,count=0,sel=null,on=true,thrown=false,tags=false;const named=new Set(),timers=[];
+ leave=()=>{timers.forEach(t=>clearTimeout(t));on=false;closeModal()};
+ const totalJunk=()=>items.filter(i=>i.type==='junk').length;
+ app.innerHTML=`<section><div class="lvhead"><div class="t"><p class="kick">Ειδική αποστολή</p><h2>Το χάος στο εργαστήριο</h2></div><div class="combo" id="combo"></div></div>
+ <div class="buddy"><div class="bot" id="bot"></div><div class="bubble" id="bub"></div></div>
+ <p class="mobnote" style="color:#fff">Σύρε το δωμάτιο πλάγια για να δεις όλο το εργαστήριο, ή γύρισε τη συσκευή οριζόντια!</p>
+ <div class="labgrid"><div class="labwrap"><div class="lab" id="lab">${ROOM}${LAB_SLOTS.map(s=>`<div class="lslot ${s.box?'box':''}" data-slot="${s.id}" tabindex="0" role="button" aria-label="Θέση" ${s.need?'hidden':''} style="${P(s)}"></div>`).join('')}${LAB_SLOTS.filter(s=>!s.box).map(s=>`<div class="tag" data-tag="${s.id}" style="left:${s.tx/10}%;top:${s.ty/7}%"></div>`).join('')}<div class="dim"></div></div></div>
+ <aside class="clip"><h3>Δελτίο εργασίας</h3><p class="sub">Τεχνικός: ${S.name||'εξερευνητής'} · Εργαστήριο Πληροφορικής</p><div class="meter"><i id="mtr"></i></div>
+ <ul class="rows">${ORDER.map(t=>`<li data-row="${t}"><div class="ic">${art(t,1)}</div><div class="nm">${t==='speaker'?'_ _ _ _ _ <small>(0/2)</small>':DEV[t].w.split('').map(c=>c===' '?'&nbsp;':'_').join(' ')}</div><div class="ck"></div></li>`).join('')}</ul>
+ <div class="iosum"><span class="iochip in">Είσοδος: <b id="sin">0</b></span><span class="iochip out">Έξοδος: <b id="sout">0</b></span></div>
+ <div class="junkrow"><span>Στην κούτα</span><span id="jc">0 / 4</span></div>
+ <div class="cliptools"><button class="btn alt" id="htag">Ετικέτες: όχι</button><button class="btn alt" id="hint">Φακός: δείξε θέση</button></div></aside></div>
+ <p class="tip" style="color:#fff">Σύρε κάθε συσκευή στη θέση της, ή πάτα τη συσκευή και μετά τη θέση. Ό,τι δεν είναι συσκευή υπολογιστή πάει στην κούτα!</p></section>`;
+ const L=$('#lab'),bub=$('#bub'),bot=$('#bot');
+ const say=(t,m='happy')=>{blip();bub.innerHTML=t;bot.innerHTML=byte(m);bub.classList.remove('pop');void bub.offsetWidth;bub.classList.add('pop')};
+ const node=it=>$(`.lit[data-id="${it.id}"]`,L),slotEl=id=>$(`.lslot[data-slot="${id}"]`,L),SL=id=>LAB_SLOTS.find(s=>s.id===id);
+ const pos=(n,it)=>{n.style.left=it.cx/10+'%';n.style.top=it.cy/7+'%';n.style.width=it.w/10+'%';n.style.height=it.h/7+'%';n.style.transform=`rotate(${it.r}deg) scale(${it.sc})`};
+ const slotAt=(x,y)=>document.elementsFromPoint(x,y).find(e=>e.dataset&&e.dataset.slot&&!e.classList.contains('done')&&!e.hidden);
+ const unsel=()=>{if(sel){node(sel)?.classList.remove('sel');sel=null}};
+ const back=(it,o)=>{const n=node(it);n.classList.add('back');it.cx=o.ox;it.cy=o.oy;pos(n,it);setTimeout(()=>n.classList.remove('back'),520)};
+ const gain=(p,first)=>{const q=p+(first?streakUp():0);pts+=q;addScore(q);burst()};
+ const progress=()=>{const dd=items.filter(i=>i.type!=='junk'&&i.done).length,jd=items.filter(i=>i.type==='junk'&&i.done).length,tot=items.length+ORDER.length;$('#mtr').style.width=((dd+jd+named.size)/tot*100)+'%';$('#jc').textContent=`${jd} / ${totalJunk()}`};
+ const label=(sid,t)=>{const tg=$(`.tag[data-tag="${sid}"]`,L);if(!tg)return;tg.textContent=DEV[t].n;tg.classList.add('got','flash',DEV[t].io);setTimeout(()=>tg.classList.remove('flash'),2600)};
+ const chipH=t=>`<em class="iochip ${DEV[t].io}">${IOL[DEV[t].io]}</em>`;
+ const markRow=t=>{const r=$(`li[data-row="${t}"]`);r.classList.add('placed');
+  if(t==='speaker'){const k=items.filter(i=>i.type==='speaker'&&i.done).length;if(named.has('speaker'))r.querySelector('.nm').innerHTML=`Ηχεία <small>(${k}/2)</small>${chipH(t)}`;else r.querySelector('small').textContent=`(${k}/2)`;if(named.has('speaker')&&k===2)r.classList.add('named')}
+  else if(named.has(t)){r.classList.add('named');r.querySelector('.nm').innerHTML=Cap(DEV[t].n)+chipH(t)}
+  $('#sin').textContent=[...named].filter(x=>DEV[x].io==='in').length;$('#sout').textContent=[...named].filter(x=>DEV[x].io==='out').length};
+ const checkEnd=()=>{if(items.every(i=>i.done)&&ORDER.every(t=>named.has(t)))timers.push(setTimeout(finale,700))};
+ const place=(it,s)=>{const n=node(it);unsel();n.classList.add('snap');
+  if(s.box){it.cx=s.x+15+Math.random()*(s.w-30-it.w*.6);it.cy=s.y+24+Math.random()*30;it.r=Math.random()*50-25;it.sc=.6;n.classList.add('inbox')}
+  else{it.cx=s.x;it.cy=s.y;it.w=s.w;it.h=s.h;it.r=0;n.classList.add('placed');slotEl(s.id).classList.add('done');if(s.id==='tower')slotEl('flash').hidden=false}
+  pos(n,it);it.done=true;count++;sfx.snap();setTimeout(()=>n.classList.remove('snap'),450);
+  if(count===5&&!thrown){thrown=true;timers.push(setTimeout(glitchThrow,1600))}
+  progress()};
+ const tryPlace=(it,sid,o)=>{const s=SL(sid);if(!s||!on)return;
+  if(s.need&&!items.find(i=>i.type===s.need&&i.done)){say('Η θύρα USB βρίσκεται πάνω στην κεντρική μονάδα. Βάλε πρώτα την κεντρική μονάδα κάτω από το γραφείο!');back(it,o);return}
+  if(s.acc===it.type){place(it,s);sfx.ok();gain(it.tried?5:10,!it.tried);
+   if(it.type==='junk'){say(JUNK[it.id],'cheer');checkEnd();return}
+   if(named.has(it.type)){label(s.id,it.type);markRow(it.type);say(`${PLACE[it.type]} Το όνομά του το ξέρεις ήδη: <b>${DEV[it.type].n}</b>!`,'cheer');checkEnd()}
+   else{say(PLACE[it.type],'cheer');timers.push(setTimeout(()=>nameCard(it.type,()=>{named.add(it.type);label(s.id,it.type);markRow(it.type);progress();checkEnd()}),550))}
+   return}
+  it.tried=true;miss++;streakEnd();sfx.no();const n=node(it);
+  if(it.type==='junk')say('Ωχ! Αυτό δεν είναι συσκευή υπολογιστή! Ο Glitch θα χαιρόταν… Αυτό πάει στην κούτα!','oops');
+  else if(s.box)say('Όχι στην κούτα! Αυτή είναι συσκευή υπολογιστή και τη χρειαζόμαστε. Ψάξε τη θέση της στο γραφείο.','oops');
+  else say('Χμμ, εδώ δεν ταιριάζει. Κοίτα καλά το σχήμα και το μέγεθος της θέσης!','oops');
+  back(it,o)};
+ const select=it=>{sfx.click();unsel();sel=it;node(it).classList.add('sel');say('Διάλεξες μια συσκευή. Τώρα πάτα τη θέση όπου ταιριάζει!')};
+ const addItem=(it,extra)=>{L.insertAdjacentHTML('beforeend',`<div class="lit ${extra||''}" data-id="${it.id}" role="button" tabindex="0" aria-label="Αντικείμενο">${art(it.type==='junk'?it.id:it.type)}</div>`);
+  const n=node(it);pos(n,it);
+  n.addEventListener('pointerdown',e=>{if(it.done||!on||e.button>0)return;e.preventDefault();const r=L.getBoundingClientRect(),sx=e.clientX,sy=e.clientY,o={ox:it.cx,oy:it.cy};let moved=false,hov=null;
+   try{n.setPointerCapture(e.pointerId)}catch(_){}n.classList.add('drag');n.classList.remove('thrown');
+   const mv=ev=>{if(Math.hypot(ev.clientX-sx,ev.clientY-sy)>6)moved=true;if(!moved)return;it.cx=Math.max(-it.w*.3,Math.min(1000-it.w*.7,o.ox+(ev.clientX-sx)/r.width*1000));it.cy=Math.max(-it.h*.3,Math.min(700-it.h*.7,o.oy+(ev.clientY-sy)/r.height*700));pos(n,it);
+    const t=slotAt(ev.clientX,ev.clientY);if(t!==hov){hov?.classList.remove('hov');t?.classList.add('hov');hov=t}};
+   const up=ev=>{n.removeEventListener('pointermove',mv);n.removeEventListener('pointerup',up);n.removeEventListener('pointercancel',up);n.classList.remove('drag');hov?.classList.remove('hov');
+    if(!moved){if(ev.type==='pointerup')select(it);return}
+    const t=ev.type==='pointerup'?slotAt(ev.clientX,ev.clientY):null;if(t)tryPlace(it,t.dataset.slot,o);else unsel()};
+   n.addEventListener('pointermove',mv);n.addEventListener('pointerup',up);n.addEventListener('pointercancel',up)});
+  n.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!it.done&&on){e.preventDefault();select(it)}})};
+ items.forEach(it=>addItem(it));
+ $$('.lslot',L).forEach(el=>{const go=()=>{if(!sel){say('Πάτα πρώτα μια συσκευή, ή σύρε την εδώ!');return}tryPlace(sel,el.dataset.slot,{ox:sel.cx,oy:sel.cy})};el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+ $('#htag').onclick=()=>{tags=!tags;L.classList.toggle('tags',tags);$('#htag').textContent='Ετικέτες: '+(tags?'ναι':'όχι');$('#htag').classList.toggle('on',tags)};
+ $('#hint').onclick=()=>{if(!on)return;if(!sel){say('Πάτα πρώτα μια συσκευή και μετά τον φακό: θα σου δείξω πού πάει.');return}
+  const s=LAB_SLOTS.find(x=>x.acc===sel.type&&!slotEl(x.id).classList.contains('done')&&!slotEl(x.id).hidden);
+  if(!s){say('Η θύρα USB φαίνεται μόλις μπει η κεντρική μονάδα!');return}hints++;const el=slotEl(s.id);el.classList.remove('glow');void el.offsetWidth;el.classList.add('glow');sfx.click();say('Κοίτα τη θέση που αναβοσβήνει!')};
+ function glitchThrow(){if(!on)return;const g=document.createElement('div');g.className='gzap';g.innerHTML=GLITCH;L.appendChild(g);tone(180,.3,'sawtooth',0,.04);
+  timers.push(setTimeout(()=>{const it={id:'sock',type:'junk',x:0,y:0,cx:300+Math.random()*400,cy:470+Math.random()*120,w:40,h:60,r:-20,sc:1};items.push(it);addItem(it,'thrown');progress();sfx.zap();
+   say('<b>Glitch:</b> Χαχα! Σας πέταξα και τη βρόμικη κάλτσα μου! Μπζζτ!','oops')},700));timers.push(setTimeout(()=>g.remove(),2900))}
+
+ /* ---- type the name, then input/output ---- */
+ function nameCard(t,done){const d=DEV[t],T=d.w.replace(/ /g,''),ALT=[T,...(d.alt||[])];let tries=0,solved=false,first=true;
+  const coarse=matchMedia('(pointer:coarse)').matches;
+  const rows=['ΕΡΤΥΘΙΟΠ','ΑΣΔΦΓΗΞΚΛ','ΖΧΨΩΒΝΜ'];
+  const m=modal(`<div class="nmhd"><div class="art">${art(t,1)}</div><div><h2>Πώς λέγεται αυτή η συσκευή;</h2><p>${d.c}</p></div></div>
+   <div class="word" id="wd"><span class="art2">${d.a}</span>${[...d.w].map((c,k)=>c===' '?'<span class="ls gap"></span>':'<span class="ls"></span>').join('')}</div>
+   <form id="nf" autocomplete="off"><input id="ni" maxlength="22" spellcheck="false" autocapitalize="characters" placeholder="Γράψε το όνομα…" aria-label="Όνομα συσκευής"><button class="btn" type="submit">Έλεγχος</button></form>
+   <div class="gkb">${rows.map(r=>`<div class="kr">${[...r].map(c=>`<button class="gk" type="button" data-c="${c}">${c}</button>`).join('')}</div>`).join('')}<div class="kr"><button class="gk w" type="button" data-c=" ">κενό</button><button class="gk w" type="button" data-c="⌫">⌫ σβήσε</button></div></div>
+   <p class="nmsg" id="nmsg">Γράψε το όνομα της συσκευής. Το άρθρο «${d.a}» το έχω γράψει ήδη!</p>
+   <div class="row" style="justify-content:center"><button class="btn alt sm" id="nh" type="button">Βοήθεια: ένα γράμμα</button></div><div id="iobox" style="width:100%"></div>`);
+  $('.panel',$('#modal')).classList.add('wide');
+  const inp=$('#ni',m),boxes=$$('#wd .ls:not(.gap)',m),msg=$('#nmsg',m);
+  const paint=(cls)=>{const v=normW(inp.value);boxes.forEach((b,k)=>{b.textContent=v[k]||'';b.className='ls'+(v[k]?' f':'')+(cls&&cls[k]?' '+cls[k]:'')})};
+  inp.addEventListener('input',()=>{const p=inp.selectionStart;const g=toGr(inp.value);if(g!==inp.value){inp.value=g;try{inp.setSelectionRange(p,p)}catch(e){}}paint()});
+  $$('.gk',m).forEach(b=>b.onclick=()=>{if(solved)return;const c=b.dataset.c;inp.value=c==='⌫'?inp.value.slice(0,-1):inp.value+c;sfx.click();paint();if(!coarse)inp.focus()});
+  $('#nh',m).onclick=()=>{if(solved)return;const v=normW(inp.value);let k=0;while(k<v.length&&v[k]===T[k])k++;if(k>=T.length)k=T.length-1;inp.value=T.slice(0,k+1);hints++;first=false;paint();msg.className='nmsg';msg.textContent=`Σου έδωσα το γράμμα «${T[k]}». Συνέχισε!`;if(!coarse)inp.focus()};
+  $('#nf',m).onsubmit=e=>{e.preventDefault();if(solved)return;const v=normW(inp.value);if(!v){msg.className='nmsg no';msg.textContent='Γράψε πρώτα κάτι!';return}
+   if(ALT.includes(v)){solved=true;boxes.forEach(b=>b.className='ls g');boxes.forEach((b,k)=>b.textContent=T[k]);inp.disabled=true;$$('.gk,#nh,#nf .btn',m).forEach(x=>x.disabled=true);
+    sfx.ok();gain(first?15:8,first);msg.className='nmsg ok';msg.textContent=`Μπράβο! Σωστά: ${d.a} ${d.n}!`;ioStep();return}
+   tries++;nmiss++;first=false;streakEnd();sfx.no();inp.classList.remove('bad');void inp.offsetWidth;inp.classList.add('bad');
+   const cls=[...T].map((c,k)=>v[k]===c?'g':(v[k]?'x':''));paint(cls);const good=cls.filter(x=>x==='g').length;
+   msg.className='nmsg no';
+   if(tries>=3){msg.innerHTML=`Η σωστή λέξη είναι <b>${d.w}</b>. Γράψ' τη εσύ για να την ξεκλειδώσεις!`}
+   else msg.textContent=v.length!==T.length?`Σχεδόν! Η λέξη έχει ${T.length} γράμματα. Τα πράσινα κουτάκια είναι σωστά.`:`Σχεδόν! ${good} από ${T.length} γράμματα είναι στη σωστή θέση (πράσινα).`};
+  if(!coarse)setTimeout(()=>inp.focus(),80);
+  function ioStep(){const q=IOQ(t);let f2=true;const box=$('#iobox',m);
+   box.innerHTML=`<div class="ioq"><p class="ioh">${q.q}</p><div class="iob">${q.o.map((o,j)=>`<button class="io ${o.c||''}" data-j="${j}">${o.ic||''}<b>${o.t}</b><span>${o.s}</span></button>`).join('')}</div><div class="iow"></div></div>`;
+   setTimeout(()=>{try{box.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})}catch(e){}},60);
+   $$('.io',box).forEach(bt=>bt.onclick=()=>{const j=+bt.dataset.j;
+    if(j===q.a){$$('.io',box).forEach(x=>x.disabled=true);bt.classList.add('ok');sfx.ok();gain(f2?10:5,f2);
+     $('.iow',box).innerHTML=`<div class="why">${q.why}</div><div style="text-align:center;margin-top:10px"><button class="btn go" id="cn">Συνέχεια ▶</button></div>`;$('#cn',box).focus();$('#cn',box).onclick=()=>{closeModal();sfx.click();done()}}
+    else{f2=false;ioMiss++;streakEnd();bt.classList.add('bad');bt.disabled=true;sfx.no();$('.iow',box).innerHTML=`<div class="why" style="background:#ffd5db">${q.no}</div>`}})}
+ }
+
+ function finale(){on=false;say('Όλα τακτοποιημένα και με το όνομά τους! Πάτα το <b>κουμπί λειτουργίας</b> στην κεντρική μονάδα για να ανάψει το εργαστήριο!','cheer');tone(880,.12);
+  const b=document.createElement('button');b.className='pwrbtn';b.setAttribute('aria-label','Κουμπί λειτουργίας');b.style.cssText=P({x:771,y:426,w:18,h:18})+';height:auto;aspect-ratio:1';L.appendChild(b);
+  try{const w=$('.labwrap');w.scrollTo({left:w.scrollWidth,behavior:'smooth'});w.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}
+  b.onclick=()=>{b.remove();L.classList.add('on','tags');tone(330,.1);tone(660,.15,'square',.1);setTimeout(()=>sfx.song(),700);confetti(220);
+   say('Μπιπ-μπουπ! Το εργαστήριο ζωντάνεψε! Οι συσκευές για είσοδο δίνουν δεδομένα, η κεντρική μονάδα τα επεξεργάζεται και οι συσκευές για έξοδο μάς τα δείχνουν.','cheer');timers.push(setTimeout(result,4600))}}
+ function result(){leave=null;const e=miss+Math.floor(nmiss/2)+hints+ioMiss,stars=e<=2?3:e<=6?2:1,prev=S.lab;S.lab={stars:Math.max(prev?prev.stars:0,stars)};save();hud();award('lab');if(stars===3)award('star3');sfx.win();confetti(120);
+  app.innerHTML=`<section class="panel lres"><div class="hero2"><div>${byte('cheer')}</div><div><p class="kick">Ειδική αποστολή</p><h2 style="font-size:clamp(26px,5vw,40px);margin-top:6px">Το εργαστήριο σώθηκε!</h2><p style="margin:6px 0 0">+${pts} πόντοι. ${stars<3?'Παίξε ξανά για 3 αστέρια!':'Είσαι αληθινός τεχνικός εργαστηρίου!'}</p></div>
+   <div class="stars3">${[0,1,2].map(k=>svg(ICONS[stars>k?'star':'star0'].replace('#ffffff55','#eee').replace('#ffffffaa','#bbb')).replace('<svg',`<svg class="${stars>k?'on':''}"`)).join('')}</div></div>
+   <div class="kpis"><div class="kpi"><b>${miss}</b>Λάθος θέσεις</div><div class="kpi"><b>${nmiss}</b>Λάθος ονόματα</div><div class="kpi"><b>${ioMiss}</b>Λάθη είσοδος/έξοδος</div><div class="kpi"><b>${hints}</b>Βοήθειες</div></div>
+   <h3 style="font-size:22px;margin-bottom:10px">Πώς συνεργάζονται οι συσκευές του υπολογιστή</h3>
+   <div class="flow"><div class="col in"><h3>Συσκευές για είσοδο</h3><p>Με αυτές δίνουμε στον υπολογιστή κείμενο, εικόνα, ήχο.</p>${ORDER.filter(t=>DEV[t].io==='in').map(dcard).join('')}</div><div class="arr">${ARR}</div>
+   <div class="col cpu"><h3>Κεντρική μονάδα</h3><p>Εκεί ο υπολογιστής επεξεργάζεται και αποθηκεύει τα δεδομένα.</p>${dcard('tower')}${dcard('flash')}</div><div class="arr">${ARR}</div>
+   <div class="col out"><h3>Συσκευές για έξοδο</h3><p>Μας δείχνουν ή μας κάνουν να ακούμε όσα έχει ο υπολογιστής.</p>${ORDER.filter(t=>DEV[t].io==='out').map(dcard).join('')}</div></div>
+   <div class="row" style="justify-content:center;margin-top:18px"><button class="btn" id="mh">Στον χάρτη ▶</button><button class="btn alt" id="ma">Ξανά από την αρχή</button></div></section>`;
+  window.scrollTo({top:0});$('#mh').onclick=hub;$('#ma').onclick=lab}
+ progress();say('Ο Glitch έκανε άνω-κάτω το εργαστήριο και κόπηκε το ρεύμα! Βάλε κάθε συσκευή στη θέση της, γράψε το όνομά της και πες αν είναι για είσοδο ή για έξοδο.');countdown();timers.push(setTimeout(()=>{try{$('.labgrid').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}catch(e){}},2700))}
+
+/* ---------- screens ---------- */
+function title(){$$('.chip').forEach(c=>c.remove());leave=null;document.body.dataset.world=0;const has=S.name||keysN();
+ app.innerHTML=`<section class="hero"><div><h1>BYTE <b>QUEST</b></h1><div class="sub">Η Μεγάλη Απόδραση από τον Κόσμο των Υπολογιστών</div>
+ <div class="panel"><p style="margin-top:0">Ο κακός <b>Glitch</b> μπέρδεψε όλες τις συσκευές του υπολογιστή! Βοήθησε τον <b>BYTE</b> να μαζέψει <b>5 ψηφιακά κλειδιά</b> και να σώσει τον ψηφιακό κόσμο.</p>
+ <label for="nm"><b>Πώς σε λένε, εξερευνητή;</b></label><div class="namebox"><input id="nm" maxlength="24" autocomplete="off" placeholder="Γράψε το όνομά σου"></div>
+ <div class="row"><button class="btn" id="go">${has?'Συνέχεια ▶':'Ξεκινάμε! ▶'}</button>${has?'<button class="btn alt" id="nw">Νέο παιχνίδι</button>':''}</div></div></div>
+ <div class="art"><div class="planet"></div>${[['keyboard',0,8],['mic',2,60],['webcam',82,62],['flash',44,-2]].map(([n,x,y],i)=>`<div class="orb" style="left:${x}%;top:${y}%;animation-delay:${i*.6}s">${ic(n)}</div>`).join('')}<div class="g">${GLITCH}</div><div class="b">${byte('happy')}</div></div></section>`;
+ const nm=$('#nm');nm.value=S.name;
+ const go=()=>{ac();S.name=clean(nm.value.trim());save();sfx.click();S.seen?hub():story(0)};
+ $('#go').onclick=go;nm.onkeydown=e=>{if(e.key==='Enter')go()};
+ if($('#nw'))$('#nw').onclick=()=>ask('Θέλεις να ξεκινήσεις από την αρχή; Θα χαθούν τα κλειδιά και οι πόντοι.','Ναι, από την αρχή',()=>{const snd=S.sound;S=fresh();S.sound=snd;save();hud();title()})}
+
+const STORY=[
+ ['happy',n=>`Γεια σου${n?', '+n:''}! Είμαι ο <b>BYTE</b>, το ρομπότ που φροντίζει τον Κόσμο των Υπολογιστών.`],
+ ['oops',()=>`Χθες το βράδυ ο κακός <b>Glitch</b> μπήκε κρυφά και τα έκανε όλα άνω-κάτω! Οι συσκευές μπερδεύτηκαν και τα εξαρτήματα χάθηκαν!`],
+ ['happy',()=>`Για να τον νικήσουμε χρειαζόμαστε <b>5 ψηφιακά κλειδιά</b>. Κάθε κλειδί κρύβεται σε μια πίστα. Μην ανησυχείς για τα λάθη: θα σε βοηθάω σε κάθε βήμα!`],
+ ['cheer',()=>`Πάμε, εξερευνητή! Ο χάρτης μάς περιμένει!`]];
+function story(i){leave=null;document.body.dataset.world=0;const[s,f]=STORY[i];
+ app.innerHTML=`<section class="panel story"><div>${i===1?GLITCH.replace('<svg','<svg class="big"'):byte(s).replace('<svg','<svg class="big"')}</div><div><p class="say">${f(S.name)}</p><div class="row"><button class="btn" id="nx">${i<STORY.length-1?'Επόμενο ▶':'Στον χάρτη! ▶'}</button><button class="btn alt sm" id="sk">Παράλειψη</button></div><p class="count">${i+1} / ${STORY.length}</p></div></section>`;
+ $('#nx').onclick=()=>{sfx.click();i<STORY.length-1?story(i+1):(S.seen=true,save(),hub())};$('#sk').onclick=()=>{S.seen=true;save();hub()}}
+
+function hub(){leave=null;closeModal();$$('.peek').forEach(p=>p.remove());const nx=S.lv.findIndex(x=>!x);document.body.dataset.world=0;const kn=keysN();
+ const open=i=>i===0||!!S.lv[i-1]||!!S.lv[i];
+ app.innerHTML=`<div class="hubtop"><h2>Ο χάρτης του ψηφιακού κόσμου</h2><div class="buddy" style="margin:0;grid-template-columns:64px minmax(0,260px)"><div class="bot">${byte(kn===5?'cheer':'happy')}</div><div class="bubble">${kn===0?`Ξεκίνα από την Πίστα 1${S.name?', '+S.name:''}!`:kn<5?`Έχεις ${kn} από 5 κλειδιά. Συνέχισε!`:S.won?'Ο κόσμος σώθηκε χάρη σε σένα!':'Έχεις και τα 5 κλειδιά! Η πύλη του Glitch άνοιξε!'}</div></div></div>
+ <div class="map">${LEVELS.map((L,i)=>{const d=S.lv[i],o=open(i);return `<button class="portal ${i===nx?'next':''}" data-i="${i}" ${o?'':'disabled'}>${i===nx?'<span class="here">ΕΔΩ!</span>':''}<span class="num">Πίστα ${i+1}</span><div class="pic" style="background:${L.col}">${ic(L.ic)}</div><h3>${L.title}</h3><p>${L.sub}</p><div class="st">${[0,1,2].map(s=>svg(ICONS[d&&d.stars>s?'star':'star0'].replace('#ffffff55','#eee').replace('#ffffffaa','#bbb'))).join('')}${d?svg(ICONS.key):''}</div>${o?'':'<div class="lock"><span>Κλειδωμένη</span></div>'}</button>`}).join('')}
+ <div class="portal labcard"><div class="art">${art('monitor',1)}</div><div><span class="num" style="background:var(--pop)">Ειδική αποστολή</span><h3 style="font-size:22px">Το χάος στο εργαστήριο</h3><p>Ο Glitch ανακάτεψε όλο το εργαστήριο! Βάλε κάθε συσκευή στη θέση της, γράψε το όνομά της και πες αν είναι για είσοδο ή για έξοδο.</p>${S.lab?`<div class="st">${[0,1,2].map(k=>svg(ICONS[S.lab.stars>k?'star':'star0'].replace('#ffffff55','#eee').replace('#ffffffaa','#bbb'))).join('')}</div>`:''}</div><button class="btn red" id="labgo">Μπες στο εργαστήριο!</button></div>
+ <div class="portal gate"><div>${GLITCH}</div><div><h3 style="font-size:22px">Τελική μάχη: Η φωλιά του Glitch</h3><p>${kn<5?`Χρειάζεσαι και τα 5 κλειδιά για να ανοίξει η πύλη. Λείπουν ${5-kn}.`:'Η πύλη άνοιξε! Νίκησε τον Glitch με όσα έμαθες.'}</p></div><button class="btn ${kn<5?'alt':'red'}" id="boss" ${kn<5?'disabled style="opacity:.5"':''}>${S.won?'Ξανά μάχη':'Στη μάχη!'}</button></div></div>
+ <div class="tools"><button class="btn sm" id="tr">Τρόπαια ${(S.badges||[]).length}/${BADGES.length}</button><button class="btn alt sm" id="wd">Γκαρνταρόμπα του BYTE</button>${S.won?'<button class="btn sm" id="ct">Το πιστοποιητικό μου</button>':''}<button class="btn alt sm" id="st">Η ιστορία</button><button class="btn alt sm" id="rs">Επανεκκίνηση παιχνιδιού</button></div>`;
+ $$('.portal[data-i]').forEach(b=>b.onclick=()=>{sfx.click();levelIntro(+b.dataset.i)});
+ if(kn===5)$('#boss').onclick=()=>{sfx.click();boss()};
+ $('#wd').onclick=wardrobe;$('#labgo').onclick=()=>{sfx.click();lab()};$('#tr').onclick=trophies;$('#st').onclick=()=>story(0);if($('#ct'))$('#ct').onclick=cert;
+ $('#rs').onclick=()=>ask('Σίγουρα θέλεις να ξεκινήσεις από την αρχή; Θα χαθούν όλα τα κλειδιά, τα αστέρια και οι πόντοι.','Ναι, επανεκκίνηση',()=>{const snd=S.sound;S=fresh();S.sound=snd;save();hud();title()});
+ if(kn>0&&!hub.chip){hub.chip=1;const c=document.createElement('button');c.className='chip';c.setAttribute('aria-label','Χρυσό τσιπάκι έκπληξη');c.innerHTML=svg(`<rect x="12" y="12" width="40" height="40" rx="6" fill="#ffd23f"/><rect x="22" y="22" width="20" height="20" rx="3" fill="#fff"/><path d="M20 6v6M32 6v6M44 6v6M20 52v6M32 52v6M44 52v6M6 20h6M6 32h6M6 44h6M52 20h6M52 32h6M52 44h6"/>`);c.style.left=(10+Math.random()*70)+'vw';c.style.top=(30+Math.random()*50)+'vh';document.body.appendChild(c);
+  c.onclick=()=>{c.remove();sfx.win();addScore(15);award('chip');confetti(60);const m=modal(`<div style="width:110px">${byte('cheer')}</div><h2>Έκπληξη!</h2><p>Βρήκες το κρυμμένο χρυσό τσιπάκι! +15 πόντοι!</p><p class="tip">Ήξερες ότι… υπάρχουν ψηφιακές συσκευές που τις φοράμε, όπως το έξυπνο ρολόι;</p><button class="btn" id="ok">Τέλεια!</button>`);$('#ok',m).onclick=closeModal};
+  setTimeout(()=>c.remove(),25000)}}
+
+function wardrobe(){sfx.click();const m=modal(`<h2>Γκαρνταρόμπα του BYTE</h2><div style="width:130px" id="pv">${byte('happy')}</div><p class="tip">Κάθε κλειδί ξεκλειδώνει ένα νέο καπέλο!</p><div class="hats">${HATS.map(h=>{const ok=h.lv<0||S.lv[h.lv];return `<button class="hat ${S.hat===h.id?'on':''}" data-h="${h.id}" ${ok?'':'disabled'}>${byte('happy',h.id)}<span>${ok?h.n:'Πίστα '+(h.lv+1)}</span></button>`}).join('')}</div><button class="btn" id="ok">Έτοιμο</button>`);
+ $$('.hat',m).forEach(b=>b.onclick=()=>{S.hat=b.dataset.h;save();sfx.click();$$('.hat',m).forEach(x=>x.classList.toggle('on',x===b));$('#pv',m).innerHTML=byte('cheer')});
+ $('#ok',m).onclick=()=>{closeModal();hub()}}
+
+function levelIntro(n){$$('.chip').forEach(c=>c.remove());const L=LEVELS[n];document.body.dataset.world=n+1;leave=null;
+ app.innerHTML=`<section class="panel story"><div>${byte('happy').replace('<svg','<svg class="big"')}</div><div><p class="kick">Πίστα ${n+1} · ${L.sub}</p><h2 style="font-size:clamp(28px,5vw,42px);margin:8px 0">${L.title}</h2><p class="say">${L.intro}</p><p>Αποστολές: <b>${L.stages.length}</b> · Ανταμοιβή: ${svg(ICONS.key).replace('<svg','<svg style="width:28px;vertical-align:middle"')} ψηφιακό κλειδί</p><div class="row"><button class="btn" id="go">Ξεκινάμε! ▶</button><button class="btn alt sm" id="bk">◀ Χάρτης</button></div></div></section>`;
+ $('#go').onclick=()=>{sfx.click();playLevel(n)};$('#bk').onclick=hub}
+
+function playLevel(n){const L=LEVELS[n];let i=0,miss=0,pts=0,clean=[];streak=0;
+ document.body.dataset.world=n+1;
+ app.innerHTML=`<section><div class="lvhead"><div class="t"><p class="kick">Πίστα ${n+1}</p><h2>${L.title}</h2></div><div class="combo" id="combo"></div><div class="dots" id="dots">${L.stages.map((_,k)=>`<i>${k+1}</i>`).join('')}</div></div>
+ <div class="buddy"><div class="bot" id="bot"></div><div class="bubble" id="bub"></div></div><div class="panel"><h3 class="task" id="tk"></h3><div id="act"></div></div></section>`;
+ const bub=$('#bub'),bot=$('#bot'),act=$('#act');
+ const runClean=()=>{clean.forEach(f=>{try{f()}catch(e){}});clean=[]};
+ leave=runClean;
+ const ctx={
+  say(t,m='happy'){blip();bub.innerHTML=t;bot.innerHTML=byte(m);bub.classList.remove('pop');void bub.offsetWidth;bub.classList.add('pop')},
+  hit(first,msg){const p=(first?10:5)+streakUp();pts+=p;addScore(p);sfx.ok();burst();ctx.say(msg||pick(RIGHT),'cheer')},
+  miss(msg){miss++;streakEnd();sfx.no();shake($('.panel',app));ctx.say(msg||pick(WRONG),'oops')},
+  onLeave(f){clean.push(f)},
+  done(){runClean();i++;i<L.stages.length?run():finish()}};
+ const run=()=>{const st=L.stages[i];$$('#dots i').forEach((d,k)=>{d.className=k<i?'ok':k===i?'on':'';d.textContent=k<i?'✓':k+1});$('#tk').innerHTML=st.name;ctx.say(st.intro);if(i>0&&Math.random()<.55)setTimeout(peek,1800);act.innerHTML='';st.run(act,ctx);window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})};
+ const finish=()=>{leave=null;const stars=miss<=2?3:miss<=6?2:1,prev=S.lv[n],newKey=!prev;S.lv[n]={stars:Math.max(prev?prev.stars:0,stars)};save();hud();sfx.win();confetti();if(newKey)award('key1');if(stars===3)award('star3');if(starsN()===15)award('all15');
+  const hat=HATS.find(h=>h.lv===n);const kn=keysN();
+  const m=modal(`<h2>Αποστολή ολοκληρώθηκε!</h2>${newKey?`<div class="bigkey">${svg(ICONS.key)}</div><p><b>Κέρδισες το ${['πρώτο','δεύτερο','τρίτο','τέταρτο','πέμπτο'][kn-1]||'ψηφιακό'} ψηφιακό κλειδί!</b></p>`:'<p><b>Έπαιξες ξανά και έγινες ακόμα καλύτερος!</b></p>'}
+   <div class="stars3">${[0,1,2].map(s=>svg(ICONS[stars>s?'star':'star0'].replace('#ffffff55','#eee').replace('#ffffffaa','#bbb')).replace('<svg',`<svg class="${stars>s?'on':''}"`)).join('')}</div>
+   <p>+${pts} πόντοι σε αυτή την πίστα. ${stars<3?'Παίξε ξανά για 3 αστέρια!':'Τέλεια εμφάνιση!'}</p>
+   ${newKey&&hat?`<div class="hat on" style="width:130px">${byte('cheer',hat.id)}<span>Νέο: ${hat.n}!</span></div>`:''}
+   <div class="row" style="justify-content:center"><button class="btn" id="nx">${kn===5&&!S.won?'Στη μάχη με τον Glitch! ▶':n<4&&!S.lv[n+1]?'Επόμενη πίστα ▶':'Στον χάρτη ▶'}</button>${newKey&&hat?'<button class="btn alt sm" id="wear">Φόρα το καπέλο</button>':''}</div>`);
+  if($('#wear',m))$('#wear',m).onclick=e=>{S.hat=hat.id;save();e.target.textContent='Το φοράω!';e.target.disabled=true;sfx.click()};
+  $('#nx',m).onclick=()=>{closeModal();sfx.click();if(kn===5&&!S.won)boss();else if(n<4&&!S.lv[n+1])levelIntro(n+1);else hub()}};
+ run();countdown()}
+
+function boss(){$$('.peek,.chip').forEach(p=>p.remove());document.body.dataset.world=6;let k=0,hp=BOSS.length;streak=0;countdown();leave=()=>{};
+ app.innerHTML=`<section><div class="lvhead"><div class="t"><p class="kick">Τελική μάχη</p><h2>Η φωλιά του Glitch</h2></div></div>
+ <div class="arena"><div class="fighter"><div id="fb">${byte('happy')}</div><span>BYTE${S.name?' & '+S.name:''}</span></div><div class="fighter"><div id="fg" class="gl">${GLITCH}</div><span>Glitch</span><div class="hp"><i id="hp" style="width:100%"></i></div></div></div>
+ <div class="bubble" id="bub" style="margin-bottom:14px">Χα-χα-χα! Δεν θα με νικήσετε ποτέ! Τα έχω μπερδέψει ΟΛΑ! (Κάθε σωστή απάντηση στέλνει μια ακτίνα γνώσης στον Glitch!)</div>
+ <div class="panel"><div id="act"></div></div></section>`;
+ const act=$('#act'),bub=$('#bub');
+ const show=()=>{const q=BOSS[k];let first=true;const ord=shuffle(q.o.map((_,j)=>j));
+  act.innerHTML=`<p class="q">${q.q}</p><div class="opts">${ord.map(j=>{const[t,i]=q.o[j];return `<button class="opt" data-j="${j}">${i?`<span class="oi">${i.startsWith('.')?fileIco(i.slice(1)):ic(i)}</span>`:''}<span>${t}</span></button>`}).join('')}</div><p class="count">Ερώτηση ${k+1} από ${BOSS.length}</p>`;
+  $$('.opt',act).forEach(b=>b.onclick=()=>{const j=+b.dataset.j;
+   if(j===q.a){$$('.opt',act).forEach(x=>x.disabled=true);b.classList.add('right');addScore((first?10:5)+streakUp());sfx.zap();zap();burst();shake();hp--;
+    $('#hp').style.width=(hp/BOSS.length*100)+'%';$('#fb').innerHTML=byte('cheer');const g=$('#fg');g.classList.remove('hurt');void g.offsetWidth;g.classList.add('hurt');
+    bub.innerHTML=hp===Math.floor(BOSS.length/2)?($('#fg').classList.add('rage'),'ΘΥΜΩΣΑ! Τα pixel μου κοκκίνισαν! Τώρα θα δεις!'):pick(['Ωχ! Αυτό πόνεσε τα pixel μου!','Αααα! Πώς το ήξερες αυτό;!','Όχι! Η γνώση σου με αδυνατίζει!','Γκρρρ! Τα κυκλώματά μου τρεμοπαίζουν!']);
+    setTimeout(()=>{k++;k<BOSS.length?show():victory()},1100)}
+   else{first=false;streak=0;b.classList.add('wrong');b.disabled=true;sfx.no();$('#fb').innerHTML=byte('oops');bub.innerHTML=(q.o[j][2]?q.o[j][2]+' ':'')+pick(['Χα! Λάθος καλώδιο! Αλλά ο BYTE λέει: δοκίμασε ξανά!','Χε-χε! Σε μπέρδεψα! Μα μπορείς να ξαναδοκιμάσεις!'])}})};
+ show()}
+function zap(){const a=$('#fb').getBoundingClientRect(),b=$('#fg').getBoundingClientRect();const x1=a.left+a.width*.7,y1=a.top+a.height*.4,x2=b.left+b.width/2,y2=b.top+b.height/2;const z=document.createElement('div');z.className='zap';z.style.left=x1+'px';z.style.top=y1+'px';z.style.width=Math.hypot(x2-x1,y2-y1)+'px';z.style.transform=`rotate(${Math.atan2(y2-y1,x2-x1)}rad)`;document.body.appendChild(z);setTimeout(()=>z.remove(),500)}
+function victory(){leave=null;S.won=true;save();hud();award('win');$('#bub').innerHTML='Νοοοοοο! Τα pixel μου σκορπίζουν… Ο κόσμος των υπολογιστών είναι ξανά τακτοποιημένος!';
+ $('#fg').classList.add('gone');setTimeout(()=>{$('#fb').classList.add('cheer');$('#fb').innerHTML=byte('cheer');sfx.win();setTimeout(()=>sfx.song(),900);confetti(260);
+  $('#act').innerHTML=`<div style="text-align:center;display:grid;gap:12px;justify-items:center"><h2 style="font-size:clamp(28px,5vw,44px);color:var(--pop)">ΝΙΚΗ!</h2><p class="q">Ο Glitch εξαφανίστηκε! Με τα 5 κλειδιά και όσα έμαθες για το υλικό του υπολογιστή, έσωσες τον ψηφιακό κόσμο${S.name?', '+S.name:''}!</p><button class="btn" id="ce">Παράλαβε το πιστοποιητικό σου ▶</button></div>`;$('#ce').onclick=cert},1900)}
+
+function cert(){leave=null;closeModal();document.body.dataset.world=0;
+ const d=new Date(),date=`${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`;
+ app.innerHTML=`<section class="cert"><div style="width:110px">${byte('cheer')}</div><p class="kick">BYTE QUEST · Πιστοποιητικό</p><h2>Επίσημος Εξερευνητής Υπολογιστών</h2><p>Το πιστοποιητικό αυτό απονέμεται με περηφάνια στον/στην</p>
+ <div class="nm" id="cn"></div><div class="namebox" id="nb" style="justify-content:center;${S.name?'display:none':''}"><input id="ni" maxlength="24" placeholder="Γράψε το όνομά σου"><button class="btn sm" id="ns">Αποθήκευση</button></div>
+ <p>επειδή βοήθησε τον BYTE να νικήσει τον Glitch και γνωρίζει το πληκτρολόγιο, την κάμερα, το μικρόφωνο, τα είδη των υπολογιστών και τα μέσα αποθήκευσης.</p>
+ <div class="keys" style="gap:6px">${S.lv.map(()=>svg(ICONS.key).replace('<svg','<svg style="width:40px;height:40px"')).join('')}</div>
+ <div class="meta"><span>Αστέρια: <b>${starsN()} / 15</b></span><span>Πόντοι: <b>${S.score}</b></span><span>Ημερομηνία: <b>${date}</b></span></div>
+ <p class="tip">Υπογραφή: BYTE, φύλακας του Κόσμου των Υπολογιστών</p></section>
+ <p style="text-align:center;color:#fff;font-weight:800;text-shadow:0 2px 0 var(--ink)">Βγάλε στιγμιότυπο οθόνης για να κρατήσεις το πιστοποιητικό σου!</p>
+ <div class="row" style="justify-content:center"><button class="btn" id="mp">Στον χάρτη</button><button class="btn alt" id="pa">Παίξε ξανά από την αρχή</button></div>`;
+ const setN=()=>{$('#cn').textContent=S.name||'Εξερευνητής/τρια';};setN();
+ $('#ns').onclick=()=>{S.name=clean($('#ni').value.trim());save();setN();if(S.name)$('#nb').style.display='none'};
+ $('#mp').onclick=hub;$('#pa').onclick=()=>ask('Θέλεις να ξεκινήσεις από την αρχή; Θα χαθούν τα κλειδιά και οι πόντοι.','Ναι, από την αρχή',()=>{const snd=S.sound;S=fresh();S.sound=snd;save();hud();title()})}
+
+for(let i=0;i<4;i++){const c=document.createElement('div');c.className='cloud';c.style.top=(12+i*22)+'vh';const d=45+i*14;c.style.animationDuration=d+'s';c.style.animationDelay=(-Math.random()*d)+'s';c.style.transform='scale('+(.7+i*.15)+')';document.body.prepend(c)}
+hud();
+title();
+}
+</script>
+</body>
+</html>
